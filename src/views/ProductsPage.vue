@@ -1,0 +1,207 @@
+<template>
+  <div>
+    <!-- Hero Section -->
+    <div class="relative bg-gradient-to-br from-primary to-primary-dark text-white py-20 px-4">
+      <br />
+      <div class="container mx-auto text-center">
+        <div class="inline-block px-4 py-1 bg-white/20 rounded-full text-sm mb-4 backdrop-blur-sm">
+          <i class="fas fa-box-open mr-2"></i> Our Products
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 animate-fade-in-up">
+          Keahlian & <span class="text-yellow-300">Produk Kami</span>
+        </h1>
+        <p
+          class="text-lg sm:text-xl mb-8 opacity-90 animate-fade-in-up"
+          style="animation-delay: 0.1s"
+        >
+          Berbagai solusi produk untuk kebutuhan manufaktur pangan Anda
+        </p>
+      </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-12">
+      <!-- Products Grid with Images -->
+      <div class="max-w-6xl mx-auto mb-12">
+        <div class="text-center mb-12">
+          <span class="text-primary font-semibold text-sm uppercase tracking-wider"
+            >Kategori Produk</span
+          >
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mt-2">
+            Apa yang <span class="text-primary">Bisa Kami Produksi</span>?
+          </h2>
+          <div class="w-20 h-1 bg-primary mx-auto mt-4"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div
+            v-for="product in products"
+            :key="product.title"
+            class="group bg-white rounded-xl shadow-sm hover:shadow-xl transition-all hover:-translate-y-2 cursor-pointer overflow-hidden"
+            @click="goToContact"
+          >
+            <!-- Product Image -->
+            <div class="relative h-48 overflow-hidden bg-gray-100">
+              <img
+                :src="product.image"
+                :alt="product.title"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"
+              ></div>
+            </div>
+
+            <!-- Product Content -->
+            <div class="p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <i :class="[product.icon, 'text-2xl text-primary']"></i>
+                <h3 class="text-xl font-bold text-gray-800">{{ product.title }}</h3>
+              </div>
+              <ul class="space-y-2">
+                <li
+                  v-for="item in product.items"
+                  :key="item"
+                  class="text-gray-600 flex items-center gap-2 text-sm"
+                >
+                  <i class="fas fa-check-circle text-primary text-xs"></i>
+                  {{ item }}
+                </li>
+              </ul>
+              <div class="mt-4 flex items-center gap-2 text-primary text-sm font-semibold">
+                <span>Info lebih lanjut</span>
+                <i class="fas fa-arrow-right group-hover:translate-x-1 transition-all"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Capabilities -->
+      <div class="max-w-6xl mx-auto mb-12">
+        <div class="bg-gradient-to-br from-primary to-primary-dark rounded-xl p-8 text-white">
+          <h2 class="text-2xl font-bold text-center mb-6">Kapabilitas Produksi</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div
+              v-for="cap in capabilities"
+              :key="cap"
+              class="bg-white/10 backdrop-blur-sm p-3 rounded-lg text-center text-sm hover:bg-white/20 transition-all"
+            >
+              <i class="fas fa-cogs mr-2"></i> {{ cap }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Industries -->
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+          <span class="text-primary font-semibold text-sm uppercase tracking-wider">Sektor</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mt-2">
+            Industri Yang <span class="text-primary">Kami Layani</span>
+          </h2>
+          <div class="w-20 h-1 bg-primary mx-auto mt-4"></div>
+        </div>
+        <div class="flex flex-wrap gap-3 justify-center">
+          <span
+            v-for="industry in industries"
+            :key="industry"
+            class="bg-gray-100 text-gray-700 px-4 py-2 rounded-full text-sm hover:bg-primary hover:text-white transition-all cursor-pointer"
+          >
+            {{ industry }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { useRouter } from 'vue-router'
+
+// Import gambar lokal dari folder assets (pakai huruf kecil .webp)
+import abonImage from '@/assets/images/products/abon-protein.webp'
+import frozenImage from '@/assets/images/products/frozen-fruit.webp'
+import sweetenerImage from '@/assets/images/products/natural-sweetener.webp'
+import peanutImage from '@/assets/images/products/roasted-peanut.webp'
+import fillingImage from '@/assets/images/products/savory-filling.webp'
+
+const router = useRouter()
+
+// Menggunakan gambar lokal
+const productImages = {
+  abon: abonImage,
+  frozen: frozenImage,
+  filling: fillingImage,
+  sweetener: sweetenerImage,
+  peanut: peanutImage,
+}
+
+const products = [
+  {
+    icon: 'fas fa-drumstick-bite',
+    title: 'Abon & Olahan Protein',
+    image: productImages.abon,
+    items: ['Abon sapi', 'Abon ayam', 'Custom flavor', 'Savory topping & filling'],
+  },
+  {
+    icon: 'fas fa-snowflake',
+    title: 'Frozen Fruit',
+    image: productImages.frozen,
+    items: ['Frozen banana', 'Processed frozen fruit', 'Custom preparation'],
+  },
+  {
+    icon: 'fas fa-apple-alt',
+    title: 'Savory Filling',
+    image: productImages.filling,
+    items: ['Filling bakery', 'Filling snack', 'Filling frozen food', 'Ready-to-use'],
+  },
+  {
+    icon: 'fas fa-leaf',
+    title: 'Natural Sweetener',
+    image: productImages.sweetener,
+    items: ['Gula aren', 'Gula kelapa'],
+  },
+  {
+    icon: 'fas fa-seedling',
+    title: 'Roasted Peanut',
+    image: productImages.peanut,
+    items: ['Kacang sangrai', 'Pengolahan custom'],
+  },
+]
+
+const capabilities = [
+  'Kapasitas produksi hingga 1 ton per hari',
+  'Shelf life produk hingga 12 bulan',
+  'Fleksibilitas MOQ',
+  'Pengembangan produk custom',
+  'Dukungan multi-channel production',
+]
+
+const industries = [
+  'Bakery & Pastry',
+  'Horeca & Catering',
+  'Frozen Food',
+  'Retail & Distribusi',
+  'Marketplace Brand',
+  'Food Service',
+  'Emerging Food Brand',
+  'Private Label Business',
+]
+
+const goToContact = () => router.push('/contact')
+</script>
+
+<style scoped>
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+</style>
