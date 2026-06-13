@@ -1,6 +1,6 @@
 <template>
   <div>
-    <!-- Hero Section -->
+    <!-- Hero Section dengan Animasi -->
     <div
       class="relative min-h-screen flex items-center bg-cover bg-center bg-fixed"
       style="
@@ -10,19 +10,23 @@
       <div class="absolute inset-0 bg-gradient-to-br from-primary/95 to-primary-dark/95"></div>
       <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div class="max-w-4xl mx-auto text-center text-white">
+          <!-- Badge dengan animasi fade-in-up -->
           <div
-            class="inline-block px-4 py-1 bg-white/20 rounded-full text-sm mb-4 backdrop-blur-sm"
+            class="inline-block px-4 py-1 bg-white/20 rounded-full text-sm mb-4 backdrop-blur-sm animate-fade-in-up"
           >
             <i class="fas fa-check-circle mr-2"></i> Indonesia's Trusted Food Partner
           </div>
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4">
+          <!-- Title dengan animasi fade-in-up (delay 0.1s) -->
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 animate-fade-in-up" style="animation-delay: 0.1s">
             Rahasia Sukses <span class="text-yellow-300">100+ Brand</span> Makanan Lokal?
           </h1>
-          <p class="text-lg sm:text-xl mb-8 opacity-90">
+          <!-- Subtitle dengan animasi fade-in-up (delay 0.2s) -->
+          <p class="text-lg sm:text-xl mb-8 opacity-90 animate-fade-in-up" style="animation-delay: 0.2s">
             Mereka tidak memulai dari pabrik besar. Mereka memulai dari ide, dan kami yang
             mewujudkannya.
           </p>
-          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <!-- Buttons dengan animasi fade-in-up (delay 0.3s) -->
+          <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up" style="animation-delay: 0.3s">
             <button
               @click="goToContact"
               class="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-all transform hover:scale-105"
@@ -38,6 +42,7 @@
           </div>
         </div>
       </div>
+      <!-- Scroll Indicator dengan animasi bounce -->
       <div
         class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce-slow cursor-pointer"
         @click="scrollDown"
@@ -53,7 +58,7 @@
           <div
             v-for="badge in trustBadges"
             :key="badge"
-            class="flex items-center gap-2 text-gray-600"
+            class="flex items-center gap-2 text-gray-600 animate-fade-in-up"
           >
             <i class="fas fa-check-circle text-green-500"></i>
             <span class="text-sm font-medium">{{ badge }}</span>
@@ -463,6 +468,22 @@ const scrollDown = () => window.scrollBy({ top: window.innerHeight, behavior: 's
 </script>
 
 <style scoped>
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+  opacity: 0;
+}
+
 @keyframes bounce-slow {
   0%,
   100% {
