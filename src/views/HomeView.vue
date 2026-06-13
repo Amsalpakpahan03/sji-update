@@ -1,6 +1,6 @@
 <template>
   <div>
-    <!-- Hero Section with Background Image -->
+    <!-- Hero Section -->
     <div
       class="relative min-h-screen flex items-center bg-cover bg-center bg-fixed"
       style="
@@ -15,20 +15,14 @@
           >
             <i class="fas fa-check-circle mr-2"></i> Indonesia's Trusted Food Partner
           </div>
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 animate-fade-in-up">
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4">
             Rahasia Sukses <span class="text-yellow-300">100+ Brand</span> Makanan Lokal?
           </h1>
-          <p
-            class="text-lg sm:text-xl mb-8 opacity-90 animate-fade-in-up"
-            style="animation-delay: 0.1s"
-          >
+          <p class="text-lg sm:text-xl mb-8 opacity-90">
             Mereka tidak memulai dari pabrik besar. Mereka memulai dari ide, dan kami yang
             mewujudkannya.
           </p>
-          <div
-            class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up"
-            style="animation-delay: 0.2s"
-          >
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
             <button
               @click="goToContact"
               class="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-all transform hover:scale-105"
@@ -44,17 +38,15 @@
           </div>
         </div>
       </div>
-
-      <!-- Scroll Indicator -->
       <div
-        class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce cursor-pointer"
+        class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce-slow cursor-pointer"
         @click="scrollDown"
       >
         <i class="fas fa-chevron-down text-white text-2xl"></i>
       </div>
     </div>
 
-    <!-- Trust Badges Section (Social Proof) -->
+    <!-- Trust Badges -->
     <section class="py-8 bg-gray-50 border-b border-gray-200">
       <div class="container mx-auto px-4">
         <div class="flex flex-wrap justify-center items-center gap-8 md:gap-12">
@@ -70,10 +62,13 @@
       </div>
     </section>
 
-    <!-- Problems Section (Curiosity Gap) -->
-    <section class="py-20 bg-gray-50">
+    <!-- Problems Section -->
+    <section ref="problemsSectionRef" class="py-20 bg-gray-50">
       <div class="container mx-auto px-4">
-        <div class="text-center mb-12">
+        <div
+          class="text-center mb-12 transition-all duration-700"
+          :class="problemsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
+        >
           <span class="text-primary font-semibold text-sm uppercase tracking-wider"
             >Apa yang menghambat bisnis Anda?</span
           >
@@ -84,9 +79,11 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <div
-            v-for="problem in problems"
+            v-for="(problem, idx) in problems"
             :key="problem.title"
-            class="group bg-white p-6 rounded-xl text-center shadow-sm hover:shadow-xl transition-all hover:-translate-y-2 cursor-pointer"
+            class="group bg-white p-6 rounded-xl text-center shadow-sm hover:shadow-xl transition-all hover:-translate-y-2 cursor-pointer transition-all duration-700"
+            :class="problemsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
+            :style="{ transitionDelay: problemsVisible ? idx * 0.1 + 's' : '0s' }"
             @click="goToContact"
           >
             <div
@@ -101,18 +98,18 @@
             </div>
             <h3 class="text-xl font-bold text-gray-800 mb-2">{{ problem.title }}</h3>
             <p class="text-gray-600">{{ problem.description }}</p>
-            <div class="mt-4 opacity-0 group-hover:opacity-100 transition-all">
-              <span class="text-primary text-sm font-semibold">Klik untuk solusi →</span>
-            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Solutions Section dengan Gambar -->
-    <section class="py-20">
+    <!-- Solutions Section -->
+    <section ref="solutionsSectionRef" class="py-20">
       <div class="container mx-auto px-4">
-        <div class="text-center mb-12">
+        <div
+          class="text-center mb-12 transition-all duration-700"
+          :class="solutionsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
+        >
           <span class="text-primary font-semibold text-sm uppercase tracking-wider"
             >Yang Kami Tawarkan</span
           >
@@ -123,10 +120,11 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div
-            v-for="(solution, index) in solutions"
+            v-for="(solution, idx) in solutions"
             :key="solution.title"
-            class="group bg-white p-8 rounded-2xl shadow-md hover:shadow-2xl transition-all hover:-translate-y-2 border border-gray-100"
-            :class="{ 'md:col-span-2 lg:col-span-1': true }"
+            class="group bg-white p-8 rounded-2xl shadow-md hover:shadow-2xl transition-all hover:-translate-y-2 border border-gray-100 transition-all duration-700"
+            :class="solutionsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
+            :style="{ transitionDelay: solutionsVisible ? idx * 0.15 + 's' : '0s' }"
           >
             <div class="flex items-start gap-4">
               <div
@@ -144,51 +142,32 @@
       </div>
     </section>
 
-    <!-- Expertise Section dengan Hover Effect -->
+    <!-- Product Categories Carousel -->
     <section class="py-20 bg-gray-50">
       <div class="container mx-auto px-4">
         <div class="text-center mb-12">
           <span class="text-primary font-semibold text-sm uppercase tracking-wider"
-            >Keahlian Kami</span
+            >Kategori Produk</span
           >
           <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mt-2">
-            Apa yang <span class="text-primary">Bisa Kami Produksi</span>?
+            Yang <span class="text-primary">Bisa Kami Produksi</span>
           </h2>
           <div class="w-20 h-1 bg-primary mx-auto mt-4"></div>
+          <p class="text-gray-600 mt-4 max-w-2xl mx-auto">
+            Klik pada kategori untuk melihat detail lengkap
+          </p>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div
-            v-for="item in expertise"
-            :key="item.title"
-            class="group relative overflow-hidden bg-white rounded-xl p-6 shadow-sm hover:shadow-xl transition-all cursor-pointer"
-            @click="goToProducts"
-          >
-            <div
-              class="absolute top-0 right-0 w-20 h-20 bg-primary/5 rounded-bl-full group-hover:bg-primary/10 transition-all"
-            ></div>
-            <i
-              :class="[
-                item.icon,
-                'text-4xl text-primary mb-4 group-hover:scale-110 transition-all inline-block',
-              ]"
-            ></i>
-            <h3 class="text-lg font-bold text-gray-800 mb-2">{{ item.title }}</h3>
-            <p class="text-gray-600 text-sm">{{ item.description }}</p>
-            <div class="mt-4 flex items-center gap-2 text-primary text-sm font-semibold">
-              <span>Pelajari lebih lanjut</span>
-              <i class="fas fa-arrow-right group-hover:translate-x-1 transition-all"></i>
-            </div>
-          </div>
-        </div>
+
+        <!-- Carousel Component -->
+        <ProductCarousel :items="productCategories" :autoplay="true" @select="goToProducts" />
       </div>
     </section>
 
-    <!-- Stats & Capabilities Section dengan Counter Animation -->
-    <section ref="statsSectionRef" class="py-20 bg-gradient-to-br from-primary to-primary-dark relative overflow-hidden">
-      <div class="absolute inset-0 opacity-10">
-        <div class="absolute top-10 left-10 w-40 h-40 bg-white rounded-full blur-3xl"></div>
-        <div class="absolute bottom-10 right-10 w-40 h-40 bg-white rounded-full blur-3xl"></div>
-      </div>
+    <!-- Stats & Capabilities Section -->
+    <section
+      ref="statsSectionRef"
+      class="py-20 bg-gradient-to-br from-primary to-primary-dark relative overflow-hidden"
+    >
       <div class="container mx-auto px-4 relative z-10">
         <div class="text-center mb-12">
           <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Kapabilitas Produksi Kami</h2>
@@ -209,10 +188,52 @@
       </div>
     </section>
 
-    <!-- Testimonial Section (Social Proof) -->
-    <section class="py-20 bg-gray-50">
+    <!-- Facility Gallery -->
+    <section ref="gallerySectionRef" class="py-20">
       <div class="container mx-auto px-4">
-        <div class="text-center mb-12">
+        <div
+          class="text-center mb-12 transition-all duration-700"
+          :class="galleryVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
+        >
+          <span class="text-primary font-semibold text-sm uppercase tracking-wider"
+            >Fasilitas Modern</span
+          >
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mt-2">
+            Proses Produksi <span class="text-primary">Kami</span>
+          </h2>
+          <div class="w-20 h-1 bg-primary mx-auto mt-4"></div>
+          <p class="text-gray-600 mt-4 max-w-2xl mx-auto">
+            Didukung teknologi modern dan tim profesional
+          </p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div
+            v-for="(img, idx) in facilityImages"
+            :key="img.alt"
+            class="group overflow-hidden rounded-xl shadow-md hover:shadow-xl transition-all transition-all duration-700"
+            :class="galleryVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
+            :style="{ transitionDelay: galleryVisible ? idx * 0.1 + 's' : '0s' }"
+          >
+            <img
+              :src="img.src"
+              :alt="img.alt"
+              class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
+            />
+            <div class="p-3 bg-white text-center">
+              <p class="text-sm font-medium text-gray-700">{{ img.caption }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section ref="testimonialSectionRef" class="py-20 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div
+          class="text-center mb-12 transition-all duration-700"
+          :class="testimonialVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
+        >
           <span class="text-primary font-semibold text-sm uppercase tracking-wider"
             >Testimonial</span
           >
@@ -223,9 +244,11 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div
-            v-for="(testimonial, index) in testimonials"
-            :key="index"
-            class="bg-white p-6 rounded-xl shadow-sm hover:shadow-xl transition-all"
+            v-for="(testimonial, idx) in testimonials"
+            :key="idx"
+            class="bg-white p-6 rounded-xl shadow-sm hover:shadow-xl transition-all transition-all duration-700"
+            :class="testimonialVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
+            :style="{ transitionDelay: testimonialVisible ? idx * 0.15 + 's' : '0s' }"
           >
             <i class="fas fa-quote-left text-3xl text-primary/20 mb-4"></i>
             <p class="text-gray-600 italic mb-4">{{ testimonial.text }}</p>
@@ -257,8 +280,7 @@
             @click="goToContact"
             class="bg-primary text-white px-10 py-4 rounded-lg font-semibold hover:bg-primary-dark transition-all transform hover:scale-105 shadow-lg"
           >
-            Hubungi Sekarang
-            <i class="fas fa-arrow-right ml-2"></i>
+            Hubungi Sekarang <i class="fas fa-arrow-right ml-2"></i>
           </button>
           <p class="text-sm text-gray-500 mt-4">*Respon dalam waktu 2x24 jam</p>
         </div>
@@ -268,16 +290,42 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
-import { useRouter } from 'vue-router'
-import { useIntersectionObserver } from '@/composables/useIntersectionObserver'
+import abonImage from '@/assets/images/products/abon-protein.webp'
+import frozenImage from '@/assets/images/products/frozen-fruit.webp'
+import sweetenerImage from '@/assets/images/products/natural-sweetener.webp'
+import peanutImage from '@/assets/images/products/roasted-peanut.webp'
+import fillingImage from '@/assets/images/products/savory-filling.webp'
 import CounterAnimation from '@/components/common/CounterAnimation.vue'
+import ProductCarousel from '@/components/common/ProductCarousel.vue'
+import { useIntersectionObserver } from '@/composables/useIntersectionObserver'
+import { useRouter } from 'vue-router'
+
+// Import gambar facility lokal (.webp)
+import machineImage from '@/assets/images/facility/machine.webp'
+import qualityControlImage from '@/assets/images/facility/quality-control.webp'
+import productionRoomImage from '@/assets/images/facility/production-room.webp'
+import packagingImage from '@/assets/images/facility/packaging.webp'
 
 const router = useRouter()
 
-// Intersection Observer untuk stats section
-const { isIntersecting: isStatsVisible, targetRef: statsSectionRef } = useIntersectionObserver({ threshold: 0.3 })
+// --- Intersection Observers untuk animasi scroll ---
+const { isIntersecting: problemsVisible, targetRef: problemsSectionRef } = useIntersectionObserver({
+  threshold: 0.2,
+})
+const { isIntersecting: solutionsVisible, targetRef: solutionsSectionRef } =
+  useIntersectionObserver({ threshold: 0.2 })
+const { isIntersecting: categoriesVisible, targetRef: categoriesSectionRef } =
+  useIntersectionObserver({ threshold: 0.2 })
+const { isIntersecting: galleryVisible, targetRef: gallerySectionRef } = useIntersectionObserver({
+  threshold: 0.2,
+})
+const { isIntersecting: testimonialVisible, targetRef: testimonialSectionRef } =
+  useIntersectionObserver({ threshold: 0.2 })
+const { isIntersecting: isStatsVisible, targetRef: statsSectionRef } = useIntersectionObserver({
+  threshold: 0.3,
+})
 
+// --- Data ---
 const trustBadges = ['Terdaftar BPOM', 'Sertifikasi Halal', 'HACCP Certified', 'GMP Standard']
 
 const problems = [
@@ -322,31 +370,36 @@ const solutions = [
   },
 ]
 
-const expertise = [
+const productCategories = [
   {
     icon: 'fas fa-drumstick-bite',
-    title: 'Abon & Olahan Protein',
-    description: 'Abon sapi, ayam, custom flavor, savory filling',
+    title: 'Abon & Protein',
+    description: 'Olahan daging premium berkualitas',
+    image: abonImage,
   },
   {
     icon: 'fas fa-snowflake',
     title: 'Frozen Fruit',
-    description: 'Frozen banana, processed fruit, custom preparation',
+    description: 'Buah beku segar siap olah',
+    image: frozenImage,
   },
   {
     icon: 'fas fa-apple-alt',
     title: 'Savory Filling',
-    description: 'Filling bakery, snack, frozen food, ready-to-use',
+    description: 'Isian gurih untuk bakery',
+    image: fillingImage,
   },
   {
     icon: 'fas fa-leaf',
     title: 'Natural Sweetener',
-    description: 'Gula aren, gula kelapa premium alami',
+    description: 'Gula aren & kelapa asli',
+    image: sweetenerImage,
   },
   {
     icon: 'fas fa-seedling',
     title: 'Roasted Peanut',
-    description: 'Kacang sangrai & pengolahan custom',
+    description: 'Kacang sangrai berkualitas',
+    image: peanutImage,
   },
 ]
 
@@ -378,6 +431,31 @@ const testimonials = [
   },
 ]
 
+// Facility Images - Menggunakan gambar lokal .webp
+const facilityImages = [
+  {
+    src: machineImage,
+    alt: 'Mesin Produksi Modern',
+    caption: 'Mesin Modern',
+  },
+  {
+    src: qualityControlImage,
+    alt: 'Quality Control Laboratorium',
+    caption: 'Quality Control',
+  },
+  {
+    src: productionRoomImage,
+    alt: 'Ruang Produksi Steril',
+    caption: 'Ruang Steril',
+  },
+  {
+    src: packagingImage,
+    alt: 'Packaging Modern',
+    caption: 'Packaging Modern',
+  },
+]
+
+// --- Fungsi Navigasi ---
 const goToContact = () => router.push('/contact')
 const goToServices = () => router.push('/services')
 const goToProducts = () => router.push('/products')
@@ -385,18 +463,16 @@ const scrollDown = () => window.scrollBy({ top: window.innerHeight, behavior: 's
 </script>
 
 <style scoped>
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
+@keyframes bounce-slow {
+  0%,
+  100% {
     transform: translateY(0);
   }
+  50% {
+    transform: translateY(-10px);
+  }
 }
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.6s ease-out;
+.animate-bounce-slow {
+  animation: bounce-slow 2s ease-in-out infinite;
 }
 </style>

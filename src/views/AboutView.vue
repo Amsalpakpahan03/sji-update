@@ -1,18 +1,23 @@
 <template>
   <div>
-    <!-- Hero Section - Sama dengan HomeView -->
+    <!-- Hero Section -->
     <div class="relative bg-gradient-to-br from-primary to-primary-dark text-white py-20 px-4">
       <br />
       <div class="container mx-auto text-center">
-        <div class="inline-block px-4 py-1 bg-white/20 rounded-full text-sm mb-4 backdrop-blur-sm">
+        <div
+          class="inline-block px-4 py-1 bg-white/20 rounded-full text-sm mb-4 backdrop-blur-sm animate-fade-in-up"
+        >
           <i class="fas fa-history mr-2"></i> Heritage Since 1980
         </div>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 animate-fade-in-up">
+        <h1
+          class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 animate-fade-in-up"
+          style="animation-delay: 0.1s"
+        >
           Perjalanan <span class="text-yellow-300">Kami</span>
         </h1>
         <p
           class="text-lg sm:text-xl mb-8 opacity-90 animate-fade-in-up"
-          style="animation-delay: 0.1s"
+          style="animation-delay: 0.2s"
         >
           Dari Warisan Keluarga Menuju Solusi Pangan Modern
         </p>
@@ -26,7 +31,7 @@
           <div
             v-for="badge in trustBadges"
             :key="badge"
-            class="flex items-center gap-2 text-gray-600"
+            class="flex items-center gap-2 text-gray-600 animate-fade-in-up"
           >
             <i class="fas fa-check-circle text-green-500"></i>
             <span class="text-sm font-medium">{{ badge }}</span>
@@ -37,7 +42,11 @@
 
     <div class="container mx-auto px-4 py-12">
       <!-- Infographic Image Full Display -->
-      <div class="max-w-6xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden mb-12">
+      <div
+        ref="infographicRef"
+        class="max-w-6xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden mb-12 transition-all duration-700"
+        :class="infographicVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
+      >
         <div class="p-6 sm:p-8">
           <h2 class="text-2xl sm:text-3xl font-bold text-primary mb-4 text-center">
             Timeline Perjalanan SMI
@@ -59,7 +68,12 @@
       </div>
 
       <!-- Company Description -->
-      <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-md p-6 sm:p-8 mb-12">
+      <div
+        ref="companyDescRef"
+        class="max-w-4xl mx-auto bg-white rounded-xl shadow-md p-6 sm:p-8 mb-12 transition-all duration-700"
+        :class="companyDescVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
+        :style="{ transitionDelay: '0.1s' }"
+      >
         <div class="flex items-center gap-3 mb-6">
           <i class="fas fa-industry text-2xl text-primary"></i>
           <h2 class="text-2xl font-bold text-primary">PT Suryamas Jaya Internasional</h2>
@@ -78,20 +92,28 @@
         </p>
       </div>
 
-      <!-- Key Milestones - Style sama dengan Expertise di HomeView -->
+      <!-- Key Milestones -->
       <div class="max-w-6xl mx-auto mb-12">
         <div class="text-center mb-12">
           <span class="text-primary font-semibold text-sm uppercase tracking-wider">Milestone</span>
           <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mt-2">
             Perjalanan <span class="text-primary">Bisnis Kami</span>
           </h2>
-          <div class="w-20 h-1 bg-primary mx-auto mt-4"></div>
+          <div
+            class="w-20 h-1 bg-primary mx-auto mt-4 transition-all duration-700"
+            :class="milestonesTitleVisible ? 'w-20' : 'w-0'"
+          ></div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div
-            v-for="milestone in milestones"
+            v-for="(milestone, idx) in milestones"
             :key="milestone.year"
-            class="group bg-white p-6 rounded-xl shadow-sm hover:shadow-xl transition-all hover:-translate-y-2"
+            :ref="(el) => (milestoneRefs[idx] = el)"
+            class="group bg-white p-6 rounded-xl shadow-sm hover:shadow-xl transition-all hover:-translate-y-2 transition-all duration-700"
+            :class="
+              milestoneVisible[idx] ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+            "
+            :style="{ transitionDelay: idx * 0.1 + 's' }"
           >
             <div class="flex items-start gap-4">
               <div
@@ -111,7 +133,7 @@
         </div>
       </div>
 
-      <!-- Capabilities Grid - Style sama dengan Solutions di HomeView -->
+      <!-- Capabilities Grid -->
       <div class="max-w-6xl mx-auto mb-12">
         <div class="text-center mb-12">
           <span class="text-primary font-semibold text-sm uppercase tracking-wider"
@@ -120,13 +142,21 @@
           <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mt-2">
             Kapabilitas <span class="text-primary">Modern SMI</span>
           </h2>
-          <div class="w-20 h-1 bg-primary mx-auto mt-4"></div>
+          <div
+            class="w-20 h-1 bg-primary mx-auto mt-4 transition-all duration-700"
+            :class="capabilitiesTitleVisible ? 'w-20' : 'w-0'"
+          ></div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <div
-            v-for="cap in capabilities"
+            v-for="(cap, idx) in capabilities"
             :key="cap.title"
-            class="bg-white p-6 rounded-xl shadow-sm hover:shadow-xl transition-all hover:-translate-y-2 text-center group"
+            :ref="(el) => (capabilityRefs[idx] = el)"
+            class="bg-white p-6 rounded-xl shadow-sm hover:shadow-xl transition-all hover:-translate-y-2 text-center group transition-all duration-700"
+            :class="
+              capabilityVisible[idx] ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+            "
+            :style="{ transitionDelay: idx * 0.1 + 's' }"
           >
             <div
               class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-primary transition-all"
@@ -141,7 +171,7 @@
         </div>
       </div>
 
-      <!-- Vision & Mission - Style sama dengan Problems di HomeView -->
+      <!-- Vision & Mission -->
       <div class="max-w-6xl mx-auto mb-12">
         <div class="text-center mb-12">
           <span class="text-primary font-semibold text-sm uppercase tracking-wider"
@@ -150,10 +180,17 @@
           <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mt-2">
             Arah <span class="text-primary">Perusahaan</span>
           </h2>
-          <div class="w-20 h-1 bg-primary mx-auto mt-4"></div>
+          <div
+            class="w-20 h-1 bg-primary mx-auto mt-4 transition-all duration-700"
+            :class="visionTitleVisible ? 'w-20' : 'w-0'"
+          ></div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="group bg-white p-8 rounded-xl shadow-sm hover:shadow-xl transition-all">
+          <div
+            ref="visionRef"
+            class="group bg-white p-8 rounded-xl shadow-sm hover:shadow-xl transition-all transition-all duration-700"
+            :class="visionVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
+          >
             <div
               class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4 group-hover:bg-primary transition-all"
             >
@@ -165,7 +202,12 @@
               Indonesia.
             </p>
           </div>
-          <div class="group bg-white p-8 rounded-xl shadow-sm hover:shadow-xl transition-all">
+          <div
+            ref="missionRef"
+            class="group bg-white p-8 rounded-xl shadow-sm hover:shadow-xl transition-all transition-all duration-700"
+            :class="missionVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
+            :style="{ transitionDelay: '0.1s' }"
+          >
             <div
               class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4 group-hover:bg-primary transition-all"
             >
@@ -196,22 +238,32 @@
         </div>
       </div>
 
-      <!-- Certifications - Style sama dengan Stats di HomeView -->
+      <!-- Certifications -->
       <div
-        class="max-w-6xl mx-auto bg-gradient-to-br from-primary to-primary-dark rounded-xl p-8 text-center"
+        ref="certificationRef"
+        class="max-w-6xl mx-auto bg-gradient-to-br from-primary to-primary-dark rounded-xl p-8 text-center transition-all duration-700"
+        :class="certificationVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
       >
         <h3 class="text-2xl font-bold text-white mb-6">Sertifikasi & Komitmen Kualitas</h3>
         <div class="flex flex-wrap gap-3 justify-center">
-          <span class="bg-white/20 backdrop-blur-sm text-white px-5 py-2 rounded-full text-sm">
+          <span
+            class="bg-white/20 backdrop-blur-sm text-white px-5 py-2 rounded-full text-sm hover:bg-white/30 transition-all"
+          >
             <i class="fas fa-certificate mr-1"></i> HACCP
           </span>
-          <span class="bg-white/20 backdrop-blur-sm text-white px-5 py-2 rounded-full text-sm">
+          <span
+            class="bg-white/20 backdrop-blur-sm text-white px-5 py-2 rounded-full text-sm hover:bg-white/30 transition-all"
+          >
             <i class="fas fa-certificate mr-1"></i> HALAL
           </span>
-          <span class="bg-white/20 backdrop-blur-sm text-white px-5 py-2 rounded-full text-sm">
+          <span
+            class="bg-white/20 backdrop-blur-sm text-white px-5 py-2 rounded-full text-sm hover:bg-white/30 transition-all"
+          >
             <i class="fas fa-certificate mr-1"></i> BPOM MD
           </span>
-          <span class="bg-white/20 backdrop-blur-sm text-white px-5 py-2 rounded-full text-sm">
+          <span
+            class="bg-white/20 backdrop-blur-sm text-white px-5 py-2 rounded-full text-sm hover:bg-white/30 transition-all"
+          >
             <i class="fas fa-certificate mr-1"></i> GMP
           </span>
         </div>
@@ -243,9 +295,32 @@
 
 <script setup>
 import journeyImage from '@/assets/images/perjalanan-kami.webp'
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 
 const modalOpen = ref(false)
+
+// Refs untuk animasi scroll
+const infographicRef = ref(null)
+const companyDescRef = ref(null)
+const milestoneRefs = ref([])
+const capabilityRefs = ref([])
+const visionRef = ref(null)
+const missionRef = ref(null)
+const certificationRef = ref(null)
+
+// State untuk animasi
+const infographicVisible = ref(false)
+const companyDescVisible = ref(false)
+const milestoneVisible = ref([])
+const capabilityVisible = ref([])
+const visionVisible = ref(false)
+const missionVisible = ref(false)
+const certificationVisible = ref(false)
+
+// Title line states
+const milestonesTitleVisible = ref(false)
+const capabilitiesTitleVisible = ref(false)
+const visionTitleVisible = ref(false)
 
 const openModal = () => {
   modalOpen.value = true
@@ -293,6 +368,128 @@ const capabilities = [
     description: 'HACCP, Halal, BPOM, GMP',
   },
 ]
+
+// Setup Intersection Observers
+onMounted(() => {
+  // Set initial arrays
+  milestoneVisible.value = new Array(milestones.length).fill(false)
+  capabilityVisible.value = new Array(capabilities.length).fill(false)
+
+  // Observer untuk infographic
+  const infographicObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) infographicVisible.value = true
+      })
+    },
+    { threshold: 0.3 },
+  )
+  if (infographicRef.value) infographicObserver.observe(infographicRef.value)
+
+  // Observer untuk company description
+  const companyDescObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) companyDescVisible.value = true
+      })
+    },
+    { threshold: 0.3 },
+  )
+  if (companyDescRef.value) companyDescObserver.observe(companyDescRef.value)
+
+  // Observer untuk milestones title
+  const milestonesTitleObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) milestonesTitleVisible.value = true
+      })
+    },
+    { threshold: 0.5 },
+  )
+  const milestonesTitleEl = document.querySelector('.milestones-title')
+  if (milestonesTitleEl) milestonesTitleObserver.observe(milestonesTitleEl)
+
+  // Observer untuk capabilities title
+  const capabilitiesTitleObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) capabilitiesTitleVisible.value = true
+      })
+    },
+    { threshold: 0.5 },
+  )
+  const capabilitiesTitleEl = document.querySelector('.capabilities-title')
+  if (capabilitiesTitleEl) capabilitiesTitleObserver.observe(capabilitiesTitleEl)
+
+  // Observer untuk vision title
+  const visionTitleObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) visionTitleVisible.value = true
+      })
+    },
+    { threshold: 0.5 },
+  )
+  const visionTitleEl = document.querySelector('.vision-title')
+  if (visionTitleEl) visionTitleObserver.observe(visionTitleEl)
+
+  // Observer untuk milestones cards
+  const milestoneObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const index = milestoneRefs.value.findIndex((ref) => ref === entry.target)
+        if (index !== -1 && entry.isIntersecting) milestoneVisible.value[index] = true
+      })
+    },
+    { threshold: 0.3 },
+  )
+  milestoneRefs.value.forEach((ref) => ref && milestoneObserver.observe(ref))
+
+  // Observer untuk capabilities cards
+  const capabilityObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const index = capabilityRefs.value.findIndex((ref) => ref === entry.target)
+        if (index !== -1 && entry.isIntersecting) capabilityVisible.value[index] = true
+      })
+    },
+    { threshold: 0.3 },
+  )
+  capabilityRefs.value.forEach((ref) => ref && capabilityObserver.observe(ref))
+
+  // Observer untuk vision
+  const visionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) visionVisible.value = true
+      })
+    },
+    { threshold: 0.3 },
+  )
+  if (visionRef.value) visionObserver.observe(visionRef.value)
+
+  // Observer untuk mission
+  const missionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) missionVisible.value = true
+      })
+    },
+    { threshold: 0.3 },
+  )
+  if (missionRef.value) missionObserver.observe(missionRef.value)
+
+  // Observer untuk certification
+  const certificationObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) certificationVisible.value = true
+      })
+    },
+    { threshold: 0.3 },
+  )
+  if (certificationRef.value) certificationObserver.observe(certificationRef.value)
+})
 </script>
 
 <style scoped>
@@ -307,6 +504,38 @@ const capabilities = [
   }
 }
 .animate-fade-in-up {
-  animation: fadeInUp 0.6s ease-out;
+  animation: fadeInUp 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+/* Transition untuk scroll animation */
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 700ms;
+}
+
+.opacity-0 {
+  opacity: 0;
+}
+
+.opacity-100 {
+  opacity: 1;
+}
+
+.translate-y-0 {
+  transform: translateY(0);
+}
+
+.translate-y-10 {
+  transform: translateY(2.5rem);
+}
+
+.w-0 {
+  width: 0;
+}
+
+.w-20 {
+  width: 5rem;
 }
 </style>

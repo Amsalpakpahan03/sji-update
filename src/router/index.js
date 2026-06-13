@@ -34,7 +34,15 @@ const router = createRouter({
       component: () => import('../views/ContactPage.vue'),
       meta: { title: 'Kontak - SMI Food Partner' }
     }
-  ]
+  ],
+  // Ini yang penting: scroll ke atas setiap ganti halaman
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) {
+      return savedPosition
+    } else {
+      return { top: 0, behavior: 'smooth' }
+    }
+  }
 })
 
 // Update document title based on route

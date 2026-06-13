@@ -1,12 +1,14 @@
 <template>
-  <a :href="whatsappLink" target="_blank" class="whatsapp-float group">
-    <div class="relative">
-      <div class="absolute inset-0 bg-green-500 rounded-full animate-ping opacity-75"></div>
-      <div class="relative bg-green-500 w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition-all group-hover:scale-110">
-        <i class="fab fa-whatsapp text-white text-2xl"></i>
-      </div>
+  <a 
+    :href="whatsappLink" 
+    target="_blank" 
+    rel="noopener noreferrer"
+    class="whatsapp-float"
+  >
+    <div class="whatsapp-button">
+      <i class="fab fa-whatsapp"></i>
+      <span class="whatsapp-tooltip">Chat via WhatsApp</span>
     </div>
-    <span class="whatsapp-tooltip">Chat dengan kami</span>
   </a>
 </template>
 
@@ -19,39 +21,129 @@ const whatsappLink = `https://wa.me/${phoneNumber}?text=${message}`
 <style scoped>
 .whatsapp-float {
   position: fixed;
-  bottom: 2rem;
-  right: 1rem;
-  z-index: 100;
+  bottom: 16px;
+  left: 16px;
+  z-index: 999;
+  transition: all 0.3s ease;
+}
+
+.whatsapp-button {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
   cursor: pointer;
 }
 
+.whatsapp-button i {
+  font-size: 28px;
+  color: white;
+}
+
+.whatsapp-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Tooltip - posisi di sebelah kiri */
 .whatsapp-tooltip {
   position: absolute;
-  right: 70px;
+  left: 70px;
   top: 50%;
   transform: translateY(-50%);
-  background: white;
-  color: #333;
-  padding: 0.5rem 1rem;
+  background: #1f2937;
+  color: white;
+  padding: 8px 12px;
   border-radius: 8px;
-  font-size: 0.875rem;
+  font-size: 12px;
+  font-weight: 500;
   white-space: nowrap;
   opacity: 0;
   visibility: hidden;
-  transition: all 0.3s;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  pointer-events: none;
+  font-family: 'Inter', sans-serif;
 }
 
-.whatsapp-float:hover .whatsapp-tooltip {
+.whatsapp-tooltip::after {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 6px 6px 6px 0;
+  border-style: solid;
+  border-color: transparent #1f2937 transparent transparent;
+}
+
+.whatsapp-button:hover .whatsapp-tooltip {
   opacity: 1;
   visibility: visible;
-  right: 80px;
+  left: 80px;
 }
 
-@media (min-width: 768px) {
+/* Tambahan efek pulse agar lebih menarik (opsional) */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+.whatsapp-button {
+  animation: pulse 2s infinite;
+}
+
+.whatsapp-button:hover {
+  animation: none;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
   .whatsapp-float {
-    right: 2rem;
-    bottom: 2rem;
+    bottom: 12px;
+    left: 12px;
+  }
+  
+  .whatsapp-button {
+    width: 48px;
+    height: 48px;
+  }
+  
+  .whatsapp-button i {
+    font-size: 24px;
+  }
+  
+  .whatsapp-tooltip {
+    display: none;
+  }
+  
+  /* Matikan pulse animation di mobile agar tidak mengganggu */
+  .whatsapp-button {
+    animation: none;
+  }
+}
+
+/* Desktop */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .whatsapp-button {
+    width: 52px;
+    height: 52px;
+  }
+  
+  .whatsapp-button i {
+    font-size: 26px;
   }
 }
 </style>

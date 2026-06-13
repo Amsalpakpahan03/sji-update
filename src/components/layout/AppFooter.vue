@@ -47,8 +47,14 @@
       </div>
 
       <div class="border-t border-gray-800 pt-6 text-center text-gray-400 text-sm">
-        <p>&copy; 2024 PT Suryamas Jaya Internasional. All rights reserved.</p>
+        <p>&copy; {{ currentYear }} PT Suryamas Jaya Internasional. All rights reserved.</p>
       </div>
     </div>
   </footer>
 </template>
+
+<script setup>
+import { ref, onMounted } from 'vue'
+
+const currentYear = ref(new Date().getFullYear())
+</script>
