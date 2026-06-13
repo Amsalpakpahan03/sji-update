@@ -4,18 +4,21 @@
       <button class="carousel-btn prev" @click="prevSlide">
         <i class="fas fa-chevron-left"></i>
       </button>
-      
+
       <div class="carousel-track" ref="trackRef">
-        <div v-for="(item, idx) in items" :key="idx" 
-             class="carousel-slide"
-             :class="{ active: idx === currentIndex }"
-             @click="$emit('select', item)">
+        <div
+          v-for="(item, idx) in items"
+          :key="idx"
+          class="carousel-slide"
+          :class="{ active: idx === currentIndex }"
+          @click="$emit('select', item)"
+        >
           <div class="slide-content">
             <!-- Gambar Produk -->
             <div class="slide-image">
-              <img 
-                v-if="item.image" 
-                :src="item.image" 
+              <img
+                v-if="item.image"
+                :src="item.image"
                 :alt="item.title"
                 class="product-img"
                 loading="lazy"
@@ -32,44 +35,48 @@
             </div>
             <!-- Mobile indicator -->
             <div class="mobile-indicator mobile-only">
-              <span class="tap-text"><i class="fas fa-hand-pointer"></i> Tap untuk lihat detail</span>
+              <span class="tap-text"
+                ><i class="fas fa-hand-pointer"></i> Tap untuk lihat detail</span
+              >
             </div>
           </div>
         </div>
       </div>
-      
+
       <button class="carousel-btn next" @click="nextSlide">
         <i class="fas fa-chevron-right"></i>
       </button>
     </div>
-    
+
     <!-- Indicators -->
     <div class="carousel-indicators">
-      <button v-for="(item, idx) in items" :key="idx"
-              class="indicator"
-              :class="{ active: idx === currentIndex }"
-              @click="goToSlide(idx)">
-      </button>
+      <button
+        v-for="(item, idx) in items"
+        :key="idx"
+        class="indicator"
+        :class="{ active: idx === currentIndex }"
+        @click="goToSlide(idx)"
+      ></button>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, nextTick } from 'vue'
+import { nextTick, onMounted, onUnmounted, ref } from 'vue'
 
 const props = defineProps({
   items: {
     type: Array,
-    required: true
+    required: true,
   },
   autoplay: {
     type: Boolean,
-    default: false
+    default: false,
   },
   interval: {
     type: Number,
-    default: 4000
-  }
+    default: 4000,
+  },
 })
 
 const emit = defineEmits(['select'])
@@ -82,21 +89,21 @@ let touchEndX = 0
 
 const scrollToActiveSlide = () => {
   if (!trackRef.value) return
-  
+
   nextTick(() => {
     const slides = trackRef.value.children
     if (slides.length === 0) return
-    
+
     const activeSlide = slides[currentIndex.value]
     if (activeSlide) {
       const containerWidth = trackRef.value.parentElement?.offsetWidth || 0
       const slideWidth = activeSlide.offsetWidth
       const slideLeft = activeSlide.offsetLeft
-      const scrollPosition = slideLeft - (containerWidth / 2) + (slideWidth / 2)
-      
+      const scrollPosition = slideLeft - containerWidth / 2 + slideWidth / 2
+
       trackRef.value.scrollTo({
         left: Math.max(0, scrollPosition),
-        behavior: 'smooth'
+        behavior: 'smooth',
       })
     }
   })
@@ -145,26 +152,26 @@ const handleTouchEnd = (e) => {
 
 const handleScroll = () => {
   if (!trackRef.value) return
-  
+
   const containerWidth = trackRef.value.parentElement?.offsetWidth || 0
   const scrollLeft = trackRef.value.scrollLeft
   const slides = trackRef.value.children
-  
+
   let closestIndex = 0
   let minDistance = Infinity
-  
+
   for (let i = 0; i < slides.length; i++) {
     const slide = slides[i]
     const slideCenter = slide.offsetLeft + slide.offsetWidth / 2
     const viewportCenter = scrollLeft + containerWidth / 2
     const distance = Math.abs(slideCenter - viewportCenter)
-    
+
     if (distance < minDistance) {
       minDistance = distance
       closestIndex = i
     }
   }
-  
+
   if (closestIndex !== currentIndex.value) {
     currentIndex.value = closestIndex
   }
@@ -193,13 +200,13 @@ const handleResize = () => {
 onMounted(() => {
   startAutoplay()
   window.addEventListener('resize', handleResize)
-  
+
   if (trackRef.value) {
     trackRef.value.addEventListener('touchstart', handleTouchStart)
     trackRef.value.addEventListener('touchend', handleTouchEnd)
     trackRef.value.addEventListener('scroll', handleScroll)
   }
-  
+
   setTimeout(() => {
     scrollToActiveSlide()
   }, 100)
@@ -270,11 +277,11 @@ onUnmounted(() => {
   .product-carousel {
     padding: 0.5rem 2rem;
   }
-  
+
   .carousel-slide {
     flex: 0 0 55%;
   }
-  
+
   .carousel-track {
     gap: 1.25rem;
   }
@@ -291,11 +298,11 @@ onUnmounted(() => {
   .product-carousel {
     padding: 0.5rem 2.5rem;
   }
-  
+
   .carousel-slide {
     flex: 0 0 28%;
   }
-  
+
   .carousel-track {
     gap: 1.5rem;
   }
@@ -440,11 +447,11 @@ onUnmounted(() => {
   .mobile-only {
     display: block;
   }
-  
+
   .desktop-only {
     display: none;
   }
-  
+
   .slide-desc {
     margin-bottom: 0.5rem;
   }
@@ -598,7 +605,7 @@ onUnmounted(() => {
   .carousel-btn {
     display: none;
   }
-  
+
   .product-carousel {
     padding: 0.5rem 0;
   }
