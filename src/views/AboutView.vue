@@ -287,6 +287,7 @@ import journeyImage from '@/assets/images/perjalanan-kami.webp'
 import bpomImage from '@/assets/images/trust_badges/BPOM.webp'
 import gmpImage from '@/assets/images/trust_badges/GMP.webp'
 import haccpImage from '@/assets/images/trust_badges/HACCP.webp'
+import nkvImage from '@/assets/images/trust_badges/NKV.webp'
 import halalImage from '@/assets/images/trust_badges/Sertifikasi-Halal.webp'
 import { onMounted, ref } from 'vue'
 
@@ -330,6 +331,7 @@ const trustBadges = [
   { id: 2, name: 'GMP Standard', image: gmpImage },
   { id: 3, name: 'HACCP Certified', image: haccpImage },
   { id: 4, name: 'Sertifikasi Halal', image: halalImage },
+  { id: 5, name: 'NKV Certified', image: nkvImage },
 ]
 const certifications = ['HACCP', 'HALAL', 'BPOM MD', 'GMP', 'NKV']
 

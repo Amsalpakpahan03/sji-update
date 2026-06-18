@@ -365,6 +365,7 @@ import { useRouter } from 'vue-router'
 import bpomImage from '@/assets/images/trust_badges/BPOM.webp'
 import gmpImage from '@/assets/images/trust_badges/GMP.webp'
 import haccpImage from '@/assets/images/trust_badges/HACCP.webp'
+import nkvImage from '@/assets/images/trust_badges/NKV.webp'
 import halalImage from '@/assets/images/trust_badges/Sertifikasi-Halal.webp'
 
 // ===== IMPORT GAMBAR FACILITY (TAMBAHKAN INI) =====
@@ -416,6 +417,11 @@ const trustBadges = [
     id: 4,
     name: 'Sertifikasi Halal',
     image: halalImage,
+  },
+  {
+    id: 5,
+    name: 'NKV Certified',
+    image: nkvImage,
   },
 ]
 

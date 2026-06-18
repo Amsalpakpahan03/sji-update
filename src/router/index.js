@@ -8,31 +8,31 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: HomeView,
-      meta: { title: 'Beranda - SJI Food Partner' },
+      meta: { title: 'Beranda - SJI Food Manufacture' },
     },
     {
       path: '/about',
       name: 'about',
       component: () => import('../views/AboutView.vue'),
-      meta: { title: 'Tentang Kami - SJI Food Partner' },
+      meta: { title: 'Tentang Kami - SJI Food Manufacture' },
     },
     {
       path: '/services',
       name: 'services',
       component: () => import('../views/ServicesPage.vue'),
-      meta: { title: 'Layanan - SJI Food Partner' },
+      meta: { title: 'Layanan - SJI Food Manufacture' },
     },
     {
       path: '/products',
       name: 'products',
       component: () => import('../views/ProductsPage.vue'),
-      meta: { title: 'Produk - SJI Food Partner' },
+      meta: { title: 'Produk - SJI Food Manufacture' },
     },
     {
       path: '/contact',
       name: 'contact',
       component: () => import('../views/ContactPage.vue'),
-      meta: { title: 'Kontak - SJI Food Partner' },
+      meta: { title: 'Kontak - SJI Food Manufacture' },
     },
   ],
   // Ini yang penting: scroll ke atas setiap ganti halaman
@@ -47,7 +47,7 @@ const router = createRouter({
 
 // Update document title based on route
 router.beforeEach((to, from, next) => {
-  document.title = to.meta.title || 'SJI Food Partner'
+  document.title = to.meta.title || 'SJI Food Manufacture'
   next()
 })
 

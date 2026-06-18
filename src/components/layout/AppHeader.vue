@@ -10,7 +10,7 @@
           <i class="fas fa-industry text-2xl text-secondary"></i>
           <div class="flex flex-col">
             <span class="text-xl font-bold text-red-600">SJI</span>
-            <span class="text-xs text-gray-500 tracking-wide">Food Partner</span>
+            <span class="text-xs text-gray-500 tracking-wide">Food Manufacture</span>
           </div>
         </div>
 
