@@ -13,7 +13,7 @@
           class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 animate-fade-in-up"
           style="animation-delay: 0.1s"
         >
-          Layanan <span class="text-yellow-300">OEM & Private Label</span>
+          Layanan <span class="text-secondary">OEM & Private Label</span>
         </h1>
         <p
           class="text-lg sm:text-xl mb-8 opacity-90 animate-fade-in-up"
@@ -28,11 +28,11 @@
       <!-- Intro Section -->
       <div
         ref="introRef"
-        class="max-w-4xl mx-auto bg-blue-50 border-l-4 border-primary p-6 rounded-lg mb-12 transition-all duration-700"
+        class="max-w-4xl mx-auto bg-secondary/10 border-l-4 border-secondary p-6 rounded-lg mb-12 transition-all duration-700"
         :class="introVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
       >
         <p class="text-gray-700 leading-relaxed mb-3">
-          SMI membantu berbagai brand dan pelaku usaha mengembangkan produk mereka melalui layanan
+          SJI membantu berbagai brand dan pelaku usaha mengembangkan produk mereka melalui layanan
           OEM dan private label yang fleksibel dan kolaboratif.
         </p>
         <p class="text-gray-700 leading-relaxed">
@@ -67,7 +67,7 @@
           >
             <div class="flex items-start gap-4">
               <div
-                class="w-14 h-14 bg-gradient-to-br from-primary to-primary-dark rounded-xl flex items-center justify-center flex-shrink-0"
+                class="w-14 h-14 bg-secondary rounded-xl flex items-center justify-center flex-shrink-0"
               >
                 <i :class="[service.icon, 'text-white text-2xl']"></i>
               </div>
@@ -79,7 +79,7 @@
                     :key="item"
                     class="text-gray-600 flex items-center gap-2"
                   >
-                    <i class="fas fa-check-circle text-primary text-sm"></i>
+                    <i class="fas fa-check-circle text-secondary text-sm"></i>
                     {{ item }}
                   </li>
                 </ul>
@@ -113,10 +113,10 @@
             :style="{ transitionDelay: idx * 0.08 + 's' }"
           >
             <div
-              class="absolute top-0 right-0 w-20 h-20 bg-primary/5 rounded-bl-full group-hover:bg-primary/10 transition-all"
+              class="absolute top-0 right-0 w-20 h-20 bg-secondary/5 rounded-bl-full group-hover:bg-secondary/10 transition-all"
             ></div>
             <div
-              class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4 group-hover:scale-110 transition-all"
+              class="w-12 h-12 bg-secondary text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4 group-hover:scale-110 transition-all"
             >
               {{ idx + 1 }}
             </div>
@@ -137,9 +137,9 @@
           <p class="mb-6 opacity-90">Konsultasikan kebutuhan produk Anda dengan tim ahli kami</p>
           <button
             @click="goToContact"
-            class="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-all transform hover:scale-105 shadow-md hover:shadow-lg"
+            class="bg-secondary text-primary-dark px-8 py-3 rounded-lg font-semibold hover:bg-secondary-dark transition-all transform hover:scale-105 shadow-md hover:shadow-lg"
           >
-            Konsultasi Gratis →
+            Diskusikan Ide Produk Anda →
           </button>
         </div>
       </div>
@@ -206,9 +206,8 @@ const steps = [
 
 const goToContact = () => router.push('/contact')
 
-// Setup Intersection Observers untuk animasi scroll
+// Setup Intersection Observers
 onMounted(() => {
-  // Set initial arrays
   serviceVisible.value = new Array(services.length).fill(false)
   stepVisible.value = new Array(steps.length).fill(false)
 
@@ -236,7 +235,7 @@ onMounted(() => {
   const stepsTitleEl = document.querySelector('.steps-title')
   if (stepsTitleEl) stepsTitleObserver.observe(stepsTitleEl)
 
-  // Observer untuk intro section
+  // Observer untuk intro
   const introObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -275,7 +274,7 @@ onMounted(() => {
   )
   stepRefs.value.forEach((ref) => ref && stepObserver.observe(ref))
 
-  // Observer untuk CTA section
+  // Observer untuk CTA
   const ctaObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -304,7 +303,6 @@ onMounted(() => {
   opacity: 0;
 }
 
-/* Transition untuk scroll animation */
 .transition-all {
   transition-property: all;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
@@ -314,23 +312,18 @@ onMounted(() => {
 .opacity-0 {
   opacity: 0;
 }
-
 .opacity-100 {
   opacity: 1;
 }
-
 .translate-y-0 {
   transform: translateY(0);
 }
-
 .translate-y-10 {
   transform: translateY(2.5rem);
 }
-
 .w-0 {
   width: 0;
 }
-
 .w-20 {
   width: 5rem;
 }

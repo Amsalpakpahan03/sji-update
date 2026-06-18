@@ -1,16 +1,18 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{vue,js,ts,jsx,tsx}",
-  ],
+  content: ['./index.html', './src/**/*.{vue,js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#1a5f7a',
-          dark: '#0e3f52',
-          light: '#2c8cb0',
+          DEFAULT: '#0058A3', // warna biru baru
+          dark: '#003d73', // lebih gelap
+          light: '#2b7fc9', // lebih terang
+        },
+        secondary: {
+          DEFAULT: '#FCD34D', // yellow-300 (sama dengan text-yellow-300)
+          dark: '#eab308', // yellow-500 (lebih gelap)
+          light: '#fde68a', // yellow-200 (lebih terang)
         },
       },
       fontFamily: {

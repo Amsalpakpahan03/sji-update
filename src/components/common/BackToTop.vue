@@ -1,15 +1,11 @@
 <template>
-  <button 
-    v-show="show" 
-    @click="scrollToTop" 
-    class="back-to-top"
-  >
+  <button v-show="show" @click="scrollToTop" class="back-to-top bg-primary">
     <i class="fas fa-arrow-up"></i>
   </button>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 
 const show = ref(false)
 
@@ -37,7 +33,6 @@ onUnmounted(() => {
   right: 16px;
   width: 48px;
   height: 48px;
-  background: #1a5f7a;
   color: white;
   border: none;
   border-radius: 50%;

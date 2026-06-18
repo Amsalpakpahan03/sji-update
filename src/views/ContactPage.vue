@@ -160,16 +160,21 @@ const contactFormVisible = ref(false)
 const whatsappVisible = ref(false)
 
 const contactInfo = [
-  { icon: 'fas fa-map-marker-alt', label: 'Alamat', value: 'Banjar, Jawa Barat, Indonesia' },
-  { icon: 'fas fa-phone', label: 'Phone', value: '081617632007 (Sarah)' },
+  {
+    icon: 'fas fa-map-marker-alt',
+    label: 'Alamat',
+    value:
+      'Jl. Raya Ir. Purnomo Sidi, RT/RW 005/004, Lingkar Bojongsari Bojong Kantong, Kota Banjar, Jawa Barat, Indonesia',
+  },
+  { icon: 'fas fa-phone', label: 'Phone', value: '081310000442' },
   { icon: 'fas fa-envelope', label: 'Email', value: 'info@suryamasinternasional.com' },
   { icon: 'fas fa-globe', label: 'Website', value: 'suryamasinternasional.com' },
-  { icon: 'fab fa-instagram', label: 'Social Media', value: '@SMIfoodpartner' },
+  // { icon: 'fab fa-instagram', label: 'Social Media', value: '@SJIfoodpartner' },
 ]
 
 const phoneNumber = '6281617632007'
 const message = encodeURIComponent(
-  'Halo SMI, saya tertarik dengan layanan OEM/Private Label. Mohon informasinya. Terima kasih.',
+  'Halo SJI, saya tertarik dengan layanan OEM/Private Label. Mohon informasinya. Terima kasih.',
 )
 const whatsappLink = `https://wa.me/${phoneNumber}?text=${message}`
 

@@ -13,7 +13,7 @@
           class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 animate-fade-in-up"
           style="animation-delay: 0.1s"
         >
-          Perjalanan <span class="text-yellow-300">Kami</span>
+          Perjalanan <span class="text-secondary">Kami</span>
         </h1>
         <p
           class="text-lg sm:text-xl mb-8 opacity-90 animate-fade-in-up"
@@ -30,11 +30,11 @@
         <div class="flex flex-wrap justify-center items-center gap-8 md:gap-12">
           <div
             v-for="badge in trustBadges"
-            :key="badge"
-            class="flex items-center gap-2 text-gray-600 animate-fade-in-up"
+            :key="badge.id"
+            class="flex flex-col items-center gap-1"
           >
-            <i class="fas fa-check-circle text-green-500"></i>
-            <span class="text-sm font-medium">{{ badge }}</span>
+            <img :src="badge.image" :alt="badge.name" class="h-12 md:h-14 w-auto object-contain" />
+            <span class="text-xs font-medium text-gray-600">{{ badge.name }}</span>
           </div>
         </div>
       </div>
@@ -49,7 +49,7 @@
       >
         <div class="p-6 sm:p-8">
           <h2 class="text-2xl sm:text-3xl font-bold text-primary mb-4 text-center">
-            Timeline Perjalanan SMI
+            Timeline Perjalanan SJI
           </h2>
           <div class="relative rounded-lg overflow-hidden shadow-md">
             <img
@@ -75,19 +75,19 @@
         :style="{ transitionDelay: '0.1s' }"
       >
         <div class="flex items-center gap-3 mb-6">
-          <i class="fas fa-industry text-2xl text-primary"></i>
+          <i class="fas fa-industry text-2xl text-secondary"></i>
           <h2 class="text-2xl font-bold text-primary">PT Suryamas Jaya Internasional</h2>
         </div>
         <p class="text-gray-700 leading-relaxed mb-4">
-          PT Suryamas Jaya Internasional (SMI) merupakan perusahaan pengolahan pangan Indonesia yang
+          PT Suryamas Jaya Internasional (SJI) merupakan perusahaan pengolahan pangan Indonesia yang
           berkembang dari pengalaman panjang keluarga di industri makanan sejak tahun 1980.
         </p>
         <p class="text-gray-700 leading-relaxed mb-4">
-          Perjalanan tersebut dimulai dari industri pengolahan abon di Boyolali, Jawa Tengah —
-          daerah yang dikenal sebagai salah satu sentra peternakan sapi terbesar di Indonesia.
+          Perjalanan tersebut dimulai dari industri pengolahan abon di Boyolali, Jawa Tengah, daerah
+          yang dikenal sebagai salah satu sentra peternakan sapi terbesar di Indonesia.
         </p>
         <p class="text-gray-700 leading-relaxed">
-          Hari ini, SMI hadir sebagai partner manufaktur pangan yang fleksibel, adaptif, dan
+          Hari ini, SJI hadir sebagai partner manufaktur pangan yang fleksibel, adaptif, dan
           berorientasi pada pertumbuhan jangka panjang bersama para mitra bisnis.
         </p>
       </div>
@@ -117,10 +117,10 @@
           >
             <div class="flex items-start gap-4">
               <div
-                class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-primary transition-all"
+                class="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-secondary transition-all"
               >
                 <span
-                  class="text-xl font-bold text-primary group-hover:text-white transition-all"
+                  class="text-xl font-bold text-secondary group-hover:text-white transition-all"
                   >{{ milestone.year }}</span
                 >
               </div>
@@ -140,7 +140,7 @@
             >Kapabilitas</span
           >
           <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mt-2">
-            Kapabilitas <span class="text-primary">Modern SMI</span>
+            Kapabilitas <span class="text-primary">Modern SJI</span>
           </h2>
           <div
             class="w-20 h-1 bg-primary mx-auto mt-4 transition-all duration-700"
@@ -159,10 +159,10 @@
             :style="{ transitionDelay: idx * 0.1 + 's' }"
           >
             <div
-              class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-primary transition-all"
+              class="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-secondary transition-all"
             >
               <i
-                :class="[cap.icon, 'text-2xl text-primary group-hover:text-white transition-all']"
+                :class="[cap.icon, 'text-2xl text-secondary group-hover:text-white transition-all']"
               ></i>
             </div>
             <h3 class="font-bold text-gray-800 mb-2">{{ cap.title }}</h3>
@@ -192,11 +192,13 @@
             :class="visionVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
           >
             <div
-              class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4 group-hover:bg-primary transition-all"
+              class="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mb-4 group-hover:bg-secondary transition-all"
             >
-              <i class="fas fa-eye text-2xl text-primary group-hover:text-white transition-all"></i>
+              <i
+                class="fas fa-eye text-2xl text-secondary group-hover:text-white transition-all"
+              ></i>
             </div>
-            <h4 class="text-xl font-bold text-primary mb-3">Visi</h4>
+            <h4 class="text-xl font-bold text-secondary mb-3">Visi</h4>
             <p class="text-gray-700">
               Menjadi mitra manufaktur pangan terpercaya yang mendukung pertumbuhan brand-brand
               Indonesia.
@@ -209,28 +211,28 @@
             :style="{ transitionDelay: '0.1s' }"
           >
             <div
-              class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4 group-hover:bg-primary transition-all"
+              class="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mb-4 group-hover:bg-secondary transition-all"
             >
               <i
-                class="fas fa-bullseye text-2xl text-primary group-hover:text-white transition-all"
+                class="fas fa-bullseye text-2xl text-secondary group-hover:text-white transition-all"
               ></i>
             </div>
-            <h4 class="text-xl font-bold text-primary mb-3">Misi</h4>
+            <h4 class="text-xl font-bold text-secondary mb-3">Misi</h4>
             <ul class="text-gray-700 space-y-2">
               <li class="flex items-start gap-2">
-                <i class="fas fa-check-circle text-primary mt-1 text-sm"></i>
+                <i class="fas fa-check-circle text-secondary mt-1 text-sm"></i>
                 <span>Solusi manufaktur fleksibel & adaptif</span>
               </li>
               <li class="flex items-start gap-2">
-                <i class="fas fa-check-circle text-primary mt-1 text-sm"></i>
+                <i class="fas fa-check-circle text-secondary mt-1 text-sm"></i>
                 <span>Standar kualitas & keamanan pangan tertinggi</span>
               </li>
               <li class="flex items-start gap-2">
-                <i class="fas fa-check-circle text-primary mt-1 text-sm"></i>
+                <i class="fas fa-check-circle text-secondary mt-1 text-sm"></i>
                 <span>Kemitraan jangka panjang saling menguntungkan</span>
               </li>
               <li class="flex items-start gap-2">
-                <i class="fas fa-check-circle text-primary mt-1 text-sm"></i>
+                <i class="fas fa-check-circle text-secondary mt-1 text-sm"></i>
                 <span>Inovasi sesuai kebutuhan pasar Indonesia</span>
               </li>
             </ul>
@@ -247,24 +249,11 @@
         <h3 class="text-2xl font-bold text-white mb-6">Sertifikasi & Komitmen Kualitas</h3>
         <div class="flex flex-wrap gap-3 justify-center">
           <span
+            v-for="cert in certifications"
+            :key="cert"
             class="bg-white/20 backdrop-blur-sm text-white px-5 py-2 rounded-full text-sm hover:bg-white/30 transition-all"
           >
-            <i class="fas fa-certificate mr-1"></i> HACCP
-          </span>
-          <span
-            class="bg-white/20 backdrop-blur-sm text-white px-5 py-2 rounded-full text-sm hover:bg-white/30 transition-all"
-          >
-            <i class="fas fa-certificate mr-1"></i> HALAL
-          </span>
-          <span
-            class="bg-white/20 backdrop-blur-sm text-white px-5 py-2 rounded-full text-sm hover:bg-white/30 transition-all"
-          >
-            <i class="fas fa-certificate mr-1"></i> BPOM MD
-          </span>
-          <span
-            class="bg-white/20 backdrop-blur-sm text-white px-5 py-2 rounded-full text-sm hover:bg-white/30 transition-all"
-          >
-            <i class="fas fa-certificate mr-1"></i> GMP
+            <i class="fas fa-certificate mr-1 text-secondary"></i> {{ cert }}
           </span>
         </div>
       </div>
@@ -285,7 +274,7 @@
         </button>
         <img
           :src="journeyImage"
-          alt="Perjalanan SMI Full Size"
+          alt="Perjalanan SJI Full Size"
           class="w-full h-auto rounded-lg shadow-2xl"
         />
       </div>
@@ -295,6 +284,10 @@
 
 <script setup>
 import journeyImage from '@/assets/images/perjalanan-kami.webp'
+import bpomImage from '@/assets/images/trust_badges/BPOM.webp'
+import gmpImage from '@/assets/images/trust_badges/GMP.webp'
+import haccpImage from '@/assets/images/trust_badges/HACCP.webp'
+import halalImage from '@/assets/images/trust_badges/Sertifikasi-Halal.webp'
 import { onMounted, ref } from 'vue'
 
 const modalOpen = ref(false)
@@ -332,7 +325,13 @@ const closeModal = () => {
   document.body.style.overflow = ''
 }
 
-const trustBadges = ['Terdaftar BPOM', 'Sertifikasi Halal', 'HACCP Certified', 'GMP Standard']
+const trustBadges = [
+  { id: 1, name: 'Terdaftar BPOM', image: bpomImage },
+  { id: 2, name: 'GMP Standard', image: gmpImage },
+  { id: 3, name: 'HACCP Certified', image: haccpImage },
+  { id: 4, name: 'Sertifikasi Halal', image: halalImage },
+]
+const certifications = ['HACCP', 'HALAL', 'BPOM MD', 'GMP']
 
 const milestones = [
   {
@@ -369,13 +368,11 @@ const capabilities = [
   },
 ]
 
-// Setup Intersection Observers
+// Setup Intersection Observers (sama seperti sebelumnya)
 onMounted(() => {
-  // Set initial arrays
   milestoneVisible.value = new Array(milestones.length).fill(false)
   capabilityVisible.value = new Array(capabilities.length).fill(false)
 
-  // Observer untuk infographic
   const infographicObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -386,7 +383,6 @@ onMounted(() => {
   )
   if (infographicRef.value) infographicObserver.observe(infographicRef.value)
 
-  // Observer untuk company description
   const companyDescObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -397,7 +393,6 @@ onMounted(() => {
   )
   if (companyDescRef.value) companyDescObserver.observe(companyDescRef.value)
 
-  // Observer untuk milestones title
   const milestonesTitleObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -409,7 +404,6 @@ onMounted(() => {
   const milestonesTitleEl = document.querySelector('.milestones-title')
   if (milestonesTitleEl) milestonesTitleObserver.observe(milestonesTitleEl)
 
-  // Observer untuk capabilities title
   const capabilitiesTitleObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -421,7 +415,6 @@ onMounted(() => {
   const capabilitiesTitleEl = document.querySelector('.capabilities-title')
   if (capabilitiesTitleEl) capabilitiesTitleObserver.observe(capabilitiesTitleEl)
 
-  // Observer untuk vision title
   const visionTitleObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -433,7 +426,6 @@ onMounted(() => {
   const visionTitleEl = document.querySelector('.vision-title')
   if (visionTitleEl) visionTitleObserver.observe(visionTitleEl)
 
-  // Observer untuk milestones cards
   const milestoneObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -445,7 +437,6 @@ onMounted(() => {
   )
   milestoneRefs.value.forEach((ref) => ref && milestoneObserver.observe(ref))
 
-  // Observer untuk capabilities cards
   const capabilityObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -457,7 +448,6 @@ onMounted(() => {
   )
   capabilityRefs.value.forEach((ref) => ref && capabilityObserver.observe(ref))
 
-  // Observer untuk vision
   const visionObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -468,7 +458,6 @@ onMounted(() => {
   )
   if (visionRef.value) visionObserver.observe(visionRef.value)
 
-  // Observer untuk mission
   const missionObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -479,7 +468,6 @@ onMounted(() => {
   )
   if (missionRef.value) missionObserver.observe(missionRef.value)
 
-  // Observer untuk certification
   const certificationObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {

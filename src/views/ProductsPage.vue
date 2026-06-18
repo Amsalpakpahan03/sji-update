@@ -13,7 +13,7 @@
           class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 animate-fade-in-up"
           style="animation-delay: 0.1s"
         >
-          Keahlian & <span class="text-yellow-300">Produk Kami</span>
+          Keahlian & <span class="text-secondary">Produk Kami</span>
         </h1>
         <p
           class="text-lg sm:text-xl mb-8 opacity-90 animate-fade-in-up"
@@ -64,7 +64,7 @@
             <!-- Product Content -->
             <div class="p-6">
               <div class="flex items-center gap-2 mb-3">
-                <i :class="[product.icon, 'text-2xl text-primary']"></i>
+                <i :class="[product.icon, 'text-2xl text-secondary']"></i>
                 <h3 class="text-xl font-bold text-gray-800">{{ product.title }}</h3>
               </div>
               <ul class="space-y-2">
@@ -73,7 +73,7 @@
                   :key="item"
                   class="text-gray-600 flex items-center gap-2 text-sm"
                 >
-                  <i class="fas fa-check-circle text-primary text-xs"></i>
+                  <i class="fas fa-check-circle text-secondary text-xs"></i>
                   {{ item }}
                 </li>
               </ul>
@@ -112,7 +112,7 @@
               class="bg-white/10 backdrop-blur-sm p-3 rounded-lg text-center text-sm hover:bg-white/20 transition-all"
               :style="{ transitionDelay: idx * 0.05 + 's' }"
             >
-              <i class="fas fa-cogs mr-2"></i> {{ cap }}
+              <i class="fas fa-cogs mr-2 text-secondary"></i> {{ cap }}
             </div>
           </div>
         </div>
@@ -138,7 +138,7 @@
           <span
             v-for="(industry, idx) in industries"
             :key="industry"
-            class="bg-gray-100 text-gray-700 px-4 py-2 rounded-full text-sm hover:bg-primary hover:text-white transition-all cursor-pointer"
+            class="bg-gray-100 text-gray-700 px-4 py-2 rounded-full text-sm hover:bg-secondary hover:text-white transition-all cursor-pointer"
             :style="{ transitionDelay: idx * 0.03 + 's' }"
           >
             {{ industry }}
@@ -156,6 +156,12 @@ import { useRouter } from 'vue-router'
 // Import gambar lokal dari folder assets
 import abonImage from '@/assets/images/products/abon-protein.webp'
 import frozenImage from '@/assets/images/products/frozen-fruit.webp'
+import gulaArenCair from '@/assets/images/products/gula-aren-cair.webp'
+import gulaArenCetak from '@/assets/images/products/gula-aren-cetak.webp'
+import gulaArenSemut from '@/assets/images/products/gula-aren-semut.webp'
+import gulaKelapaCair from '@/assets/images/products/gula-kelapa-cair.webp'
+import gulaKelapaCetak from '@/assets/images/products/gula-kelapa-cetak.webp'
+import gulaKelapaPowder from '@/assets/images/products/gula-kelapa-powder.webp'
 import sweetenerImage from '@/assets/images/products/natural-sweetener.webp'
 import peanutImage from '@/assets/images/products/roasted-peanut.webp'
 import fillingImage from '@/assets/images/products/savory-filling.webp'
@@ -217,6 +223,68 @@ const products = [
     image: productImages.peanut,
     items: ['Kacang sangrai', 'Pengolahan custom'],
   },
+  // Produk Gula Baru
+  {
+    icon: 'fas fa-cube',
+    title: 'Gula Aren Semut',
+    image: gulaArenSemut,
+    items: [
+      'Gula aren bubuk halus',
+      'Kemasan 250g, 500g, 1kg',
+      'Kadar air rendah',
+      'Cocok untuk minuman & kue',
+    ],
+  },
+  {
+    icon: 'fas fa-tint',
+    title: 'Gula Aren Cair',
+    image: gulaArenCair,
+    items: [
+      'Sirup gula aren alami',
+      'Kemasan botol 500ml, 1L',
+      'Tanpa pengawet',
+      'Untuk minuman & masakan',
+    ],
+  },
+  {
+    icon: 'fas fa-cube',
+    title: 'Gula Aren Cetak',
+    image: gulaArenCetak,
+    items: ['Gula aren batangan', 'Ukuran 50g, 100g', 'Kemasan vakum', 'Tahan lama'],
+  },
+  {
+    icon: 'fas fa-tint',
+    title: 'Gula Kelapa Cair',
+    image: gulaKelapaCair,
+    items: [
+      'Sirup gula kelapa',
+      'Kemasan botol 500ml',
+      'Rasa karamel khas',
+      'Untuk topping & minuman',
+    ],
+  },
+  {
+    icon: 'fas fa-cube',
+    title: 'Gula Kelapa Cetak',
+    image: gulaKelapaCetak,
+    items: [
+      'Gula kelapa batangan',
+      'Ukuran 50g, 100g',
+      'Kemasan ramah lingkungan',
+      'Rasa gurih manis',
+    ],
+  },
+  {
+    icon: 'fas fa-powder',
+    title: 'Gula Kelapa Powder',
+    image: gulaKelapaPowder,
+    items: [
+      'Gula kelapa bubuk',
+      'Halus & cepat larut',
+      'Kemasan 250g, 500g',
+      'Untuk bakery & minuman',
+    ],
+  },
 ]
 
 const capabilities = [
@@ -240,48 +308,29 @@ const industries = [
 
 const goToContact = () => router.push('/contact')
 
-// Setup Intersection Observers untuk animasi scroll
+// Setup Intersection Observers
 onMounted(() => {
-  // Set initial array
   productVisible.value = new Array(products.length).fill(false)
 
-  // Observer untuk products title
-  const productsTitleObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) productsTitleVisible.value = true
-      })
-    },
-    { threshold: 0.5 },
-  )
-  const productsTitleEl = document.querySelector('.products-title')
-  if (productsTitleEl) productsTitleObserver.observe(productsTitleEl)
+  // Title observers
+  const titleObserver = (selector, stateRef) => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) stateRef.value = true
+        })
+      },
+      { threshold: 0.5 },
+    )
+    const el = document.querySelector(selector)
+    if (el) observer.observe(el)
+  }
 
-  // Observer untuk capabilities title
-  const capabilitiesTitleObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) capabilitiesTitleVisible.value = true
-      })
-    },
-    { threshold: 0.5 },
-  )
-  const capabilitiesTitleEl = document.querySelector('.capabilities-title')
-  if (capabilitiesTitleEl) capabilitiesTitleObserver.observe(capabilitiesTitleEl)
+  titleObserver('.products-title', productsTitleVisible)
+  titleObserver('.capabilities-title', capabilitiesTitleVisible)
+  titleObserver('.industries-title', industriesTitleVisible)
 
-  // Observer untuk industries title
-  const industriesTitleObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) industriesTitleVisible.value = true
-      })
-    },
-    { threshold: 0.5 },
-  )
-  const industriesTitleEl = document.querySelector('.industries-title')
-  if (industriesTitleEl) industriesTitleObserver.observe(industriesTitleEl)
-
-  // Observer untuk product cards
+  // Product cards
   const productObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -295,7 +344,7 @@ onMounted(() => {
   )
   productRefs.value.forEach((ref) => ref && productObserver.observe(ref))
 
-  // Observer untuk capabilities section
+  // Capabilities section
   const capabilitiesObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -306,7 +355,7 @@ onMounted(() => {
   )
   if (capabilitiesRef.value) capabilitiesObserver.observe(capabilitiesRef.value)
 
-  // Observer untuk industries section
+  // Industries section
   const industriesObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -335,7 +384,6 @@ onMounted(() => {
   opacity: 0;
 }
 
-/* Transition untuk scroll animation */
 .transition-all {
   transition-property: all;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
@@ -345,23 +393,18 @@ onMounted(() => {
 .opacity-0 {
   opacity: 0;
 }
-
 .opacity-100 {
   opacity: 1;
 }
-
 .translate-y-0 {
   transform: translateY(0);
 }
-
 .translate-y-10 {
   transform: translateY(2.5rem);
 }
-
 .w-0 {
   width: 0;
 }
-
 .w-20 {
   width: 5rem;
 }

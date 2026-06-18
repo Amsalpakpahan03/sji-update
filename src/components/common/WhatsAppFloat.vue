@@ -1,10 +1,5 @@
 <template>
-  <a 
-    :href="whatsappLink" 
-    target="_blank" 
-    rel="noopener noreferrer"
-    class="whatsapp-float"
-  >
+  <a :href="whatsappLink" target="_blank" rel="noopener noreferrer" class="whatsapp-float">
     <div class="whatsapp-button">
       <i class="fab fa-whatsapp"></i>
       <span class="whatsapp-tooltip">Chat via WhatsApp</span>
@@ -14,7 +9,9 @@
 
 <script setup>
 const phoneNumber = '6281617632007'
-const message = encodeURIComponent('Halo SMI, saya tertarik dengan layanan OEM/Private Label. Mohon informasinya. Terima kasih.')
+const message = encodeURIComponent(
+  'Halo SJI, saya tertarik dengan layanan OEM/Private Label. Mohon informasinya. Terima kasih.',
+)
 const whatsappLink = `https://wa.me/${phoneNumber}?text=${message}`
 </script>
 
@@ -31,7 +28,7 @@ const whatsappLink = `https://wa.me/${phoneNumber}?text=${message}`
   position: relative;
   width: 56px;
   height: 56px;
-  background: #25D366;
+  background: #25d366;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -115,20 +112,20 @@ const whatsappLink = `https://wa.me/${phoneNumber}?text=${message}`
     bottom: 12px;
     left: 12px;
   }
-  
+
   .whatsapp-button {
     width: 48px;
     height: 48px;
   }
-  
+
   .whatsapp-button i {
     font-size: 24px;
   }
-  
+
   .whatsapp-tooltip {
     display: none;
   }
-  
+
   /* Matikan pulse animation di mobile agar tidak mengganggu */
   .whatsapp-button {
     animation: none;
@@ -141,7 +138,7 @@ const whatsappLink = `https://wa.me/${phoneNumber}?text=${message}`
     width: 52px;
     height: 52px;
   }
-  
+
   .whatsapp-button i {
     font-size: 26px;
   }
