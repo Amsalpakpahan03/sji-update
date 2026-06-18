@@ -17,7 +17,7 @@
             class="inline-block px-3 sm:px-4 py-1 bg-secondary/20 border border-secondary/30 rounded-full text-[10px] sm:text-sm mb-3 sm:mb-4 backdrop-blur-sm animate-fade-in-up"
           >
             <i class="fas fa-check-circle mr-1 sm:mr-2 text-secondary"></i>
-            <span>Indonesia's OEM & Private Label Manufacturing</span>
+            <span>Indonesia Trusted Private Label Manufacturing</span>
           </div>
 
           <!-- Title -->
@@ -54,15 +54,15 @@
               <div
                 v-for="(badge, index) in [...trustBadges, ...trustBadges]"
                 :key="index"
-                class="flex flex-col items-center gap-0.5 sm:gap-1 bg-white/10 backdrop-blur-sm px-2.5 sm:px-5 py-1.5 sm:py-3 rounded-xl hover:bg-white/20 transition-all hover:scale-105 min-w-[56px] sm:min-w-[80px] flex-shrink-0 mx-1 sm:mx-2"
+                class="flex flex-col items-center gap-0.5 sm:gap-1 bg-white px-3 sm:px-5 py-2 sm:py-3 rounded-xl shadow-md hover:shadow-xl transition-all hover:scale-105 min-w-[60px] sm:min-w-[80px] flex-shrink-0 mx-1 sm:mx-2"
               >
                 <img
                   :src="badge.image"
                   :alt="badge.name"
-                  class="h-7 xs:h-8 sm:h-12 md:h-14 w-auto object-contain"
+                  class="h-8 xs:h-10 sm:h-14 md:h-16 w-auto object-contain"
                 />
                 <span
-                  class="text-white text-[7px] xs:text-[8px] sm:text-[10px] md:text-xs font-medium uppercase tracking-wider opacity-90 leading-tight"
+                  class="text-primary-dark text-[7px] xs:text-[8px] sm:text-[10px] md:text-xs font-medium uppercase tracking-wider leading-tight"
                 >
                   {{ badge.name }}
                 </span>

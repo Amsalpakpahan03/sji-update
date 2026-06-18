@@ -5,14 +5,14 @@ export default {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#0058A3', // warna biru baru
-          dark: '#003d73', // lebih gelap
-          light: '#2b7fc9', // lebih terang
+          DEFAULT: '#1CBCEF', // warna biru terang baru
+          dark: '#0f8cb5', // lebih gelap
+          light: '#4dd0f5', // lebih terang
         },
         secondary: {
-          DEFAULT: '#FCD34D', // yellow-300 (sama dengan text-yellow-300)
-          dark: '#eab308', // yellow-500 (lebih gelap)
-          light: '#fde68a', // yellow-200 (lebih terang)
+          DEFAULT: '#FEE600', // kuning cerah baru
+          dark: '#d4c200', // lebih gelap
+          light: '#fff44f', // lebih terang
         },
       },
       fontFamily: {

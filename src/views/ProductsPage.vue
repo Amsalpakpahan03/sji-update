@@ -5,9 +5,9 @@
       <br />
       <div class="container mx-auto text-center">
         <div
-          class="inline-block px-4 py-1 bg-white/20 rounded-full text-sm mb-4 backdrop-blur-sm animate-fade-in-up"
+          class="inline-block px-3 sm:px-4 py-1 bg-secondary/20 border border-secondary/30 rounded-full text-[10px] sm:text-sm mb-3 sm:mb-4 backdrop-blur-sm animate-fade-in-up"
         >
-          <i class="fas fa-box-open mr-2"></i> Our Products
+          <i class="fas fa-check-circle mr-1 sm:mr-2 text-secondary"></i> Our Products
         </div>
         <h1
           class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 animate-fade-in-up"
