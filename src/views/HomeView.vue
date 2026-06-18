@@ -17,8 +17,7 @@
             class="inline-block px-3 sm:px-4 py-1 bg-secondary/20 border border-secondary/30 rounded-full text-[10px] sm:text-sm mb-3 sm:mb-4 backdrop-blur-sm animate-fade-in-up"
           >
             <i class="fas fa-check-circle mr-1 sm:mr-2 text-secondary"></i>
-            <span class="hidden xs:inline">Indonesia's OEM & Private Label Manufacturing</span>
-            <span class="xs:hidden">OEM & Private Label</span>
+            <span>Indonesia's OEM & Private Label Manufacturing</span>
           </div>
 
           <!-- Title -->
@@ -93,10 +92,10 @@
       </div>
       <!-- Scroll Indicator -->
       <div
-        class="absolute bottom-3 sm:bottom-4 md:bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce-slow cursor-pointer"
+        class="absolute bottom-6 sm:bottom-4 md:bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce-slow cursor-pointer"
         @click="scrollDown"
       >
-        <i class="fas fa-chevron-down text-white text-xl sm:text-2xl"></i>
+        <i class="fas fa-chevron-down text-white text-xl sm:text-2x1"></i>
       </div>
     </div>
 

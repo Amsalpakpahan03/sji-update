@@ -555,59 +555,32 @@ onUnmounted(() => {
   }
 }
 
-/* Indicators */
-.carousel-indicators {
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: 1rem;
-  flex-wrap: wrap;
-}
-
-@media (min-width: 640px) {
-  .carousel-indicators {
-    margin-top: 1.5rem;
-    gap: 0.75rem;
-  }
-}
-
-.indicator {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #d1d5db;
-  border: none;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-@media (min-width: 640px) {
-  .indicator {
-    width: 8px;
-    height: 8px;
-  }
-}
-
-.indicator.active {
-  width: 16px;
-  border-radius: 4px;
-  background: #1a5f7a;
-}
-
-@media (min-width: 640px) {
-  .indicator.active {
-    width: 24px;
-  }
-}
-
-/* Mobile: sembunyikan tombol panah */
+/* HAPUS BLOK INI:
 @media (max-width: 480px) {
   .carousel-btn {
     display: none;
   }
+}
+*/
 
-  .product-carousel {
-    padding: 0.5rem 0;
+/* GANTI DENGAN INI: tombol tetap terlihat di mobile dengan ukuran lebih kecil */
+@media (max-width: 480px) {
+  .carousel-btn {
+    width: 22px;
+    height: 22px;
+    font-size: 0.6rem;
+  }
+
+  .carousel-btn.prev {
+    left: 4px;
+  }
+
+  .carousel-btn.next {
+    right: 4px;
+  }
+
+  .carousel-btn i {
+    font-size: 0.5rem;
   }
 }
 </style>
