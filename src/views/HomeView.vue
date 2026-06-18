@@ -658,21 +658,20 @@ const scrollDown = () => window.scrollBy({ top: window.innerHeight, behavior: 's
 .masonry-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  grid-auto-rows: 200px; /* sedikit lebih pendek agar lebih padat */
+  gap: 16px;
+  grid-auto-rows: 220px;
   grid-auto-flow: dense;
 }
 
-/* Pastikan tidak ada background kosong di grid */
 .masonry-item {
   border-radius: 12px;
   overflow: hidden;
   position: relative;
   cursor: pointer;
-  background: #f3f4f6; /* warna abu-abu tipis sebagai fallback */
+  background: #f3f4f6;
 }
 
-/* Ukuran bervariasi - sesuaikan agar lebih proporsional */
+/* Ukuran bervariasi hanya untuk desktop */
 .masonry-item.tall {
   grid-row: span 2;
   grid-column: span 1;
@@ -690,5 +689,62 @@ const scrollDown = () => window.scrollBy({ top: window.innerHeight, behavior: 's
   grid-column: span 1;
 }
 
-/* ... responsive tetap sama ... */
+/* ===== RESPONSIVE ===== */
+
+/* Tablet: 3 kolom */
+@media (max-width: 1024px) {
+  .masonry-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    grid-auto-rows: 200px;
+  }
+  /* Tetap gunakan variasi ukuran di tablet */
+  .masonry-item.tall {
+    grid-row: span 2;
+    grid-column: span 1;
+  }
+  .masonry-item.wide {
+    grid-row: span 1;
+    grid-column: span 2;
+  }
+  .masonry-item.large {
+    grid-row: span 2;
+    grid-column: span 2;
+  }
+  .masonry-item.small {
+    grid-row: span 1;
+    grid-column: span 1;
+  }
+}
+
+/* Mobile: 2 kolom, semua seragam */
+@media (max-width: 640px) {
+  .masonry-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    grid-auto-rows: 140px;
+    grid-auto-flow: row; /* matikan dense agar urutan rapi */
+  }
+
+  .masonry-item {
+    border-radius: 8px;
+  }
+
+  /* Reset semua variasi ukuran di mobile - semua menjadi span 1 */
+  .masonry-item.tall,
+  .masonry-item.wide,
+  .masonry-item.large,
+  .masonry-item.small {
+    grid-row: span 1;
+    grid-column: span 1;
+  }
+}
+
+/* Mobile sangat kecil (≤ 375px) */
+@media (max-width: 375px) {
+  .masonry-grid {
+    gap: 6px;
+    grid-auto-rows: 120px;
+  }
+}
 </style>
