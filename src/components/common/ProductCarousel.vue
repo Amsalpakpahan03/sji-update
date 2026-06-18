@@ -564,11 +564,12 @@ onUnmounted(() => {
 */
 
 /* GANTI DENGAN INI: tombol tetap terlihat di mobile dengan ukuran lebih kecil */
+/* Tombol tetap terlihat di mobile dengan ukuran lebih besar */
 @media (max-width: 480px) {
   .carousel-btn {
-    width: 22px;
-    height: 22px;
-    font-size: 0.6rem;
+    width: 40px;
+    height: 40px;
+    font-size: 0.75rem;
   }
 
   .carousel-btn.prev {
@@ -580,7 +581,7 @@ onUnmounted(() => {
   }
 
   .carousel-btn i {
-    font-size: 0.5rem;
+    font-size: 0.7rem;
   }
 }
 </style>
