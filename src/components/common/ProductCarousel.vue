@@ -431,7 +431,7 @@ onUnmounted(() => {
 
 .tap-text {
   font-size: 0.7rem;
-  color: #1a5f7a;
+  color: #0058a3; /* primary baru */
   font-weight: 500;
   display: flex;
   align-items: center;
@@ -464,7 +464,7 @@ onUnmounted(() => {
     bottom: 0;
     left: 0;
     right: 0;
-    background: linear-gradient(to top, rgba(26, 95, 122, 0.95), transparent);
+    background: linear-gradient(to top, rgba(0, 88, 163, 0.95), transparent);
     padding: 3rem 1rem 1rem;
     transform: translateY(100%);
     transition: transform 0.3s ease;
@@ -496,15 +496,15 @@ onUnmounted(() => {
   }
 }
 
-/* Tombol navigasi */
+/* ===== TOMBOL NAVIGASI ===== */
 .carousel-btn {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
   width: 28px;
   height: 28px;
-  background: white;
-  border: 1px solid #e5e7eb;
+  background: #0058a3; /* primary baru */
+  border: none;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -512,7 +512,8 @@ onUnmounted(() => {
   cursor: pointer;
   z-index: 10;
   transition: all 0.3s ease;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  color: white;
 }
 
 @media (min-width: 640px) {
@@ -530,9 +531,13 @@ onUnmounted(() => {
 }
 
 .carousel-btn:hover {
-  background: #1a5f7a;
-  color: white;
-  border-color: #1a5f7a;
+  background: #003d73; /* primary-dark */
+  transform: translateY(-50%) scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.carousel-btn:active {
+  transform: translateY(-50%) scale(0.95);
 }
 
 .carousel-btn.prev {
@@ -555,16 +560,7 @@ onUnmounted(() => {
   }
 }
 
-/* HAPUS BLOK INI:
-@media (max-width: 480px) {
-  .carousel-btn {
-    display: none;
-  }
-}
-*/
-
-/* GANTI DENGAN INI: tombol tetap terlihat di mobile dengan ukuran lebih kecil */
-/* Tombol tetap terlihat di mobile dengan ukuran lebih besar */
+/* Mobile: tombol lebih besar dan posisi di dalam */
 @media (max-width: 480px) {
   .carousel-btn {
     width: 40px;
@@ -581,7 +577,52 @@ onUnmounted(() => {
   }
 
   .carousel-btn i {
-    font-size: 0.7rem;
+    font-size: 0.65rem;
+  }
+}
+
+/* Indicators */
+.carousel-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+@media (min-width: 640px) {
+  .carousel-indicators {
+    margin-top: 1.5rem;
+    gap: 0.75rem;
+  }
+}
+
+.indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d1d5db;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+@media (min-width: 640px) {
+  .indicator {
+    width: 8px;
+    height: 8px;
+  }
+}
+
+.indicator.active {
+  width: 16px;
+  border-radius: 4px;
+  background: #0058a3; /* primary baru */
+}
+
+@media (min-width: 640px) {
+  .indicator.active {
+    width: 24px;
   }
 }
 </style>
