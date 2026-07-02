@@ -8,11 +8,14 @@ export default {
           DEFAULT: '#1CBCEF', // warna biru terang baru
           dark: '#0f8cb5', // lebih gelap
           light: '#4dd0f5', // lebih terang
+          brand: '#004AAD',
         },
         secondary: {
-          DEFAULT: '#FEE600', // kuning cerah baru
-          dark: '#d4c200', // lebih gelap
-          light: '#fff44f', // lebih terang
+          DEFAULT: '#FEE600',   // Kuning utama (Hue 52°)
+          dark: '#C9A800',      // Turunan gelap: HSL(52°, 100%, 39%) - mempertahankan rona
+          darker: '#A08700',    // Opsional untuk teks/aksen sangat gelap
+          light: '#FFF5B3',     // Turunan terang: HSL(52°, 100%, 85%) - krim kuning lembut
+          lighter: '#FFFCE6',   // Hampir putih hangat (cocok untuk background card)
         },
       },
       fontFamily: {

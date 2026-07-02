@@ -24,61 +24,63 @@
           :data-active="idx === currentIndex"
           @click="$emit('select', item)"
         >
+          <!-- CARD E-COMMERCE STYLE -->
           <div
-            class="slide-content bg-white rounded-2xl overflow-hidden text-center shadow-md hover:shadow-xl transition-shadow duration-300 cursor-pointer relative"
+            class="slide-content bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer border border-gray-200 hover:border-primary/50 overflow-hidden"
           >
-            <!-- Gambar / Icon -->
-            <div
-              class="slide-image w-full h-40 sm:h-44 md:h-48 lg:h-52 overflow-hidden bg-gradient-to-br from-primary-light/20 to-primary/10"
-            >
+            <!-- Gambar (aspect-square) -->
+            <div class="relative w-full aspect-square bg-gray-100 overflow-hidden">
               <img
                 v-if="item.image"
                 :src="item.image"
                 :alt="item.title"
-                class="product-img w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                 loading="lazy"
               />
               <div
                 v-else
-                class="slide-icon w-full h-full flex items-center justify-center bg-gradient-to-br from-primary-light/20 to-primary/10"
+                class="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/10 to-primary/5"
               >
-                <i :class="[item.icon, 'text-3xl sm:text-4xl text-primary']"></i>
+                <i :class="[item.icon, 'text-5xl text-primary/40']"></i>
               </div>
+
+              <!-- Badge -->
+              <span
+                v-if="item.badge"
+                class="absolute top-2 left-2 bg-secondary text-gray-900 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-md"
+              >
+                {{ item.badge }}
+              </span>
+
+              <!-- Overlay hover -->
+              <div
+                class="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              ></div>
             </div>
 
-            <!-- Judul & Deskripsi -->
-            <h3
-              class="slide-title font-heading font-semibold text-gray-800 text-sm sm:text-base lg:text-lg mt-3 sm:mt-4 mx-3 sm:mx-4"
-            >
-              {{ item.title }}
-            </h3>
-            <p class="slide-desc text-gray-500 text-xs sm:text-sm mx-3 sm:mx-4 mb-3 sm:mb-4">
-              {{ item.description || 'Klik untuk lihat detail' }}
-            </p>
-
-            <!-- Hover overlay (desktop) -->
-            <div
-              class="slide-hover hidden md:block absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary/95 to-transparent pt-12 pb-3 px-3 translate-y-full transition-transform duration-300 group-hover:translate-y-0 pointer-events-none"
-            >
-              <span
-                class="hover-text inline-block text-white text-xs font-medium bg-white/20 backdrop-blur-sm px-3 py-1.5 rounded-full"
+            <!-- Info Produk -->
+            <div class="p-3 sm:p-4">
+              <h3
+                class="font-bold text-gray-800 text-sm sm:text-base leading-tight line-clamp-1 group-hover:text-primary transition-colors"
               >
-                Lihat Detail
-                <i
-                  class="fas fa-arrow-right ml-2 transition-transform duration-300 group-hover:translate-x-1"
-                ></i>
-              </span>
-            </div>
+                {{ item.title }}
+              </h3>
+              <p class="text-gray-500 text-xs sm:text-sm leading-relaxed line-clamp-2 mt-1">
+                {{ item.description || 'Klik untuk lihat detail' }}
+              </p>
 
-            <!-- Mobile indicator -->
-            <div
-              class="mobile-indicator md:hidden mt-2 pt-2 border-t border-gray-100 bg-gray-50/80 px-3 py-2"
-            >
-              <span
-                class="tap-text text-primary text-xs font-medium flex items-center justify-center gap-2"
-              >
-                <i class="fas fa-hand-pointer"></i> Tap untuk lihat detail
-              </span>
+              <!-- Harga / CTA -->
+              <div class="flex items-center justify-between mt-2 pt-2 border-t border-gray-100">
+                <span class="text-xs text-gray-400">Klik untuk detail</span>
+                <span
+                  class="inline-flex items-center text-primary text-xs font-semibold gap-1 group-hover:gap-2 transition-all duration-300"
+                >
+                  Lihat
+                  <i
+                    class="fas fa-arrow-right text-[10px] transition-transform group-hover:translate-x-1"
+                  ></i>
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -230,14 +232,12 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-/* Hanya style yang tidak bisa diganti dengan Tailwind */
 .carousel-track {
-  scrollbar-width: none; /* Firefox */
+  scrollbar-width: none;
 }
 .carousel-track::-webkit-scrollbar {
   display: none;
 }
-
 .carousel-slide {
   transition:
     opacity 0.3s ease,

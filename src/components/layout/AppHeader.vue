@@ -7,9 +7,11 @@
       <div class="flex justify-between items-center h-16 lg:h-20">
         <!-- Logo -->
         <div class="flex items-center gap-2 cursor-pointer" @click="scrollToTop">
-          <i class="fas fa-industry text-2xl text-secondary"></i>
+          <img src="/logo.svg" alt="Logo" class="h-12 w-12 object-contain" />
           <div class="flex flex-col">
-            <span class="text-xl font-bold text-red-600">SJI</span>
+            <span class="text-xs font-bold text-primary-brand"
+              >PT. Suryamas Jaya Internasional</span
+            >
             <span class="text-xs text-gray-500 tracking-wide">Food Manufacture</span>
           </div>
         </div>

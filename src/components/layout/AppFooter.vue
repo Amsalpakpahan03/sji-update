@@ -4,7 +4,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
         <div>
           <div class="flex items-center gap-2 mb-4">
-            <i class="fas fa-industry text-2xl text-primary"></i>
+            <img src="/logo.svg" alt="Logo" class="h-12 w-12 object-contain" />
             <h3 class="text-xl font-bold">PT Suryamas Jaya Internasional</h3>
           </div>
           <p class="text-gray-400 mb-2">Crafted Through Experience</p>

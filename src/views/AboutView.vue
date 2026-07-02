@@ -1,16 +1,20 @@
 <template>
   <div>
     <!-- Hero Section -->
-    <div class="relative bg-gradient-to-br from-primary to-primary-dark text-white py-20 px-4">
+    <div
+      class="relative bg-gradient-to-br from-primary to-primary-dark text-white py-20 px-4 overflow-hidden"
+    >
       <br />
-      <div class="container mx-auto text-center">
+      <div class="container mx-auto text-center relative z-10">
+        <!-- Badge - Konsisten dengan HomeView -->
         <div
-          class="inline-block px-3 sm:px-4 py-1 bg-secondary/20 border border-secondary/30 rounded-full text-[10px] sm:text-sm mb-3 sm:mb-4 backdrop-blur-sm animate-fade-in-up"
+          class="inline-block px-3 sm:px-4 py-1 bg-white/10 border border-white/30 rounded-full text-[10px] sm:text-sm mb-3 sm:mb-4 backdrop-blur-sm animate-fade-in-up"
         >
-          <i class="fas fa-check-circle mr-1 sm:mr-2 text-secondary"></i> Heritage Since 1980
+          <i class="fas fa-check-circle mr-1 sm:mr-2 text-secondary"></i>
+          <span class="text-white">Heritage Since 1980</span>
         </div>
         <h1
-          class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 animate-fade-in-up"
+          class="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold mb-4 animate-fade-in-up"
           style="animation-delay: 0.1s"
         >
           Perjalanan <span class="text-secondary">Kami</span>
@@ -24,8 +28,8 @@
       </div>
     </div>
 
-    <!-- Trust Badges Section -->
-    <section class="py-8 bg-gray-50 border-b border-gray-200">
+    <!-- Trust Badges Section - Konsisten dengan HomeView -->
+    <section class="py-8 bg-gradient-to-br from-primary/5 to-gray-50 border-b border-gray-200">
       <div class="container mx-auto px-4">
         <div class="flex flex-wrap justify-center items-center gap-8 md:gap-12">
           <div
@@ -40,15 +44,15 @@
       </div>
     </section>
 
-    <div class="container mx-auto px-4 py-12">
+    <div class="container mx-auto px-4 py-16 sm:py-20">
       <!-- Infographic Image Full Display -->
       <div
         ref="infographicRef"
-        class="max-w-6xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden mb-12 transition-all duration-700"
+        class="max-w-6xl mx-auto bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-700 overflow-hidden mb-12"
         :class="infographicVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
       >
         <div class="p-6 sm:p-8">
-          <h2 class="text-2xl sm:text-3xl font-bold text-primary mb-4 text-center">
+          <h2 class="text-2xl sm:text-3xl font-heading font-bold text-primary mb-4 text-center">
             Timeline Perjalanan SJI
           </h2>
           <div class="relative rounded-lg overflow-hidden shadow-md">
@@ -59,7 +63,7 @@
               @click="openModal"
             />
             <div
-              class="absolute bottom-4 right-4 bg-black/50 text-white px-3 py-1 rounded-full text-sm"
+              class="absolute bottom-4 right-4 bg-black/50 text-white px-3 py-1 rounded-full text-sm backdrop-blur-sm"
             >
               <i class="fas fa-search-plus mr-1"></i> Klik untuk perbesar
             </div>
@@ -70,13 +74,15 @@
       <!-- Company Description -->
       <div
         ref="companyDescRef"
-        class="max-w-4xl mx-auto bg-white rounded-xl shadow-md p-6 sm:p-8 mb-12 transition-all duration-700"
+        class="max-w-4xl mx-auto bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-700 p-6 sm:p-8 mb-12"
         :class="companyDescVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
         :style="{ transitionDelay: '0.1s' }"
       >
         <div class="flex items-center gap-3 mb-6">
-          <i class="fas fa-industry text-2xl text-secondary"></i>
-          <h2 class="text-2xl font-bold text-primary">PT Suryamas Jaya Internasional</h2>
+          <img src="/logo.svg" alt="Logo" class="h-12 w-12 object-contain" />
+          <h2 class="text-2xl font-heading font-bold text-primary">
+            PT Suryamas Jaya Internasional
+          </h2>
         </div>
         <p class="text-gray-700 leading-relaxed mb-4">
           PT Suryamas Jaya Internasional (SJI) merupakan perusahaan pengolahan pangan Indonesia yang
@@ -96,7 +102,7 @@
       <div class="max-w-6xl mx-auto mb-12">
         <div class="text-center mb-12">
           <span class="text-primary font-semibold text-sm uppercase tracking-wider">Milestone</span>
-          <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mt-2">
+          <h2 class="text-3xl sm:text-4xl font-heading font-bold text-gray-800 mt-2">
             Perjalanan <span class="text-primary">Bisnis Kami</span>
           </h2>
           <div
@@ -109,7 +115,7 @@
             v-for="(milestone, idx) in milestones"
             :key="milestone.year"
             :ref="(el) => (milestoneRefs[idx] = el)"
-            class="group bg-white p-6 rounded-xl shadow-sm hover:shadow-xl transition-all hover:-translate-y-2 transition-all duration-700"
+            class="group bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition-all hover:-translate-y-2 duration-700"
             :class="
               milestoneVisible[idx] ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             "
@@ -120,12 +126,12 @@
                 class="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-secondary transition-all"
               >
                 <span
-                  class="text-xl font-bold text-secondary group-hover:text-white transition-all"
+                  class="text-xl font-heading font-bold text-secondary group-hover:text-white transition-all"
                   >{{ milestone.year }}</span
                 >
               </div>
               <div>
-                <h4 class="font-bold text-gray-800 mb-2">{{ milestone.title }}</h4>
+                <h4 class="font-heading font-bold text-gray-800 mb-2">{{ milestone.title }}</h4>
                 <p class="text-gray-600 text-sm">{{ milestone.description }}</p>
               </div>
             </div>
@@ -139,7 +145,7 @@
           <span class="text-primary font-semibold text-sm uppercase tracking-wider"
             >Kapabilitas</span
           >
-          <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mt-2">
+          <h2 class="text-3xl sm:text-4xl font-heading font-bold text-gray-800 mt-2">
             Kapabilitas <span class="text-primary">Modern SJI</span>
           </h2>
           <div
@@ -152,7 +158,7 @@
             v-for="(cap, idx) in capabilities"
             :key="cap.title"
             :ref="(el) => (capabilityRefs[idx] = el)"
-            class="bg-white p-6 rounded-xl shadow-sm hover:shadow-xl transition-all hover:-translate-y-2 text-center group transition-all duration-700"
+            class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition-all hover:-translate-y-2 text-center group duration-700"
             :class="
               capabilityVisible[idx] ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             "
@@ -165,7 +171,7 @@
                 :class="[cap.icon, 'text-2xl text-secondary group-hover:text-white transition-all']"
               ></i>
             </div>
-            <h3 class="font-bold text-gray-800 mb-2">{{ cap.title }}</h3>
+            <h3 class="font-heading font-bold text-gray-800 mb-2">{{ cap.title }}</h3>
             <p class="text-sm text-gray-500">{{ cap.description }}</p>
           </div>
         </div>
@@ -177,7 +183,7 @@
           <span class="text-primary font-semibold text-sm uppercase tracking-wider"
             >Visi & Misi</span
           >
-          <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mt-2">
+          <h2 class="text-3xl sm:text-4xl font-heading font-bold text-gray-800 mt-2">
             Arah <span class="text-primary">Perusahaan</span>
           </h2>
           <div
@@ -188,7 +194,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div
             ref="visionRef"
-            class="group bg-white p-8 rounded-xl shadow-sm hover:shadow-xl transition-all transition-all duration-700"
+            class="group bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-700"
             :class="visionVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
           >
             <div
@@ -198,7 +204,7 @@
                 class="fas fa-eye text-2xl text-secondary group-hover:text-white transition-all"
               ></i>
             </div>
-            <h4 class="text-xl font-bold text-secondary mb-3">Visi</h4>
+            <h4 class="text-xl font-heading font-bold text-secondary mb-3">Visi</h4>
             <p class="text-gray-700">
               Menjadi mitra manufaktur pangan terpercaya yang mendukung pertumbuhan brand-brand
               Indonesia.
@@ -206,7 +212,7 @@
           </div>
           <div
             ref="missionRef"
-            class="group bg-white p-8 rounded-xl shadow-sm hover:shadow-xl transition-all transition-all duration-700"
+            class="group bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-700"
             :class="missionVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
             :style="{ transitionDelay: '0.1s' }"
           >
@@ -217,7 +223,7 @@
                 class="fas fa-bullseye text-2xl text-secondary group-hover:text-white transition-all"
               ></i>
             </div>
-            <h4 class="text-xl font-bold text-secondary mb-3">Misi</h4>
+            <h4 class="text-xl font-heading font-bold text-secondary mb-3">Misi</h4>
             <ul class="text-gray-700 space-y-2">
               <li class="flex items-start gap-2">
                 <i class="fas fa-check-circle text-secondary mt-1 text-sm"></i>
@@ -246,7 +252,9 @@
         class="max-w-6xl mx-auto bg-gradient-to-br from-primary to-primary-dark rounded-xl p-8 text-center transition-all duration-700"
         :class="certificationVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
       >
-        <h3 class="text-2xl font-bold text-white mb-6">Sertifikasi & Komitmen Kualitas</h3>
+        <h3 class="text-2xl font-heading font-bold text-white mb-6">
+          Sertifikasi & Komitmen Kualitas
+        </h3>
         <div class="flex flex-wrap gap-3 justify-center">
           <span
             v-for="cert in certifications"
@@ -268,7 +276,7 @@
       <div class="relative max-w-5xl w-full" @click.stop>
         <button
           @click="closeModal"
-          class="absolute -top-12 right-0 text-white text-2xl hover:text-gray-300"
+          class="absolute -top-12 right-0 text-white text-2xl hover:text-gray-300 transition-colors"
         >
           <i class="fas fa-times"></i>
         </button>
@@ -370,7 +378,7 @@ const capabilities = [
   },
 ]
 
-// Setup Intersection Observers (sama seperti sebelumnya)
+// Setup Intersection Observers
 onMounted(() => {
   milestoneVisible.value = new Array(milestones.length).fill(false)
   capabilityVisible.value = new Array(capabilities.length).fill(false)

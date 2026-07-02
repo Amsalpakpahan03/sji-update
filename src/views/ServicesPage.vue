@@ -1,16 +1,20 @@
 <template>
   <div>
-    <!-- Hero Section -->
-    <div class="relative bg-gradient-to-br from-primary to-primary-dark text-white py-20 px-4">
+    <!-- Hero Section - Konsisten -->
+    <div
+      class="relative bg-gradient-to-br from-primary to-primary-dark text-white py-20 px-4 overflow-hidden"
+    >
       <br />
-      <div class="container mx-auto text-center">
+      <div class="container mx-auto text-center relative z-10">
+        <!-- Badge - Konsisten -->
         <div
-          class="inline-block px-3 sm:px-4 py-1 bg-secondary/20 border border-secondary/30 rounded-full text-[10px] sm:text-sm mb-3 sm:mb-4 backdrop-blur-sm animate-fade-in-up"
+          class="inline-block px-3 sm:px-4 py-1 bg-white/10 border border-white/30 rounded-full text-[10px] sm:text-sm mb-3 sm:mb-4 backdrop-blur-sm animate-fade-in-up"
         >
-          <i class="fas fa-check-circle mr-1 sm:mr-2 text-secondary"></i> What We Offer
+          <i class="fas fa-check-circle mr-1 sm:mr-2 text-secondary"></i>
+          <span class="text-white">What We Offer</span>
         </div>
         <h1
-          class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 animate-fade-in-up"
+          class="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold mb-4 animate-fade-in-up"
           style="animation-delay: 0.1s"
         >
           Layanan <span class="text-secondary">OEM & Private Label</span>
@@ -24,11 +28,11 @@
       </div>
     </div>
 
-    <div class="container mx-auto px-4 py-12">
+    <div class="container mx-auto px-4 py-16 sm:py-20">
       <!-- Intro Section -->
       <div
         ref="introRef"
-        class="max-w-4xl mx-auto bg-secondary/10 border-l-4 border-secondary p-6 rounded-lg mb-12 transition-all duration-700"
+        class="max-w-4xl mx-auto bg-primary/5 border-l-4 border-primary p-6 rounded-lg mb-12 transition-all duration-700 shadow-sm hover:shadow-md"
         :class="introVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
       >
         <p class="text-gray-700 leading-relaxed mb-3">
@@ -48,7 +52,7 @@
           <span class="text-primary font-semibold text-sm uppercase tracking-wider"
             >Layanan Kami</span
           >
-          <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mt-2">
+          <h2 class="text-3xl sm:text-4xl font-heading font-bold text-gray-800 mt-2">
             Yang <span class="text-primary">Kami Tawarkan</span>
           </h2>
           <div
@@ -56,30 +60,32 @@
             :class="servicesTitleVisible ? 'w-20' : 'w-0'"
           ></div>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div
             v-for="(service, idx) in services"
             :key="service.title"
             :ref="(el) => (serviceRefs[idx] = el)"
-            class="group bg-white p-8 rounded-2xl shadow-md hover:shadow-2xl transition-all hover:-translate-y-2 border border-gray-100 transition-all duration-700"
+            class="group bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition-all hover:-translate-y-2 border border-gray-100 duration-700"
             :class="serviceVisible[idx] ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
             :style="{ transitionDelay: idx * 0.15 + 's' }"
           >
             <div class="flex items-start gap-4">
               <div
-                class="w-14 h-14 bg-secondary rounded-xl flex items-center justify-center flex-shrink-0"
+                class="w-14 h-14 bg-secondary rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-all"
               >
                 <i :class="[service.icon, 'text-white text-2xl']"></i>
               </div>
               <div>
-                <h3 class="text-xl font-bold text-gray-800 mb-2">{{ service.title }}</h3>
-                <ul class="space-y-2">
+                <h3 class="text-xl font-heading font-bold text-gray-800 mb-2">
+                  {{ service.title }}
+                </h3>
+                <ul class="space-y-1.5">
                   <li
                     v-for="item in service.items"
                     :key="item"
-                    class="text-gray-600 flex items-center gap-2"
+                    class="text-gray-600 flex items-center gap-2 text-sm"
                   >
-                    <i class="fas fa-check-circle text-secondary text-sm"></i>
+                    <i class="fas fa-check-circle text-secondary text-xs"></i>
                     {{ item }}
                   </li>
                 </ul>
@@ -95,7 +101,7 @@
           <span class="text-primary font-semibold text-sm uppercase tracking-wider"
             >Proses Kerja</span
           >
-          <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mt-2">
+          <h2 class="text-3xl sm:text-4xl font-heading font-bold text-gray-800 mt-2">
             Tahapan <span class="text-primary">Kolaborasi</span>
           </h2>
           <div
@@ -108,7 +114,7 @@
             v-for="(step, idx) in steps"
             :key="idx"
             :ref="(el) => (stepRefs[idx] = el)"
-            class="group relative overflow-hidden bg-white rounded-xl p-6 shadow-sm hover:shadow-xl transition-all hover:-translate-y-2 text-center transition-all duration-700"
+            class="group relative overflow-hidden bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-all hover:-translate-y-2 text-center duration-700"
             :class="stepVisible[idx] ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
             :style="{ transitionDelay: idx * 0.08 + 's' }"
           >
@@ -116,11 +122,11 @@
               class="absolute top-0 right-0 w-20 h-20 bg-secondary/5 rounded-bl-full group-hover:bg-secondary/10 transition-all"
             ></div>
             <div
-              class="w-12 h-12 bg-secondary text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4 group-hover:scale-110 transition-all"
+              class="w-12 h-12 bg-secondary text-white rounded-full flex items-center justify-center text-xl font-heading font-bold mx-auto mb-4 group-hover:scale-110 transition-all"
             >
               {{ idx + 1 }}
             </div>
-            <h3 class="font-semibold text-gray-800">{{ step }}</h3>
+            <h3 class="font-heading font-semibold text-gray-800">{{ step }}</h3>
           </div>
         </div>
       </div>
@@ -132,8 +138,10 @@
         :class="ctaVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
         :style="{ transitionDelay: '0.2s' }"
       >
-        <div class="bg-gradient-to-br from-primary to-primary-dark rounded-xl p-10 text-white">
-          <h3 class="text-2xl font-bold mb-4">Siap Memulai?</h3>
+        <div
+          class="bg-gradient-to-br from-primary to-primary-dark rounded-xl p-10 text-white shadow-md"
+        >
+          <h3 class="text-2xl font-heading font-bold mb-4">Siap Memulai?</h3>
           <p class="mb-6 opacity-90">Konsultasikan kebutuhan produk Anda dengan tim ahli kami</p>
           <button
             @click="goToContact"
@@ -153,19 +161,17 @@ import { useRouter } from 'vue-router'
 
 const router = useRouter()
 
-// Refs untuk animasi scroll
+// Refs
 const introRef = ref(null)
 const serviceRefs = ref([])
 const stepRefs = ref([])
 const ctaRef = ref(null)
 
-// State untuk animasi
+// States
 const introVisible = ref(false)
 const serviceVisible = ref([])
 const stepVisible = ref([])
 const ctaVisible = ref(false)
-
-// Title line states
 const servicesTitleVisible = ref(false)
 const stepsTitleVisible = ref(false)
 
@@ -206,36 +212,27 @@ const steps = [
 
 const goToContact = () => router.push('/contact')
 
-// Setup Intersection Observers
+// Intersection Observers
 onMounted(() => {
   serviceVisible.value = new Array(services.length).fill(false)
   stepVisible.value = new Array(steps.length).fill(false)
 
-  // Observer untuk services title
-  const servicesTitleObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) servicesTitleVisible.value = true
-      })
-    },
-    { threshold: 0.5 },
-  )
-  const servicesTitleEl = document.querySelector('.services-title')
-  if (servicesTitleEl) servicesTitleObserver.observe(servicesTitleEl)
+  const titleObserver = (selector, stateRef) => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) stateRef.value = true
+        })
+      },
+      { threshold: 0.5 },
+    )
+    const el = document.querySelector(selector)
+    if (el) observer.observe(el)
+  }
 
-  // Observer untuk steps title
-  const stepsTitleObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) stepsTitleVisible.value = true
-      })
-    },
-    { threshold: 0.5 },
-  )
-  const stepsTitleEl = document.querySelector('.steps-title')
-  if (stepsTitleEl) stepsTitleObserver.observe(stepsTitleEl)
+  titleObserver('.services-title', servicesTitleVisible)
+  titleObserver('.steps-title', stepsTitleVisible)
 
-  // Observer untuk intro
   const introObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -246,7 +243,6 @@ onMounted(() => {
   )
   if (introRef.value) introObserver.observe(introRef.value)
 
-  // Observer untuk service cards
   const serviceObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -260,7 +256,6 @@ onMounted(() => {
   )
   serviceRefs.value.forEach((ref) => ref && serviceObserver.observe(ref))
 
-  // Observer untuk step cards
   const stepObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -274,7 +269,6 @@ onMounted(() => {
   )
   stepRefs.value.forEach((ref) => ref && stepObserver.observe(ref))
 
-  // Observer untuk CTA
   const ctaObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -308,7 +302,6 @@ onMounted(() => {
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 700ms;
 }
-
 .opacity-0 {
   opacity: 0;
 }

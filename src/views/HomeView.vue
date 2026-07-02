@@ -12,12 +12,12 @@
         <div
           class="max-w-4xl mx-auto text-center text-white pt-16 sm:pt-20 lg:pt-28 pb-12 sm:pb-16"
         >
-          <!-- Badge -->
+          <!-- Badge - Perbaikan kontras -->
           <div
-            class="inline-block px-3 sm:px-4 py-1 bg-secondary/20 border border-secondary/30 rounded-full text-[10px] sm:text-sm mb-3 sm:mb-4 backdrop-blur-sm animate-fade-in-up"
+            class="inline-block px-3 sm:px-4 py-1 bg-white/10 border border-white/30 rounded-full text-[10px] sm:text-sm mb-3 sm:mb-4 backdrop-blur-sm animate-fade-in-up"
           >
             <i class="fas fa-check-circle mr-1 sm:mr-2 text-secondary"></i>
-            <span>Indonesia Trusted Private Label Manufacturing</span>
+            <span class="text-white">Indonesia Trusted Private Label Manufacturing</span>
           </div>
 
           <!-- Title -->
@@ -77,7 +77,7 @@
           >
             <button
               @click="goToContact"
-              class="bg-secondary text-primary-dark px-5 sm:px-6 md:px-6 py-2.5 sm:py-3 rounded-lg font-semibold hover:bg-secondary-dark transition-all transform hover:scale-105 text-sm sm:text-base w-full xs:w-auto max-w-xs shadow-lg hover:shadow-xl"
+              class="bg-secondary text-gray-900 px-5 sm:px-6 md:px-6 py-2.5 sm:py-3 rounded-lg font-semibold hover:bg-secondary-dark transition-all transform hover:scale-105 text-sm sm:text-base w-full xs:w-auto max-w-xs shadow-lg hover:shadow-xl"
             >
               Diskusikan Ide Produk Anda →
             </button>
@@ -99,79 +99,176 @@
       </div>
     </div>
 
-    <!-- Problems Section -->
-    <section ref="problemsSectionRef" class="py-20 bg-gray-50">
+    <!-- Problems Section - Mobile: Gambar sebagai Background (tanpa overlay) dengan Card Primary -->
+    <section
+      ref="problemsSectionRef"
+      class="py-16 sm:py-20 bg-gradient-to-br from-white to-gray-50"
+    >
       <div class="container mx-auto px-4">
-        <div
-          class="text-center mb-12 transition-all duration-700"
-          :class="problemsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
-        >
-          <span class="text-primary font-semibold text-sm uppercase tracking-wider"
-            >Apa yang menghambat bisnis Anda?</span
+        <!-- Header -->
+        <div class="text-center mb-12 sm:mb-16">
+          <span
+            class="inline-block bg-primary text-white px-4 py-1 rounded-full text-sm font-semibold uppercase tracking-wider shadow-md"
           >
-          <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mt-2">
-            Pernahkah Anda <span class="text-primary">Mengalami Ini</span>?
+            Hambatan Umum
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-gray-800 mt-2">
+            4 Masalah <span class="text-primary">yang Sering Dihadapi</span>
           </h2>
           <div class="w-20 h-1 bg-primary mx-auto mt-4"></div>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 max-w-6xl mx-auto">
           <div
             v-for="(problem, idx) in problems"
-            :key="problem.title"
-            class="group bg-white p-6 rounded-xl text-center shadow-sm hover:shadow-xl transition-all hover:-translate-y-2 cursor-pointer transition-all duration-700"
-            :class="problemsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
+            :key="idx"
+            class="group cursor-pointer transition-all duration-700 ease-out hover:-translate-y-1 md:hover:-translate-y-2 bg-transparent rounded-none shadow-none md:bg-white md:rounded-xl md:shadow-md md:hover:shadow-xl opacity-0 translate-y-8 will-change-transform will-change-opacity backface-hidden"
+            :class="problemsVisible ? 'opacity-100 translate-y-0' : ''"
             :style="{ transitionDelay: problemsVisible ? idx * 0.1 + 's' : '0s' }"
             @click="goToContact"
           >
+            <!-- Mobile: Gambar sebagai Background (full bleed) tanpa overlay -->
             <div
-              class="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-secondary transition-all"
+              class="md:hidden relative w-full aspect-square overflow-hidden rounded-xl shadow-md"
             >
-              <i
-                :class="[
-                  problem.icon,
-                  'text-2xl text-secondary group-hover:text-white transition-all',
-                ]"
-              ></i>
+              <img
+                :src="problem.image"
+                :alt="problem.title"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                loading="lazy"
+              />
+
+              <!-- Card Teks (melayang di atas gambar) dengan background primary solid -->
+              <div class="absolute inset-0 flex flex-col justify-end p-5">
+                <div class="bg-primary/80 rounded-2xl p-4 shadow-xl border border-primary/30">
+                  <div class="flex items-center gap-2.5 mb-1.5">
+                    <div
+                      class="w-9 h-9 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0"
+                    >
+                      <i :class="[problem.icon, 'text-white text-sm']"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base leading-tight">
+                      {{ problem.title }}
+                    </h3>
+                  </div>
+                  <p class="text-xs text-white/90 leading-relaxed">
+                    {{ problem.description }}
+                  </p>
+                  <span
+                    class="inline-flex items-center mt-2 text-secondary text-xs font-semibold gap-1.5 group-hover:gap-2.5 transition-all"
+                  >
+                    Diskusikan Ide Anda
+                    <i
+                      class="fas fa-arrow-right text-[10px] transition-transform group-hover:translate-x-1"
+                    ></i>
+                  </span>
+                </div>
+              </div>
             </div>
-            <h3 class="text-xl font-bold text-gray-800 mb-2">{{ problem.title }}</h3>
-            <p class="text-gray-600">{{ problem.description }}</p>
+
+            <!-- Desktop: Horizontal (gambar di samping) -->
+            <div class="hidden md:flex flex-row">
+              <div class="w-2/5 overflow-hidden flex-shrink-0 rounded-l-xl">
+                <img
+                  :src="problem.image"
+                  :alt="problem.title"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+              <div class="w-3/5 p-6 flex flex-col justify-center">
+                <div class="flex items-center gap-3 mb-1.5">
+                  <div
+                    class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center group-hover:bg-secondary transition-all flex-shrink-0"
+                  >
+                    <i
+                      :class="[
+                        problem.icon,
+                        'text-primary group-hover:text-white transition-all text-sm',
+                      ]"
+                    ></i>
+                  </div>
+                  <h3 class="font-bold text-gray-800 text-lg leading-tight">
+                    {{ problem.title }}
+                  </h3>
+                </div>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                  {{ problem.description }}
+                </p>
+                <span
+                  class="inline-block mt-3 text-primary text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity"
+                >
+                  Diskusikan Ide Anda →
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Solutions Section -->
-    <section ref="solutionsSectionRef" class="py-20 bg-gradient-to-br from-primary to-primary-dark">
+    <!-- Solutions Section - Mobile: Gambar di Kiri, Teks di Kanan -->
+    <section
+      ref="solutionsSectionRef"
+      class="py-12 sm:py-16 bg-gradient-to-br from-primary to-primary-dark"
+    >
       <div class="container mx-auto px-4">
-        <div
-          class="text-center mb-12 transition-all duration-700"
-          :class="solutionsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
-        >
-          <span class="text-white font-semibold text-sm uppercase tracking-wider"
-            >Yang Kami Tawarkan</span
+        <div class="text-center mb-8 sm:mb-12 text-white">
+          <span class="font-semibold text-xs sm:text-sm uppercase tracking-wider"
+            >Layanan Kami</span
           >
-          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">
+          <h2 class="text-xl sm:text-3xl font-bold mt-2">
             Solusi <span class="text-secondary">Lengkap</span> untuk Brand Anda
           </h2>
-          <div class="w-20 h-1 bg-secondary mx-auto mt-4"></div>
+          <p class="text-white/70 mt-2 max-w-2xl mx-auto text-xs sm:text-sm">
+            Dari konsep hingga produk siap jual, kami bantu Anda mewujudkannya lebih cepat dan
+            efisien.
+          </p>
+          <div class="w-16 h-0.5 bg-secondary mx-auto mt-3"></div>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-4xl mx-auto">
           <div
             v-for="(solution, idx) in solutions"
-            :key="solution.title"
-            class="group bg-white p-8 rounded-2xl shadow-md hover:shadow-2xl transition-all hover:-translate-y-2 border border-gray-100 transition-all duration-700"
-            :class="solutionsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
-            :style="{ transitionDelay: solutionsVisible ? idx * 0.15 + 's' : '0s' }"
+            :key="idx"
+            class="group bg-white/10 backdrop-blur-sm rounded-xl overflow-hidden border border-white/15 hover:bg-white/20 transition-all cursor-pointer flex flex-row md:flex-col opacity-0 translate-y-8 will-change-transform will-change-opacity backface-hidden"
+            :class="solutionsVisible ? 'opacity-100 translate-y-0' : ''"
+            :style="{ transitionDelay: solutionsVisible ? idx * 0.12 + 's' : '0s' }"
+            @click="goToContact"
           >
-            <div class="flex items-start gap-4">
-              <div
-                class="w-14 h-14 bg-secondary rounded-xl flex items-center justify-center flex-shrink-0"
-              >
-                <i :class="[solution.icon, 'text-white text-2xl']"></i>
-              </div>
-              <div>
-                <h3 class="text-xl font-bold text-gray-800 mb-2">{{ solution.title }}</h3>
-                <p class="text-gray-600">{{ solution.description }}</p>
+            <!-- Gambar (kiri pada mobile, atas pada desktop) -->
+            <div
+              class="w-2/5 md:w-full h-full md:h-40 overflow-hidden flex items-center justify-center bg-primary/5 flex-shrink-0"
+            >
+              <img
+                :src="solution.image"
+                :alt="solution.title"
+                class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+              />
+            </div>
+            <!-- Konten (kanan pada mobile, bawah pada desktop) -->
+            <div class="w-3/5 md:w-full p-3 sm:p-4 flex flex-col justify-center">
+              <div class="flex items-start gap-2 sm:gap-3">
+                <div
+                  class="w-8 h-8 sm:w-10 sm:h-10 bg-secondary/20 rounded-lg flex items-center justify-center flex-shrink-0"
+                >
+                  <i :class="[solution.icon, 'text-secondary text-xs sm:text-base']"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <h3 class="text-sm sm:text-base font-bold text-white mb-0.5 leading-tight">
+                    {{ solution.title }}
+                  </h3>
+                  <p class="text-white/70 text-xs leading-relaxed line-clamp-2">
+                    {{ solution.benefit }}
+                  </p>
+                  <span
+                    class="inline-flex items-center text-secondary text-xs font-semibold mt-1.5 group-hover:translate-x-1 transition-transform"
+                  >
+                    Diskusikan Ide Anda →
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -180,7 +277,7 @@
     </section>
 
     <!-- Product Categories Carousel -->
-    <section class="py-20 bg-gray-50">
+    <section class="py-20 bg-gradient-to-br from-primary/5 to-gray-50">
       <div class="container mx-auto px-4">
         <div class="text-center mb-12">
           <span class="text-primary font-semibold text-sm uppercase tracking-wider"
@@ -227,16 +324,13 @@
     </section>
 
     <!-- Facility Gallery -->
-    <section ref="gallerySectionRef" class="py-20 bg-gray-50">
+    <section ref="gallerySectionRef" class="py-20 bg-gradient-to-br from-primary/5 to-gray-50">
       <div class="container mx-auto px-4">
         <div
           class="text-center mb-12 transition-all duration-700"
           :class="galleryVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
         >
-          <span class="text-primary font-semibold text-sm uppercase tracking-wider"
-            >Fasilitas Modern</span
-          >
-          <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mt-2">
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mt-2 inline-block">
             Proses Produksi <span class="text-primary">Kami</span>
           </h2>
           <div class="w-20 h-1 bg-primary mx-auto mt-4"></div>
@@ -281,59 +375,178 @@
       </div>
     </section>
 
-    <!-- Testimonial Section -->
+    <!-- Testimonial Slider - Dengan Social Proof & CTA -->
     <section
-      ref="testimonialSectionRef"
-      class="py-20 bg-gradient-to-br from-primary to-primary-dark"
+      class="py-16 sm:py-20 bg-gradient-to-br from-primary to-primary-dark relative overflow-hidden"
     >
-      <div class="container mx-auto px-4">
-        <div
-          class="text-center mb-12 transition-all duration-700"
-          :class="testimonialVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
-        >
-          <span class="text-white font-semibold text-sm uppercase tracking-wider">Testimonial</span>
-          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">
+      <!-- Background Decoration -->
+      <div class="absolute -top-24 -right-24 w-64 h-64 bg-secondary/5 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-32 -left-32 w-80 h-80 bg-white/5 rounded-full blur-3xl"></div>
+
+      <div class="container mx-auto px-4 relative z-10">
+        <!-- Header -->
+        <div class="text-center mb-12 text-white">
+          <span class="text-white/80 uppercase tracking-wider text-sm">Testimonial</span>
+          <h2 class="text-2xl sm:text-4xl font-bold mt-2">
             Apa Kata <span class="text-secondary">Partner Kami</span>?
           </h2>
-          <div class="w-20 h-1 bg-secondary mx-auto mt-4"></div>
+          <p class="text-white/60 text-sm max-w-2xl mx-auto mt-2">
+            Mereka telah merasakan dampak nyata setelah bekerja sama dengan SJI
+          </p>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div
-            v-for="(testimonial, idx) in testimonials"
-            :key="idx"
-            class="bg-white p-6 rounded-xl shadow-sm hover:shadow-xl transition-all transition-all duration-700"
-            :class="testimonialVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
-            :style="{ transitionDelay: testimonialVisible ? idx * 0.15 + 's' : '0s' }"
-          >
-            <i class="fas fa-quote-left text-3xl text-secondary/30 mb-4"></i>
-            <p class="text-gray-600 italic mb-4">{{ testimonial.text }}</p>
-            <div class="flex items-center gap-3">
+
+        <!-- Slider Container -->
+        <div class="max-w-5xl mx-auto relative">
+          <!-- Slide -->
+          <div class="overflow-hidden rounded-3xl">
+            <div
+              class="flex transition-transform duration-700 ease-in-out"
+              :style="{ transform: `translateX(-${currentSlide * 100}%)` }"
+              @mouseenter="pauseAutoSlide"
+              @mouseleave="resumeAutoSlide"
+            >
               <div
-                class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center text-white font-bold"
+                v-for="(item, idx) in testimonials"
+                :key="idx"
+                class="w-full flex-shrink-0 px-4 sm:px-6"
               >
-                {{ testimonial.initials }}
-              </div>
-              <div>
-                <h4 class="font-bold text-secondary">{{ testimonial.name }}</h4>
-                <p class="text-sm text-gray-500">{{ testimonial.position }}</p>
+                <div
+                  class="bg-white/10 backdrop-blur-xl p-6 sm:p-8 md:p-10 rounded-3xl border border-white/20"
+                >
+                  <div class="flex flex-col md:flex-row items-start gap-6 md:gap-10">
+                    <!-- Avatar + Identitas -->
+                    <div
+                      class="flex-shrink-0 w-full md:w-auto flex flex-col items-center md:items-start gap-3"
+                    >
+                      <!-- Foto (jika ada) atau Avatar dengan inisial -->
+                      <div class="relative">
+                        <img
+                          v-if="item.photo"
+                          :src="item.photo"
+                          :alt="item.name"
+                          class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full object-cover border-4 border-secondary shadow-xl"
+                        />
+                        <div
+                          v-else
+                          class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 bg-secondary rounded-full flex items-center justify-center text-3xl sm:text-4xl font-bold text-white shadow-xl"
+                        >
+                          {{ item.initials }}
+                        </div>
+                        <!-- Badge Rating di atas avatar -->
+                        <div
+                          class="absolute -bottom-2 -right-2 bg-white rounded-full px-2 py-0.5 shadow-lg flex items-center gap-1"
+                        >
+                          <i class="fas fa-star text-yellow-400 text-xs"></i>
+                          <span class="text-xs font-bold text-gray-800">{{ item.rating }}</span>
+                        </div>
+                      </div>
+
+                      <!-- Nama & Brand -->
+                      <div class="text-center md:text-left">
+                        <h4 class="font-bold text-white text-lg">{{ item.name }}</h4>
+                        <p class="text-white/70 text-sm">{{ item.position }}</p>
+                        <div class="flex items-center gap-2 mt-1">
+                          <span class="text-xs font-semibold text-secondary">{{ item.brand }}</span>
+                          <!-- Logo brand jika ada -->
+                          <img
+                            v-if="item.brandLogo"
+                            :src="item.brandLogo"
+                            alt="brand"
+                            class="h-6 w-auto object-contain opacity-80"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Testimonial Teks + Hasil -->
+                    <div class="flex-1 text-white">
+                      <i
+                        class="fas fa-quote-left text-2xl sm:text-3xl text-secondary/30 mb-2 block"
+                      ></i>
+                      <p class="text-xs sm:text-sm md:text-base leading-relaxed italic">
+                        "{{ item.text }}"
+                      </p>
+
+                      <!-- Hasil Konkret (Angka) - Lebih kecil di mobile -->
+                      <div class="mt-2 sm:mt-3 flex flex-wrap items-center gap-1.5 sm:gap-3">
+                        <div
+                          v-for="result in item.results"
+                          :key="result.label"
+                          class="flex items-center gap-1 bg-white/10 rounded-full px-2 sm:px-3 py-1 sm:py-1.5"
+                        >
+                          <i :class="[result.icon, 'text-secondary text-[10px] sm:text-xs']"></i>
+                          <span class="text-[10px] sm:text-xs font-semibold text-white">{{
+                            result.value
+                          }}</span>
+                          <span class="text-[9px] sm:text-xs text-white/70">{{
+                            result.label
+                          }}</span>
+                        </div>
+                      </div>
+
+                      <!-- Rating Bintang - Lebih kecil di mobile -->
+                      <div class="mt-2 sm:mt-3 flex items-center gap-1.5">
+                        <div class="flex text-yellow-400 text-[10px] sm:text-sm">
+                          <i
+                            v-for="n in 5"
+                            :key="n"
+                            class="fas fa-star"
+                            :class="n <= item.rating ? 'text-yellow-400' : 'text-white/20'"
+                          ></i>
+                        </div>
+                        <span class="text-[9px] sm:text-xs text-white/70"
+                          >{{ item.rating }} / 5.0</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
+          </div>
+
+          <!-- Tombol Navigasi -->
+          <button
+            @click="prevSlide"
+            class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 sm:-translate-x-5 bg-white/20 hover:bg-white/40 p-2 sm:p-3 rounded-full text-white transition-all z-10 backdrop-blur-sm"
+            aria-label="Previous"
+          >
+            <i class="fas fa-chevron-left text-sm sm:text-base"></i>
+          </button>
+          <button
+            @click="nextSlide"
+            class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 sm:translate-x-5 bg-white/20 hover:bg-white/40 p-2 sm:p-3 rounded-full text-white transition-all z-10 backdrop-blur-sm"
+            aria-label="Next"
+          >
+            <i class="fas fa-chevron-right text-sm sm:text-base"></i>
+          </button>
+
+          <!-- Indikator Dot -->
+          <div class="flex justify-center gap-2 mt-6">
+            <button
+              v-for="(item, idx) in testimonials"
+              :key="idx"
+              @click="goToSlide(idx)"
+              class="h-2 rounded-full transition-all duration-300"
+              :class="
+                currentSlide === idx ? 'bg-secondary w-8' : 'bg-white/30 hover:bg-white/50 w-2'
+              "
+            ></button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- CTA Section -->
-    <section class="py-16">
+    <section class="py-16 bg-gradient-to-br from-primary/5 to-gray-50">
       <div class="container mx-auto px-4 text-center">
         <div class="max-w-3xl mx-auto">
           <h2 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-4">
-            Siap Membawa <span class="text-secondary">Brand Anda</span> ke Level Berikutnya?
+            Siap Membawa <span class="text-primary">Brand Anda</span> ke Level Berikutnya?
           </h2>
           <p class="text-lg text-gray-600 mb-8">Diskusikan ide produk anda dengan tim ahli kami</p>
           <button
             @click="goToContact"
-            class="bg-secondary text-primary-dark px-10 py-4 rounded-lg font-semibold hover:bg-secondary-dark transition-all transform hover:scale-105 shadow-lg"
+            class="bg-secondary text-gray-900 px-10 py-4 rounded-lg font-semibold hover:bg-secondary-dark transition-all transform hover:scale-105 shadow-lg"
           >
             Hubungi Sekarang <i class="fas fa-arrow-right ml-2"></i>
           </button>
@@ -359,6 +572,7 @@ import fillingImage from '@/assets/images/products/savory-filling.webp'
 import CounterAnimation from '@/components/common/CounterAnimation.vue'
 import ProductCarousel from '@/components/common/ProductCarousel.vue'
 import { useIntersectionObserver } from '@/composables/useIntersectionObserver'
+import { onMounted, onUnmounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 // Import gambar trust badges
@@ -368,7 +582,7 @@ import haccpImage from '@/assets/images/trust_badges/HACCP.webp'
 import nkvImage from '@/assets/images/trust_badges/NKV.webp'
 import halalImage from '@/assets/images/trust_badges/Sertifikasi-Halal.webp'
 
-// ===== IMPORT GAMBAR FACILITY (TAMBAHKAN INI) =====
+// ===== IMPORT GAMBAR FACILITY =====
 import facility1 from '@/assets/images/facility/1.webp'
 import facility2 from '@/assets/images/facility/2.webp'
 import facility3 from '@/assets/images/facility/3.webp'
@@ -377,6 +591,17 @@ import facility5 from '@/assets/images/facility/5.webp'
 import facility6 from '@/assets/images/facility/6.webp'
 import facility7 from '@/assets/images/facility/7.webp'
 
+import problemLegal from '@/assets/images/illustrations/problem-legal.webp'
+import problemRd from '@/assets/images/illustrations/problem-rd.webp'
+import problemScale from '@/assets/images/illustrations/problem-scale.webp'
+import problemTime from '@/assets/images/illustrations/problem-time.webp'
+
+// ===== IMPORT GAMBAR SOLUTIONS =====
+import solutionIde from '@/assets/images/illustrations/solution-ide.webp'
+import solutionIzin from '@/assets/images/illustrations/solution-izin.webp'
+import solutionRasa from '@/assets/images/illustrations/solution-rasa.webp'
+import solutionScale from '@/assets/images/illustrations/solution-scale.webp'
+
 const router = useRouter()
 
 // --- Intersection Observers untuk animasi scroll ---
@@ -384,8 +609,6 @@ const { isIntersecting: problemsVisible, targetRef: problemsSectionRef } = useIn
   threshold: 0.2,
 })
 const { isIntersecting: solutionsVisible, targetRef: solutionsSectionRef } =
-  useIntersectionObserver({ threshold: 0.2 })
-const { isIntersecting: categoriesVisible, targetRef: categoriesSectionRef } =
   useIntersectionObserver({ threshold: 0.2 })
 const { isIntersecting: galleryVisible, targetRef: gallerySectionRef } = useIntersectionObserver({
   threshold: 0.2,
@@ -427,43 +650,59 @@ const trustBadges = [
 
 const problems = [
   {
-    icon: 'fas fa-chart-line',
     title: 'Skala Produksi',
     description: 'Permintaan naik tapi kapasitas terbatas?',
+    icon: 'fas fa-chart-line',
+    image: problemScale,
   },
   {
-    icon: 'fas fa-flask',
     title: 'R&D Terbatas',
     description: 'Mau produk unik tapi tim belum siap?',
+    icon: 'fas fa-flask',
+    image: problemRd,
   },
   {
-    icon: 'fas fa-file-alt',
     title: 'Perizinan Ribet',
     description: 'Pusing dengan BPOM, Halal, dan legalitas?',
+    icon: 'fas fa-file-alt',
+    image: problemLegal,
   },
-  { icon: 'fas fa-clock', title: 'Time to Market', description: 'Proses produksi terlalu lama?' },
+  {
+    title: 'Time to Market',
+    description: 'Proses produksi terlalu lama?',
+    icon: 'fas fa-clock',
+    image: problemTime,
+  },
 ]
 
 const solutions = [
   {
+    title: 'Dari Ide ke Pasar Tanpa Pusing Pabrik',
+    description: 'Kami urus produksi dari A sampai Z, Anda tinggal jual.',
+    benefit: 'Mulai dari konsep, riset resep, produksi, hingga packing—kami tangani semua.',
     icon: 'fas fa-industry',
-    title: 'End-to-End Manufacturing',
-    description: 'Dari pengembangan resep hingga produksi siap jual',
+    image: solutionIde,
   },
   {
+    title: 'Rasa yang Pas di Lidah Konsumen',
+    description: 'Tim R&D kami ciptakan resep yang cocok dengan selera target pasar Anda.',
+    benefit: 'Kami ciptakan rasa yang bikin konsumen ketagihan dan brand Anda makin dicari.',
     icon: 'fas fa-flask',
-    title: 'Custom Recipe Development',
-    description: 'Tim R&D siap mengembangkan produk sesuai selera pasar Anda',
+    image: solutionRasa,
   },
   {
+    title: 'Izin BPOM & Halal Kami Bantu',
+    description: 'Pendampingan legalitas hingga sertifikat siap, tanpa ribet.',
+    benefit: 'Dari pengurusan BPOM hingga sertifikat Halal—kami dampingi sampai terbit.',
     icon: 'fas fa-file-signature',
-    title: 'Urusan Legal Kami Bantu',
-    description: 'Pendampingan perizinan, sertifikasi halal, & BPOM MD',
+    image: solutionIzin,
   },
   {
+    title: 'Mulai Kecil, Scale Up Kapan Saja',
+    description: 'MOQ rendah untuk start-up, kapasitas besar untuk brand yang sudah besar.',
+    benefit: 'Mulai dari 1.000 pcs, scale up produksi hingga 10 ton/hari saat bisnis Anda tumbuh.',
     icon: 'fas fa-chart-line',
-    title: 'Fleksibel & Scalable',
-    description: 'MOQ rendah untuk start, siap scale up saat pesanan membesar',
+    image: solutionScale,
   },
 ]
 
@@ -471,68 +710,101 @@ const productCategories = [
   {
     icon: 'fas fa-drumstick-bite',
     title: 'Abon & Protein',
-    description: 'Olahan daging premium berkualitas',
+    description: 'Olahan daging premium berkualitas tinggi',
     image: abonImage,
+    badge: 'Best Seller',
+    count: '5 varian',
+    tag: 'Premium',
   },
   {
     icon: 'fas fa-snowflake',
     title: 'Frozen Fruit',
-    description: 'Buah beku segar siap olah',
+    description: 'Buah beku segar siap olah untuk industri',
     image: frozenImage,
+    badge: 'Populer',
+    count: '8 varian',
+    tag: 'Segar',
   },
   {
     icon: 'fas fa-apple-alt',
     title: 'Savory Filling',
-    description: 'Isian gurih untuk bakery',
+    description: 'Isian gurih premium untuk bakery & pastry',
     image: fillingImage,
+    badge: 'Favorite',
+    count: '6 varian',
+    tag: 'Gurih',
   },
   {
     icon: 'fas fa-leaf',
     title: 'Natural Sweetener',
-    description: 'Gula aren & kelapa asli',
+    description: 'Gula aren & kelapa asli tanpa pemanis buatan',
     image: sweetenerImage,
+    badge: 'Organik',
+    count: '4 varian',
+    tag: 'Natural',
   },
   {
     icon: 'fas fa-seedling',
     title: 'Roasted Peanut',
-    description: 'Kacang sangrai berkualitas',
+    description: 'Kacang sangrai pilihan dengan cita rasa premium',
     image: peanutImage,
+    badge: 'Crispy',
+    count: '3 varian',
+    tag: 'Renyah',
   },
   {
-    icon: 'fas fa-candy-cane',
+    icon: 'fas fa-cube',
     title: 'Gula Aren Semut',
-    description: 'Pilihan gula alami untuk berbagai kebutuhan',
-    image: gulaArenSemut, // bisa diganti dengan gambar lain sesuai kategori
+    description: 'Gula aren kristal alami untuk minuman & masakan',
+    image: gulaArenSemut,
+    badge: 'Natural',
+    count: '2 ukuran',
+    tag: 'Kristal',
   },
   {
-    icon: 'fas fa-candy-cane',
+    icon: 'fas fa-tint',
     title: 'Gula Aren Cair',
-    description: 'Pilihan gula alami untuk berbagai kebutuhan',
-    image: gulaArenCair, // bisa diganti dengan gambar lain sesuai kategori
+    description: 'Gula aren cair premium untuk minuman & saus',
+    image: gulaArenCair,
+    badge: 'Liquid Gold',
+    count: '3 ukuran',
+    tag: 'Cair',
   },
   {
-    icon: 'fas fa-candy-cane',
+    icon: 'fas fa-cube',
     title: 'Gula Aren Cetak',
-    description: 'Pilihan gula alami untuk berbagai kebutuhan',
-    image: gulaArenCetak, // bisa diganti dengan gambar lain sesuai kategori
+    description: 'Gula aren cetak tradisional untuk kebutuhan rumah tangga',
+    image: gulaArenCetak,
+    badge: 'Tradisional',
+    count: '2 ukuran',
+    tag: 'Cetak',
   },
   {
-    icon: 'fas fa-candy-cane',
+    icon: 'fas fa-tint',
     title: 'Gula Kelapa Cair',
-    description: 'Pilihan gula alami untuk berbagai kebutuhan',
-    image: gulaKelapaCair, // bisa diganti dengan gambar lain sesuai kategori
+    description: 'Gula kelapa cair murni untuk aneka olahan',
+    image: gulaKelapaCair,
+    badge: 'Murni',
+    count: '3 ukuran',
+    tag: 'Cair',
   },
   {
-    icon: 'fas fa-candy-cane',
+    icon: 'fas fa-cube',
     title: 'Gula Kelapa Cetak',
-    description: 'Pilihan gula alami untuk berbagai kebutuhan',
-    image: gulaKelapaCetak, // bisa diganti dengan gambar lain sesuai kategori
+    description: 'Gula kelapa cetak berkualitas untuk kebutuhan sehari-hari',
+    image: gulaKelapaCetak,
+    badge: 'Asli',
+    count: '2 ukuran',
+    tag: 'Cetak',
   },
   {
-    icon: 'fas fa-candy-cane',
+    icon: 'fas fa-powder',
     title: 'Gula Kelapa Powder',
-    description: 'Pilihan gula alami untuk berbagai kebutuhan',
-    image: gulaKelapaPowder, // bisa diganti dengan gambar lain sesuai kategori
+    description: 'Gula kelapa bubuk instan untuk minuman & baking',
+    image: gulaKelapaPowder,
+    badge: 'Instan',
+    count: '2 ukuran',
+    tag: 'Bubuk',
   },
 ]
 
@@ -546,21 +818,45 @@ const stats = [
 const testimonials = [
   {
     initials: 'R',
-    name: 'Rina (Owner Bakery)',
-    position: 'Jakarta',
-    text: 'SJI membantu kami mengembangkan filling yang sangat cocok dengan selera pelanggan. Prosesnya profesional dan hasilnya konsisten.',
+    name: 'Rina Kusuma',
+    position: 'Owner',
+    brand: 'Bakery Rina',
+    brandLogo: null, // bisa diisi dengan path logo
+    photo: null, // bisa diisi dengan path foto
+    rating: 5,
+    text: 'SJI membantu kami mengembangkan 3 varian filling baru yang langsung laris di pasaran. Proses R&D cepat, dan hasil produksi konsisten. Kami bahkan bisa menekan biaya produksi hingga 25%.',
+    results: [
+      { icon: 'fas fa-chart-line', value: '25%', label: 'efisiensi biaya' },
+      { icon: 'fas fa-clock', value: '3x', label: 'lebih cepat' },
+    ],
   },
   {
     initials: 'A',
-    name: 'Andi (Founder)',
-    position: 'Bandung',
-    text: 'Pendampingan perizinan dari SJI sangat membantu. Produk kami cepat masuk pasar dengan sertifikasi lengkap.',
+    name: 'Andi Pratama',
+    position: 'Founder',
+    brand: 'SpiceBites',
+    brandLogo: null,
+    photo: null,
+    rating: 4.9,
+    text: 'Pendampingan perizinan dari SJI sangat luar biasa. Produk kami mendapatkan sertifikasi Halal dan BPOM MD dalam waktu 2 bulan, yang biasanya makan waktu 6 bulan lebih.',
+    results: [
+      { icon: 'fas fa-file-signature', value: '2 bulan', label: 'perizinan beres' },
+      { icon: 'fas fa-rocket', value: '1 bulan', label: 'go to market' },
+    ],
   },
   {
     initials: 'S',
-    name: 'Sarah (Brand Owner)',
-    position: 'Surabaya',
-    text: 'Kualitas produk SJI sangat terjaga. Partner yang kami percaya untuk produksi massal.',
+    name: 'Sarah Wijaya',
+    position: 'Brand Owner',
+    brand: 'Surabaya Snack',
+    brandLogo: null,
+    photo: null,
+    rating: 5,
+    text: 'Kualitas produk SJI konsisten dari batch ke batch. Kami sudah 2 tahun bekerja sama dan tidak pernah kecewa. Tim mereka selalu responsif dan solutif.',
+    results: [
+      { icon: 'fas fa-calendar-check', value: '2+ tahun', label: 'kerjasama' },
+      { icon: 'fas fa-boxes', value: '500+', label: 'produk terjual' },
+    ],
   },
 ]
 
@@ -575,10 +871,8 @@ const baseFacilityImages = [
   { src: facility7, alt: 'Fasilitas Produksi 7' },
 ]
 
-// tapi 11 sudah cukup karena ada 1 item large yang memakan 2x2)
 const extendedFacilityImages = [
   ...baseFacilityImages,
-  // Tambahkan beberapa duplikat untuk mengisi ruang
   { src: facility1, alt: 'Fasilitas Produksi 1' },
   { src: facility3, alt: 'Fasilitas Produksi 3' },
   { src: facility5, alt: 'Fasilitas Produksi 5' },
@@ -587,16 +881,7 @@ const extendedFacilityImages = [
 
 // ===== MASONRY GRID HELPER =====
 const getMasonrySize = (index) => {
-  // Pola ukuran yang bervariasi seperti Pinterest
-  const patterns = [
-    'large', // 2x2 - gambar utama
-    'tall', // 1x2 - tinggi
-    'wide', // 2x1 - lebar
-    'small', // 1x1 - kecil
-    'tall', // 1x2 - tinggi
-    'wide', // 2x1 - lebar
-    'large', // 2x2 - gambar utama
-  ]
+  const patterns = ['large', 'tall', 'wide', 'small', 'tall', 'wide', 'large']
   return patterns[index % patterns.length]
 }
 
@@ -605,6 +890,44 @@ const goToContact = () => router.push('/contact')
 const goToServices = () => router.push('/services')
 const goToProducts = () => router.push('/products')
 const scrollDown = () => window.scrollBy({ top: window.innerHeight, behavior: 'smooth' })
+
+const currentSlide = ref(0)
+const totalSlides = testimonials.length
+let slideInterval = null
+
+const nextSlide = () => {
+  currentSlide.value = (currentSlide.value + 1) % totalSlides
+}
+
+const prevSlide = () => {
+  currentSlide.value = (currentSlide.value - 1 + totalSlides) % totalSlides
+}
+
+const goToSlide = (index) => {
+  currentSlide.value = index
+}
+
+// Auto-slide
+const startAutoSlide = () => {
+  slideInterval = setInterval(nextSlide, 5000)
+}
+
+const pauseAutoSlide = () => {
+  if (slideInterval) clearInterval(slideInterval)
+}
+
+const resumeAutoSlide = () => {
+  if (slideInterval) clearInterval(slideInterval)
+  startAutoSlide()
+}
+
+onMounted(() => {
+  startAutoSlide()
+})
+
+onUnmounted(() => {
+  if (slideInterval) clearInterval(slideInterval)
+})
 </script>
 
 <style scoped>
