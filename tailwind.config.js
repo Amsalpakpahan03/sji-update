@@ -5,7 +5,7 @@ export default {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#1CBCEF', // warna biru terang baru
+          DEFAULT: '#004aad', // warna biru terang baru
           dark: '#0f8cb5', // lebih gelap
           light: '#4dd0f5', // lebih terang
           brand: '#004AAD',
