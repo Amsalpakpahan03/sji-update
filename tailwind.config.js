@@ -1,21 +1,28 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './src/**/*.{vue,js,ts,jsx,tsx}'],
+  content: [
+    './pages/**/*.{vue,js,ts,jsx,tsx}',
+    './components/**/*.{vue,js,ts,jsx,tsx}',
+    './layouts/**/*.{vue,js,ts,jsx,tsx}',
+    './composables/**/*.{js,ts}',
+    './plugins/**/*.{js,ts}',
+    './app.vue',
+  ],
   theme: {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#004aad', // warna biru terang baru
-          dark: '#0f8cb5', // lebih gelap
-          light: '#4dd0f5', // lebih terang
+          DEFAULT: '#004aad',
+          dark: '#0f8cb5',
+          light: '#4dd0f5',
           brand: '#004AAD',
         },
         secondary: {
-          DEFAULT: '#FEE600',   // Kuning utama (Hue 52°)
-          dark: '#C9A800',      // Turunan gelap: HSL(52°, 100%, 39%) - mempertahankan rona
-          darker: '#A08700',    // Opsional untuk teks/aksen sangat gelap
-          light: '#FFF5B3',     // Turunan terang: HSL(52°, 100%, 85%) - krim kuning lembut
-          lighter: '#FFFCE6',   // Hampir putih hangat (cocok untuk background card)
+          DEFAULT: '#FEE600',
+          dark: '#C9A800',
+          darker: '#A08700',
+          light: '#FFF5B3',
+          lighter: '#FFFCE6',
         },
       },
       fontFamily: {

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.sjayatama.com/sitemap.xml
+Disallow: /_nuxt/
+Disallow: /_tailwind/
+Disallow: /__devtools__/
+Disallow: /_tailwind/
+Disallow: /_ipx/
