@@ -14,10 +14,11 @@
         <div>
           <h4 class="font-bold text-lg mb-4 text-primary">Kontak</h4>
           <div class="space-y-2 text-gray-400">
-            <p><i class="fas fa-phone mr-2"></i> <a href="tel:+6281310000442">0813-1000-0442</a></p>
+            <p><i class="fas fa-phone mr-2"></i><a href="tel:+6281310000442">(0265) 560 3532</a></p>
+            <p><i class="fa-solid fa-mobile-screen-button mr-2"></i> <a href="tel:+6281310000442">0813-1000-0442</a></p>
             <p><i class="fas fa-envelope mr-2"></i> info@suryamasinternasional.com</p>
             <p>
-              <i class="fas fa-map-marker-alt mr-2"></i>Jl. Raya Ir. Purnomo Sidi, RT/RW 005/004,
+              <i class="fas fa-map-marker-alt mr-2"></i> Jl. Raya Ir. Purnomo Sidi, RT/RW 005/004,
               Lingkar Bojongsari Bojong Kantong, Kota Banjar, Jawa Barat, Indonesia
             </p>
           </div>
@@ -58,7 +59,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref } from 'vue';
 
 const currentYear = ref(new Date().getFullYear())
 </script>

@@ -1,63 +1,61 @@
+// ============================================================
+// 1. IMPORT GAMBAR YANG TERSEDIA (6 FILE)
+// ============================================================
 import abonImage from '@/assets/images/products/abon-protein.webp'
-import frozenImage from '@/assets/images/products/frozen-fruit.webp'
 import gulaArenCair from '@/assets/images/products/gula-aren-cair.webp'
 import gulaArenCetak from '@/assets/images/products/gula-aren-cetak.webp'
-import gulaArenSemut from '@/assets/images/products/gula-aren-semut.webp'
-import gulaKelapaCair from '@/assets/images/products/gula-kelapa-cair.webp'
+import gulaArenPowder from '@/assets/images/products/gula-aren-powder.webp'
 import gulaKelapaCetak from '@/assets/images/products/gula-kelapa-cetak.webp'
 import gulaKelapaPowder from '@/assets/images/products/gula-kelapa-powder.webp'
-import sweetenerImage from '@/assets/images/products/natural-sweetener.webp'
-import peanutImage from '@/assets/images/products/roasted-peanut.webp'
-import fillingImage from '@/assets/images/products/savory-filling.webp'
 
-export const productImages = {
-  abon: abonImage,
-  frozen: frozenImage,
-  filling: fillingImage,
-  sweetener: sweetenerImage,
-  peanut: peanutImage,
-}
+// ============================================================
+// 2. DAFTAR VARIAN ABON (LENGKAP)
+// ============================================================
+const abonVariants = [
+  // ---- SAPI ----
+  'Abon Sapi Original',
+  'Abon Sapi Pedas',
+  'Abon Sapi Rendang',
+  'Abon Sapi Gepuk',
+  'Abon Sapi Keju',
+  'Abon Sapi Rumput Laut',
+  'Abonori Sapi Cheese',
+  'Abon Sapi Wortel',
+  'Abon Sapi Brokoli',
+  'Abon Sapi Mix Vegetables',
+  // ---- AYAM ----
+  'Abon Ayam Original',
+  'Abon Ayam Pedas',
+  'Abon Ayam Rendang',
+  'Abon Ayam Balado',
+  'Abon Ayam Opor',
+  'Abon Ayam Kari',
+  'Abon Ayam Gulai',
+  'Abon Ayam Keju',
+  'Abon Ayam Rumput Laut',
+  'Abon Ayam Spicy Korea',
+  'Abon Ayam Wortel',
+  'Abon Ayam Brokoli',
+  'Abon Ayam Mix Vegetables',
+]
 
+// ============================================================
+// 3. DATA PRODUK (HANYA YANG PUNYA GAMBAR)
+// ============================================================
 export const products = [
   {
+    id: 'abon-protein', // <-- ID unik untuk routing
     icon: 'fas fa-drumstick-bite',
     title: 'Abon & Olahan Protein',
-    image: productImages.abon,
+    image: abonImage,
     badge: 'Best Seller',
-    items: ['Abon sapi', 'Abon ayam', 'Custom flavor', 'Savory topping & filling'],
+    items: abonVariants, // 23 varian child
   },
   {
-    icon: 'fas fa-snowflake',
-    title: 'Frozen Fruit',
-    image: productImages.frozen,
-    badge: 'Populer',
-    items: ['Frozen banana', 'Processed frozen fruit', 'Custom preparation'],
-  },
-  {
-    icon: 'fas fa-apple-alt',
-    title: 'Savory Filling',
-    image: productImages.filling,
-    badge: 'Favorite',
-    items: ['Filling bakery', 'Filling snack', 'Filling frozen food', 'Ready-to-use'],
-  },
-  {
-    icon: 'fas fa-leaf',
-    title: 'Natural Sweetener',
-    image: productImages.sweetener,
-    badge: 'Organik',
-    items: ['Gula aren', 'Gula kelapa'],
-  },
-  {
-    icon: 'fas fa-seedling',
-    title: 'Roasted Peanut',
-    image: productImages.peanut,
-    badge: 'Crispy',
-    items: ['Kacang sangrai', 'Pengolahan custom'],
-  },
-  {
+    id: 'gula-aren-semut',
     icon: 'fas fa-cube',
     title: 'Gula Aren Semut',
-    image: gulaArenSemut,
+    image: gulaArenPowder,
     badge: 'Natural',
     items: [
       'Gula aren bubuk halus',
@@ -67,6 +65,7 @@ export const products = [
     ],
   },
   {
+    id: 'gula-aren-cair',
     icon: 'fas fa-tint',
     title: 'Gula Aren Cair',
     image: gulaArenCair,
@@ -79,6 +78,7 @@ export const products = [
     ],
   },
   {
+    id: 'gula-aren-cetak',
     icon: 'fas fa-cube',
     title: 'Gula Aren Cetak',
     image: gulaArenCetak,
@@ -86,18 +86,7 @@ export const products = [
     items: ['Gula aren batangan', 'Ukuran 50g, 100g', 'Kemasan vakum', 'Tahan lama'],
   },
   {
-    icon: 'fas fa-tint',
-    title: 'Gula Kelapa Cair',
-    image: gulaKelapaCair,
-    badge: 'Murni',
-    items: [
-      'Sirup gula kelapa',
-      'Kemasan botol 500ml',
-      'Rasa karamel khas',
-      'Untuk topping & minuman',
-    ],
-  },
-  {
+    id: 'gula-kelapa-cetak',
     icon: 'fas fa-cube',
     title: 'Gula Kelapa Cetak',
     image: gulaKelapaCetak,
@@ -110,6 +99,7 @@ export const products = [
     ],
   },
   {
+    id: 'gula-kelapa-powder',
     icon: 'fas fa-powder',
     title: 'Gula Kelapa Powder',
     image: gulaKelapaPowder,

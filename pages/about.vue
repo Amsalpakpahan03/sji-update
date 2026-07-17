@@ -1,27 +1,19 @@
 <template>
   <div>
     <!-- Hero Section -->
-    <div
-      class="relative bg-gradient-to-br from-primary to-primary-dark text-white py-20 px-4 overflow-hidden"
-    >
+    <div class="relative bg-gradient-to-br from-primary to-primary-dark text-white py-20 px-4 overflow-hidden">
       <br />
       <div class="container mx-auto text-center relative z-10">
         <div
-          class="inline-block px-3 sm:px-4 py-1 bg-white/10 border border-white/30 rounded-full text-[10px] sm:text-sm mb-3 sm:mb-4 backdrop-blur-sm animate-fade-in-up"
-        >
+          class="inline-block px-3 sm:px-4 py-1 bg-white/10 border border-white/30 rounded-full text-[10px] sm:text-sm mb-3 sm:mb-4 backdrop-blur-sm animate-fade-in-up">
           <i class="fas fa-check-circle mr-1 sm:mr-2 text-secondary"></i>
           <span class="text-white">Heritage Since 1980</span>
         </div>
-        <h1
-          class="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold mb-4 animate-fade-in-up"
-          style="animation-delay: 0.1s"
-        >
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold mb-4 animate-fade-in-up"
+          style="animation-delay: 0.1s">
           Perjalanan <span class="text-secondary">Kami</span>
         </h1>
-        <p
-          class="text-lg sm:text-xl mb-8 opacity-90 animate-fade-in-up"
-          style="animation-delay: 0.2s"
-        >
+        <p class="text-lg sm:text-xl mb-8 opacity-90 animate-fade-in-up" style="animation-delay: 0.2s">
           Dari Warisan Keluarga Menuju Solusi Pangan Modern
         </p>
       </div>
@@ -31,11 +23,7 @@
     <section class="py-8 bg-gradient-to-br from-primary/5 to-gray-50 border-b border-gray-200">
       <div class="container mx-auto px-4">
         <div class="flex flex-wrap justify-center items-center gap-8 md:gap-12">
-          <div
-            v-for="badge in trustBadges"
-            :key="badge.id"
-            class="flex flex-col items-center gap-1"
-          >
+          <div v-for="badge in trustBadges" :key="badge.id" class="flex flex-col items-center gap-1">
             <img :src="badge.image" :alt="badge.name" class="h-12 md:h-14 w-auto object-contain" />
             <span class="text-xs font-medium text-gray-600">{{ badge.name }}</span>
           </div>
@@ -45,25 +33,19 @@
 
     <div class="container mx-auto px-4 py-16 sm:py-20">
       <!-- Infographic Image -->
-      <div
-        ref="infographicRef"
+      <div ref="infographicRef"
         class="max-w-6xl mx-auto bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-700 overflow-hidden mb-12"
-        :class="infographicVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
-      >
+        :class="infographicVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'">
         <div class="p-6 sm:p-8">
           <h2 class="text-2xl sm:text-3xl font-heading font-bold text-primary mb-4 text-center">
             Timeline Perjalanan SJI
           </h2>
           <div class="relative rounded-lg overflow-hidden shadow-md">
-            <img
-              :src="journeyImage"
-              alt="Perjalanan PT Suryamas Jaya Internasional 1980-2023"
+            <img :src="journeyImage" alt="Perjalanan PT Suryamas Jaya Internasional 1980-2023"
               class="w-full h-auto object-contain cursor-pointer hover:scale-105 transition-transform duration-500"
-              @click="openModal"
-            />
+              @click="openModal" />
             <div
-              class="absolute bottom-4 right-4 bg-black/50 text-white px-3 py-1 rounded-full text-sm backdrop-blur-sm"
-            >
+              class="absolute bottom-4 right-4 bg-black/50 text-white px-3 py-1 rounded-full text-sm backdrop-blur-sm">
               <i class="fas fa-search-plus mr-1"></i> Klik untuk perbesar
             </div>
           </div>
@@ -71,12 +53,10 @@
       </div>
 
       <!-- ===== Company Description ===== -->
-      <div
-        ref="companyDescRef"
+      <div ref="companyDescRef"
         class="max-w-4xl mx-auto bg-white border-l-4 border-primary rounded-r-xl shadow-md hover:shadow-xl transition-all duration-700 p-6 sm:p-8 mb-12"
         :class="companyDescVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
-        :style="{ transitionDelay: '0.1s' }"
-      >
+        :style="{ transitionDelay: '0.1s' }">
         <div class="flex items-center gap-3 mb-6">
           <img src="/logo.svg" alt="Logo" class="h-12 w-12 object-contain" />
           <h2 class="text-2xl font-heading font-bold text-primary">
@@ -108,14 +88,9 @@
         </div>
 
         <div class="space-y-3">
-          <div
-            v-for="(milestone, idx) in milestones"
-            :key="idx"
-            class="flex items-start gap-4 bg-primary/5 p-3 rounded-lg shadow-sm hover:shadow-md transition-all border border-gray-100 hover:border-primary/20"
-          >
-            <div
-              class="flex-shrink-0 w-12 h-12 bg-primary rounded-full flex items-center justify-center"
-            >
+          <div v-for="(milestone, idx) in milestones" :key="idx"
+            class="flex items-start gap-4 bg-primary/5 p-3 rounded-lg shadow-sm hover:shadow-md transition-all border border-gray-100 hover:border-primary/20">
+            <div class="flex-shrink-0 w-12 h-12 bg-primary rounded-full flex items-center justify-center">
               <span class="text-lg font-heading font-bold text-white">{{ milestone.year }}</span>
             </div>
             <div>
@@ -129,16 +104,12 @@
       <!-- ===== Capabilities - Card Persegi Background Primary ===== -->
       <div class="max-w-4xl mx-auto mb-12">
         <div class="text-center mb-10">
-          <span class="text-primary font-semibold text-sm uppercase tracking-wider"
-            >Kapabilitas</span
-          >
+          <span class="text-primary font-semibold text-sm uppercase tracking-wider">Kapabilitas</span>
           <h2 class="text-3xl sm:text-4xl font-heading font-bold text-gray-800 mt-2">
             Kapabilitas <span class="text-primary">Modern SJI</span>
           </h2>
-          <div
-            class="w-20 h-1 bg-primary mx-auto mt-4 transition-all duration-700"
-            :class="capabilitiesTitleVisible ? 'w-20' : 'w-0'"
-          ></div>
+          <div class="w-20 h-1 bg-primary mx-auto mt-4 transition-all duration-700"
+            :class="capabilitiesTitleVisible ? 'w-20' : 'w-0'"></div>
         </div>
 
         <!-- Fallback jika data kosong -->
@@ -149,36 +120,26 @@
 
         <!-- Grid: 2 kolom mobile, 2 kolom tablet, 4 kolom desktop -->
         <div v-else class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div
-            v-for="(cap, idx) in capabilities"
-            :key="cap.title"
-            :ref="(el) => (capabilityRefs[idx] = el)"
+          <div v-for="(cap, idx) in capabilities" :key="cap.title" :ref="(el) => (capabilityRefs[idx] = el)"
             class="group bg-primary rounded-xl shadow-md hover:shadow-xl transition-all duration-500 hover:-translate-y-1 overflow-hidden"
             :class="[
               activeCapability === idx ? 'ring-2 ring-secondary shadow-xl scale-[1.02]' : '',
               capabilityVisible[idx] ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10',
-            ]"
-            :style="{ transitionDelay: (idx % 4) * 0.05 + 's' }"
-          >
+            ]" :style="{ transitionDelay: (idx % 4) * 0.05 + 's' }">
             <div class="aspect-square flex flex-col items-center justify-center p-4 text-center">
               <!-- Ikon besar -->
               <div
                 class="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-all duration-300 mb-3"
-                :class="activeCapability === idx ? 'bg-white/20' : ''"
-              >
-                <i
-                  :class="[
-                    cap.icon,
-                    'text-2xl text-white group-hover:text-secondary transition-all duration-300',
-                    activeCapability === idx ? 'text-secondary' : '',
-                  ]"
-                ></i>
+                :class="activeCapability === idx ? 'bg-white/20' : ''">
+                <i :class="[
+                  cap.icon,
+                  'text-2xl text-white group-hover:text-secondary transition-all duration-300',
+                  activeCapability === idx ? 'text-secondary' : '',
+                ]"></i>
               </div>
               <!-- Judul -->
-              <h4
-                class="font-heading font-semibold text-white text-sm group-hover:text-secondary transition-colors"
-                :class="activeCapability === idx ? 'text-secondary' : ''"
-              >
+              <h4 class="font-heading font-semibold text-white text-sm group-hover:text-secondary transition-colors"
+                :class="activeCapability === idx ? 'text-secondary' : ''">
                 {{ cap.title }}
               </h4>
               <!-- Deskripsi -->
@@ -193,9 +154,7 @@
       <!-- ===== Vision & Mission ===== -->
       <div class="max-w-4xl mx-auto mb-12">
         <div class="text-center mb-8">
-          <span class="text-primary font-semibold text-sm uppercase tracking-wider"
-            >Visi & Misi</span
-          >
+          <span class="text-primary font-semibold text-sm uppercase tracking-wider">Visi & Misi</span>
           <h2 class="text-2xl sm:text-3xl font-heading font-bold text-gray-800 mt-2">
             Arah <span class="text-primary">Perusahaan</span>
           </h2>
@@ -248,44 +207,76 @@
       </div>
 
       <!-- ===== Certifications ===== -->
-      <div
-        ref="certificationRef"
-        class="max-w-6xl mx-auto bg-gradient-to-br from-primary to-primary-dark rounded-xl p-8 text-center transition-all duration-700"
-        :class="certificationVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
-      >
-        <h3 class="text-2xl font-heading font-bold text-white mb-6">
+      <div ref="certificationRef"
+        class="max-w-6xl mx-auto bg-gradient-to-br from-primary to-primary-dark rounded-xl p-8 transition-all duration-700"
+        :class="certificationVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'">
+        <h3 class="text-2xl font-heading font-bold text-white mb-2 text-center">
           Sertifikasi & Komitmen Kualitas
         </h3>
-        <div class="flex flex-wrap gap-3 justify-center">
-          <span
-            v-for="cert in certifications"
-            :key="cert"
-            class="bg-white/20 backdrop-blur-sm text-white px-5 py-2 rounded-full text-sm hover:bg-white/30 transition-all"
-          >
-            <i class="fas fa-certificate mr-1 text-secondary"></i> {{ cert }}
-          </span>
+        <p class="text-white/70 text-center mb-6 text-sm">
+          Diakui secara nasional dan internasional
+        </p>
+
+        <!-- Grid kartu sertifikat (klik untuk buka modal) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div v-for="cert in certificationsWithImage" :key="cert.id"
+            class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col cursor-pointer"
+            @click="openCertModal(cert)">
+            <!-- Gambar sertifikat -->
+            <div class="aspect-[3/4] w-full bg-gray-100">
+              <img :src="cert.image" :alt="cert.name" class="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <!-- Informasi -->
+            <div class="p-3 text-center flex-1 flex flex-col justify-center">
+              <h4 class="font-heading font-bold text-primary text-sm">{{ cert.name }}</h4>
+              <p class="text-gray-600 text-xs">{{ cert.description }}</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Modal -->
-    <div
-      v-if="modalOpen"
-      class="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
-      @click="closeModal"
-    >
+    <!-- ===== MODAL UNTUK JOURNEY ===== -->
+    <div v-if="modalOpen" class="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
+      @click="closeModal">
       <div class="relative max-w-5xl w-full" @click.stop>
-        <button
-          @click="closeModal"
-          class="absolute -top-12 right-0 text-white text-2xl hover:text-gray-300 transition-colors"
-        >
+        <button @click="closeModal"
+          class="absolute -top-12 right-0 text-white text-2xl hover:text-gray-300 transition-colors">
           <i class="fas fa-times"></i>
         </button>
-        <img
-          :src="journeyImage"
-          alt="Perjalanan SJI Full Size"
-          class="w-full h-auto rounded-lg shadow-2xl"
-        />
+        <img :src="journeyImage" alt="Perjalanan SJI Full Size" class="w-full h-auto rounded-lg shadow-2xl" />
+      </div>
+    </div>
+
+    <!-- ===== MODAL UNTUK SERTIFIKAT ===== -->
+    <div v-if="certModalOpen" class="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
+      @click="closeCertModal">
+      <div class="relative max-w-4xl w-full" @click.stop>
+        <button @click="closeCertModal"
+          class="absolute -top-12 right-0 text-white text-2xl hover:text-gray-300 transition-colors">
+          <i class="fas fa-times"></i>
+        </button>
+        <div class="bg-white rounded-lg overflow-hidden shadow-2xl flex flex-col md:flex-row">
+          <!-- Gambar -->
+          <div class="md:w-2/3 bg-gray-100 flex items-center justify-center p-4">
+            <img :src="selectedCert?.image" :alt="selectedCert?.name"
+              class="w-full h-auto max-h-[70vh] object-contain rounded" />
+          </div>
+          <!-- Informasi -->
+          <div class="md:w-1/3 p-6 flex flex-col justify-center bg-white">
+            <h3 class="text-2xl font-heading font-bold text-primary mb-2">
+              {{ selectedCert?.name }}
+            </h3>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              {{ selectedCert?.description }}
+            </p>
+            <div class="mt-4 pt-4 border-t border-gray-200">
+              <span class="inline-block bg-primary/10 text-primary text-xs font-semibold px-3 py-1 rounded-full">
+                Sertifikasi Resmi
+              </span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -293,7 +284,7 @@
 
 <script setup>
 import journeyImage from '@/assets/images/perjalanan-kami.webp'
-import { onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 
 import { useCustomSeoMeta } from '@/composables/useCustomSeoMeta'
 import { capabilities } from '@/data/capabilities.js'
@@ -315,7 +306,12 @@ useCustomSeoMeta({
   canonical: 'https://www.sjayatama.com/about',
 })
 
+// ===== STATE UNTUK MODAL JOURNEY =====
 const modalOpen = ref(false)
+
+// ===== STATE UNTUK MODAL SERTIFIKAT =====
+const certModalOpen = ref(false)
+const selectedCert = ref(null)
 
 // Refs untuk animasi scroll
 const infographicRef = ref(null)
@@ -351,7 +347,12 @@ const startAutoRotate = () => {
   }, 3000)
 }
 
-// ===== MODAL =====
+// ===== COMPUTED =====
+const certificationsWithImage = computed(() =>
+  certifications.filter(cert => cert.image !== null)
+)
+
+// ===== FUNGSI MODAL JOURNEY =====
 const openModal = () => {
   modalOpen.value = true
   document.body.style.overflow = 'hidden'
@@ -359,6 +360,19 @@ const openModal = () => {
 
 const closeModal = () => {
   modalOpen.value = false
+  document.body.style.overflow = ''
+}
+
+// ===== FUNGSI MODAL SERTIFIKAT =====
+const openCertModal = (cert) => {
+  selectedCert.value = cert
+  certModalOpen.value = true
+  document.body.style.overflow = 'hidden'
+}
+
+const closeCertModal = () => {
+  certModalOpen.value = false
+  selectedCert.value = null
   document.body.style.overflow = ''
 }
 
@@ -494,11 +508,13 @@ onUnmounted(() => {
     opacity: 0;
     transform: translateY(30px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
+
 .animate-fade-in-up {
   animation: fadeInUp 0.6s ease-out forwards;
   opacity: 0;

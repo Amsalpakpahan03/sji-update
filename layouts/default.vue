@@ -1,7 +1,10 @@
 <template>
   <div>
     <StructuredData />
-    <Breadcrumbs :items="breadcrumbItems" />
+    <ClientOnly>
+      <Breadcrumbs :items="breadcrumbItems" />
+    </ClientOnly>
+
     <MainLayout>
       <slot />
     </MainLayout>

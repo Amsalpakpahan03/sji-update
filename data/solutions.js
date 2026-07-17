@@ -5,7 +5,7 @@ import solutionScale from '@/assets/images/illustrations/solution-scale.webp'
 
 export const solutions = [
   {
-    title: 'Dari Ide ke Pasar Tanpa Pusing Pabrik',
+    title: 'Dari Ide ke Pasar Tanpa Pusing Produksi',
     description: 'Kami urus produksi dari A sampai Z, Anda tinggal jual.',
     benefit: 'Mulai dari konsep, riset resep, produksi, hingga packing—kami tangani semua.',
     icon: 'fas fa-industry',

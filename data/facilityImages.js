@@ -15,11 +15,3 @@ export const baseFacilityImages = [
   { src: facility6, alt: 'Fasilitas Produksi 6' },
   { src: facility7, alt: 'Fasilitas Produksi 7' },
 ]
-
-export const extendedFacilityImages = [
-  ...baseFacilityImages,
-  { src: facility1, alt: 'Fasilitas Produksi 1' },
-  { src: facility3, alt: 'Fasilitas Produksi 3' },
-  { src: facility5, alt: 'Fasilitas Produksi 5' },
-  { src: facility2, alt: 'Fasilitas Produksi 2' },
-]

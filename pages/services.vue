@@ -1,27 +1,19 @@
 <template>
   <div>
     <!-- Hero Section -->
-    <div
-      class="relative bg-gradient-to-br from-primary to-primary-dark text-white py-20 px-4 overflow-hidden"
-    >
+    <div class="relative bg-gradient-to-br from-primary to-primary-dark text-white py-20 px-4 overflow-hidden">
       <br />
       <div class="container mx-auto text-center relative z-10">
         <div
-          class="inline-block px-3 sm:px-4 py-1 bg-white/10 border border-white/30 rounded-full text-[10px] sm:text-sm mb-3 sm:mb-4 backdrop-blur-sm animate-fade-in-up"
-        >
+          class="inline-block px-3 sm:px-4 py-1 bg-white/10 border border-white/30 rounded-full text-[10px] sm:text-sm mb-3 sm:mb-4 backdrop-blur-sm animate-fade-in-up">
           <i class="fas fa-check-circle mr-1 sm:mr-2 text-secondary"></i>
           <span class="text-white">What We Offer</span>
         </div>
-        <h1
-          class="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold mb-4 animate-fade-in-up"
-          style="animation-delay: 0.1s"
-        >
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold mb-4 animate-fade-in-up"
+          style="animation-delay: 0.1s">
           Layanan <span class="text-secondary">OEM & Private Label</span>
         </h1>
-        <p
-          class="text-lg sm:text-xl mb-8 opacity-90 animate-fade-in-up"
-          style="animation-delay: 0.2s"
-        >
+        <p class="text-lg sm:text-xl mb-8 opacity-90 animate-fade-in-up" style="animation-delay: 0.2s">
           Solusi lengkap untuk brand Anda dari awal hingga siap jual
         </p>
       </div>
@@ -29,23 +21,18 @@
 
     <div class="container mx-auto px-4 py-16 sm:py-20">
       <!-- Intro Section -->
-      <div
-        ref="introRef"
-        class="max-w-4xl mx-auto mb-12 transition-all duration-700 relative"
-        :class="introVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
-      >
+      <div ref="introRef" class="max-w-4xl mx-auto mb-12 transition-all duration-700 relative"
+        :class="introVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'">
         <!-- Background pattern halus -->
         <div class="absolute -top-6 -right-6 w-24 h-24 bg-primary/5 rounded-full blur-2xl"></div>
         <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-primary/5 rounded-full blur-2xl"></div>
 
         <div
-          class="relative bg-gradient-to-br from-primary/5 via-white to-primary/5 border-l-4 border-primary p-6 rounded-lg shadow-sm hover:shadow-md transition-all duration-300"
-        >
+          class="relative bg-gradient-to-br from-primary/5 via-white to-primary/5 border-l-4 border-primary p-6 rounded-lg shadow-sm hover:shadow-md transition-all duration-300">
           <!-- Badge kecil di atas -->
           <div class="flex items-center gap-2 mb-4">
             <span
-              class="inline-flex items-center gap-1.5 bg-primary/10 text-primary text-xs font-semibold px-3 py-1 rounded-full"
-            >
+              class="inline-flex items-center gap-1.5 bg-primary/10 text-primary text-xs font-semibold px-3 py-1 rounded-full">
               <i class="fas fa-handshake text-primary"></i>
               Partner Manufaktur
             </span>
@@ -101,30 +88,21 @@
       <!-- Services Grid -->
       <div class="max-w-6xl mx-auto mb-12">
         <div class="text-center mb-12">
-          <span class="text-primary font-semibold text-sm uppercase tracking-wider"
-            >Layanan Kami</span
-          >
+          <span class="text-primary font-semibold text-sm uppercase tracking-wider">Layanan Kami</span>
           <h2 class="text-3xl sm:text-4xl font-heading font-bold text-gray-800 mt-2">
             Yang <span class="text-primary">Kami Tawarkan</span>
           </h2>
-          <div
-            class="w-20 h-1 bg-primary mx-auto mt-4 transition-all duration-700"
-            :class="servicesTitleVisible ? 'w-20' : 'w-0'"
-          ></div>
+          <div class="w-20 h-1 bg-primary mx-auto mt-4 transition-all duration-700"
+            :class="servicesTitleVisible ? 'w-20' : 'w-0'"></div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div
-            v-for="(service, idx) in services"
-            :key="service.title"
-            :ref="(el) => (serviceRefs[idx] = el)"
+          <div v-for="(service, idx) in services" :key="service.title" :ref="(el) => (serviceRefs[idx] = el)"
             class="group bg-gradient-to-br from-primary/5 to-primary/10 p-6 rounded-xl shadow-md hover:shadow-xl transition-all hover:-translate-y-2 border border-primary/10 duration-700"
             :class="serviceVisible[idx] ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
-            :style="{ transitionDelay: idx * 0.15 + 's' }"
-          >
+            :style="{ transitionDelay: idx * 0.15 + 's' }">
             <div class="flex items-start gap-4">
               <div
-                class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-all"
-              >
+                class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-all">
                 <i :class="[service.icon, 'text-primary text-2xl']"></i>
               </div>
               <div>
@@ -132,11 +110,7 @@
                   {{ service.title }}
                 </h3>
                 <ul class="space-y-1.5">
-                  <li
-                    v-for="item in service.items"
-                    :key="item"
-                    class="text-gray-600 flex items-center gap-2 text-sm"
-                  >
+                  <li v-for="item in service.items" :key="item" class="text-gray-600 flex items-center gap-2 text-sm">
                     <i class="fas fa-check-circle text-primary text-xs"></i>
                     {{ item }}
                   </li>
@@ -150,16 +124,12 @@
       <!-- ===== COLLABORATION STEPS - VISUAL CIRCLE WITH CHAT BUBBLE TOOLTIP ===== -->
       <div class="max-w-6xl mx-auto mb-12">
         <div class="text-center mb-8 sm:mb-12">
-          <span class="text-primary font-semibold text-sm uppercase tracking-wider"
-            >Proses Kerja</span
-          >
+          <span class="text-primary font-semibold text-sm uppercase tracking-wider">Proses Kerja</span>
           <h2 class="text-2xl sm:text-4xl font-heading font-bold text-gray-800 mt-2">
             Tahapan <span class="text-primary">Kolaborasi</span>
           </h2>
-          <div
-            class="w-20 h-1 bg-primary mx-auto mt-4 transition-all duration-700"
-            :class="stepsTitleVisible ? 'w-20' : 'w-0'"
-          ></div>
+          <div class="w-20 h-1 bg-primary mx-auto mt-4 transition-all duration-700"
+            :class="stepsTitleVisible ? 'w-20' : 'w-0'"></div>
           <p class="text-gray-500 text-xs sm:text-sm mt-3 max-w-2xl mx-auto">
             6 langkah mudah untuk mewujudkan produk Anda bersama SJI
           </p>
@@ -167,17 +137,11 @@
 
         <!-- Grid 3 kolom -->
         <div class="grid grid-cols-3 gap-2 sm:gap-4 md:gap-6 lg:gap-10 relative">
-          <div
-            v-for="(step, idx) in steps"
-            :key="idx"
-            :ref="(el) => (stepRefs[idx] = el)"
-            class="flex flex-col items-center text-center group transition-all duration-700"
-            :class="[
+          <div v-for="(step, idx) in steps" :key="idx" :ref="(el) => (stepRefs[idx] = el)"
+            class="flex flex-col items-center text-center group transition-all duration-700" :class="[
               stepVisible[idx] ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10',
               { 'active-step': activeStep === idx },
-            ]"
-            :style="{ transitionDelay: idx * 0.08 + 's' }"
-          >
+            ]" :style="{ transitionDelay: idx * 0.08 + 's' }">
             <!-- Lingkaran Ikon + Nomor -->
             <div class="relative mb-1 sm:mb-2 md:mb-3 lg:mb-4">
               <!-- Lingkaran utama -->
@@ -191,15 +155,12 @@
                       : idx % 3 === 1
                         ? 'bg-primary/10 text-primary border-primary/30 group-hover:bg-primary group-hover:text-white'
                         : 'bg-primary/10 text-primary border-primary/30 group-hover:bg-primary group-hover:text-white',
-                ]"
-              >
-                <i
-                  :class="[
-                    step.icon,
-                    'text-base sm:text-lg md:text-2xl lg:text-3xl transition-all duration-500',
-                    activeStep === idx ? 'text-white' : '',
-                  ]"
-                ></i>
+                ]">
+                <i :class="[
+                  step.icon,
+                  'text-base sm:text-lg md:text-2xl lg:text-3xl transition-all duration-500',
+                  activeStep === idx ? 'text-white' : '',
+                ]"></i>
               </div>
 
               <!-- Nomor langkah di pojok kanan bawah -->
@@ -213,29 +174,25 @@
                       : idx % 3 === 1
                         ? 'bg-primary'
                         : 'bg-primary',
-                ]"
-              >
+                ]">
                 {{ idx + 1 }}
               </div>
 
               <!-- Indikator progress (lingkaran kecil di bawah nomor) -->
-              <div
-                v-if="activeStep === idx"
-                class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-1.5 h-1.5 bg-primary rounded-full animate-pulse"
-              ></div>
+              <div v-if="activeStep === idx"
+                class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-1.5 h-1.5 bg-primary rounded-full animate-pulse">
+              </div>
             </div>
 
             <!-- Judul -->
             <h3
-              class="font-heading font-bold text-gray-800 text-[10px] sm:text-xs md:text-sm lg:text-base mb-0.5 sm:mb-1 group-hover:text-primary transition-colors leading-tight"
-            >
+              class="font-heading font-bold text-gray-800 text-[10px] sm:text-xs md:text-sm lg:text-base mb-0.5 sm:mb-1 group-hover:text-primary transition-colors leading-tight">
               {{ step.title }}
             </h3>
 
             <!-- Deskripsi (hanya di tablet/desktop) -->
             <p
-              class="hidden lg:block text-gray-500 text-xs md:text-sm leading-snug line-clamp-3 max-w-[280px] lg:max-w-[320px] mx-auto"
-            >
+              class="hidden lg:block text-gray-500 text-xs md:text-sm leading-snug line-clamp-3 max-w-[280px] lg:max-w-[320px] mx-auto">
               {{ step.description }}
             </p>
           </div>
@@ -243,16 +200,13 @@
 
         <!-- Mobile Chat Bubble Tooltip (hanya di mobile) -->
         <div class="relative block sm:hidden mt-6 px-2">
-          <div
-            v-if="activeStep !== null && steps[activeStep]"
+          <div v-if="activeStep !== null && steps[activeStep]"
             class="relative bg-primary/90 backdrop-blur-sm text-white text-xs sm:text-sm px-4 py-3 rounded-2xl shadow-xl max-w-[90%] mx-auto transition-all duration-500"
-            :key="activeStep"
-            style="border-bottom-left-radius: 4px; text-align: left"
-          >
+            :key="activeStep" style="border-bottom-left-radius: 4px; text-align: left">
             <!-- Segitiga runcing -->
             <div
-              class="absolute -top-2 left-4 transform w-0 h-0 border-l-[8px] border-l-transparent border-r-[8px] border-r-transparent border-b-[10px] border-b-primary/90"
-            ></div>
+              class="absolute -top-2 left-4 transform w-0 h-0 border-l-[8px] border-l-transparent border-r-[8px] border-r-transparent border-b-[10px] border-b-primary/90">
+            </div>
 
             <!-- Judul -->
             <div class="font-bold text-secondary text-sm sm:text-base mb-1">
@@ -268,31 +222,64 @@
 
         <!-- Progress indicator -->
         <div class="flex justify-center gap-1 mt-4 sm:mt-6">
-          <div
-            v-for="(_, idx) in steps"
-            :key="idx"
-            class="h-1 rounded-full transition-all duration-500"
-            :class="[activeStep === idx ? 'w-6 bg-primary' : 'w-2 bg-gray-300']"
-          ></div>
+          <div v-for="(_, idx) in steps" :key="idx" class="h-1 rounded-full transition-all duration-500"
+            :class="[activeStep === idx ? 'w-6 bg-primary' : 'w-2 bg-gray-300']"></div>
+        </div>
+      </div>
+
+      <!-- ===== WHY CHOOSE US ===== -->
+      <div class="max-w-6xl mx-auto mb-12">
+        <div class="text-center mb-8 sm:mb-12">
+          <span class="text-primary font-semibold text-sm uppercase tracking-wider">Keunggulan</span>
+          <h2 class="text-2xl sm:text-4xl font-heading font-bold text-gray-800 mt-2">
+            Kenapa <span class="text-primary">Memilih Kami</span>
+          </h2>
+          <div class="why-title w-20 h-1 bg-primary mx-auto mt-4 transition-all duration-700"
+            :class="whyTitleVisible ? 'w-20' : 'w-0'"></div>
+          <p class="text-gray-500 text-xs sm:text-sm mt-3 max-w-2xl mx-auto">
+            Berbagai keunggulan untuk mendukung kesuksesan produk Anda
+          </p>
+        </div>
+
+        <!-- Grid di mobile (2 kolom, center), Flex horizontal scroll di tablet/desktop (center) -->
+        <div
+          class="grid grid-cols-2 gap-2 px-1 justify-items-center sm:flex sm:flex-nowrap sm:gap-4 md:gap-6 lg:gap-8 sm:overflow-x-auto sm:pb-4 sm:px-2 sm:justify-center scrollbar-thin scrollbar-thumb-primary/20 scrollbar-track-transparent py-2">
+          <div v-for="(item, idx) in whyItems" :key="item.id" :ref="(el) => (whyRefs[idx] = el)"
+            class="flex flex-col items-center text-center group transition-all duration-700 p-1"
+            :class="whyVisible[idx] ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
+            :style="{ transitionDelay: idx * 0.08 + 's' }">
+            <!-- Lingkaran berisi logo gambar (skala hover 1.02 agar tidak terpotong) -->
+            <div
+              class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 lg:w-28 lg:h-28 rounded-full flex items-center justify-center transition-all duration-300 border-2 border-primary/20 bg-white shadow-sm group-hover:shadow-lg group-hover:border-primary group-hover:scale-[1.02]">
+              <img :src="item.logo" :alt="item.label"
+                class="w-[90%] h-[90%] object-contain transition-all duration-300 group-hover:scale-110 icon-primary-color"
+                loading="lazy" />
+            </div>
+
+            <!-- Label -->
+            <span
+              class="mt-2 text-xs sm:text-sm md:text-base font-medium text-gray-700 group-hover:text-primary transition-colors">
+              {{ item.label }}
+            </span>
+
+            <!-- Deskripsi (hanya muncul di tablet/desktop, tampil dengan efek fade saat hover) -->
+            <p
+              class="text-[10px] sm:text-xs text-gray-500 mt-0.5 sm:mt-1 max-w-[80px] sm:max-w-[130px] leading-tight hidden sm:block opacity-70 group-hover:opacity-100 transition-opacity duration-300">
+              {{ item.desc }}
+            </p>
+          </div>
         </div>
       </div>
 
       <!-- CTA Section -->
-      <div
-        ref="ctaRef"
-        class="max-w-4xl mx-auto text-center transition-all duration-700"
+      <div ref="ctaRef" class="max-w-4xl mx-auto text-center transition-all duration-700"
         :class="ctaVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
-        :style="{ transitionDelay: '0.2s' }"
-      >
-        <div
-          class="bg-gradient-to-br from-primary to-primary-dark rounded-xl p-10 text-white shadow-md"
-        >
+        :style="{ transitionDelay: '0.2s' }">
+        <div class="bg-gradient-to-br from-primary to-primary-dark rounded-xl p-10 text-white shadow-md">
           <h3 class="text-2xl font-heading font-bold mb-4">Siap Memulai?</h3>
           <p class="mb-6 opacity-90">Konsultasikan kebutuhan produk Anda dengan tim ahli kami</p>
-          <button
-            @click="goToContact"
-            class="bg-secondary text-primary-dark px-8 py-3 rounded-lg font-semibold hover:bg-secondary-dark transition-all transform hover:scale-105 shadow-md hover:shadow-lg"
-          >
+          <button @click="goToContact"
+            class="bg-secondary text-primary-dark px-8 py-3 rounded-lg font-semibold hover:bg-secondary-dark transition-all transform hover:scale-105 shadow-md hover:shadow-lg">
             Diskusikan Ide Produk Anda →
           </button>
         </div>
@@ -302,11 +289,12 @@
 </template>
 
 <script setup>
-import { nextTick, onMounted, onUnmounted, ref } from 'vue'
+import { nextTick, onMounted, onUnmounted, ref } from 'vue';
 
-import { useCustomSeoMeta } from '@/composables/useCustomSeoMeta'
-import { services } from '@/data/services.js'
-import { steps } from '@/data/steps.js'
+import { useCustomSeoMeta } from '@/composables/useCustomSeoMeta';
+import { services } from '@/data/services.js';
+import { steps } from '@/data/steps.js';
+import { whyItems } from '@/data/whyItems.js'; // <-- import from data folder
 
 // ===== SEO META TAGS =====
 useCustomSeoMeta({
@@ -326,15 +314,18 @@ useCustomSeoMeta({
 const introRef = ref(null)
 const serviceRefs = ref([])
 const stepRefs = ref([])
+const whyRefs = ref([])
 const ctaRef = ref(null)
 
 // States
 const introVisible = ref(false)
 const serviceVisible = ref([])
 const stepVisible = ref([])
+const whyVisible = ref([])
 const ctaVisible = ref(false)
 const servicesTitleVisible = ref(false)
 const stepsTitleVisible = ref(false)
+const whyTitleVisible = ref(false)
 
 // Active step untuk animasi otomatis
 const activeStep = ref(0)
@@ -356,6 +347,7 @@ onMounted(async () => {
 
   serviceVisible.value = new Array(services.length).fill(false)
   stepVisible.value = new Array(steps.length).fill(false)
+  whyVisible.value = new Array(whyItems.length).fill(false)
 
   // Title Observers
   const titleObserver = (selector, stateRef) => {
@@ -373,6 +365,7 @@ onMounted(async () => {
 
   titleObserver('.services-title', servicesTitleVisible)
   titleObserver('.steps-title', stepsTitleVisible)
+  titleObserver('.why-title', whyTitleVisible)
 
   // Intro Observer
   const introObserver = new IntersectionObserver(
@@ -413,6 +406,20 @@ onMounted(async () => {
   )
   stepRefs.value.forEach((ref) => ref && stepObserver.observe(ref))
 
+  // Why Choose Us Observer
+  const whyObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const index = whyRefs.value.findIndex((ref) => ref === entry.target)
+        if (index !== -1 && entry.isIntersecting) {
+          whyVisible.value[index] = true
+        }
+      })
+    },
+    { threshold: 0.3 },
+  )
+  whyRefs.value.forEach((ref) => ref && whyObserver.observe(ref))
+
   // CTA Observer
   const ctaObserver = new IntersectionObserver(
     (entries) => {
@@ -441,11 +448,13 @@ onUnmounted(() => {
     opacity: 0;
     transform: translateY(30px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
+
 .animate-fade-in-up {
   animation: fadeInUp 0.6s ease-out forwards;
   opacity: 0;
@@ -460,12 +469,15 @@ onUnmounted(() => {
 .opacity-0 {
   opacity: 0;
 }
+
 .opacity-100 {
   opacity: 1;
 }
+
 .translate-y-0 {
   transform: translateY(0);
 }
+
 .translate-y-10 {
   transform: translateY(2.5rem);
 }
@@ -473,6 +485,7 @@ onUnmounted(() => {
 .w-0 {
   width: 0;
 }
+
 .w-20 {
   width: 5rem;
 }
@@ -497,11 +510,14 @@ onUnmounted(() => {
 .animate-pulse {
   animation: pulse 1.5s ease-in-out infinite;
 }
+
 @keyframes pulse {
+
   0%,
   100% {
     opacity: 1;
   }
+
   50% {
     opacity: 0.3;
   }
@@ -511,14 +527,34 @@ onUnmounted(() => {
 .block.sm\:hidden .inline-block {
   animation: tooltipFadeIn 0.4s ease-out forwards;
 }
+
 @keyframes tooltipFadeIn {
   from {
     opacity: 0;
     transform: translateY(8px) scale(0.95);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
+}
+
+/* Custom scrollbar untuk horizontal scroll */
+.scrollbar-thin::-webkit-scrollbar {
+  height: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(0, 74, 173, 0.2);
+  border-radius: 9999px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 74, 173, 0.4);
 }
 </style>
