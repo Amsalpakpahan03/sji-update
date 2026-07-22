@@ -26,12 +26,20 @@
           </div>
         </div>
 
-        <!-- Kolom 3: Sertifikasi dengan Logo (tanpa background) -->
+        <!-- Kolom 3: Sertifikasi dengan bentuk mengikuti logo -->
         <div>
           <h4 class="font-bold text-lg mb-4 text-primary">Sertifikasi</h4>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <div v-for="badge in trustBadges" :key="badge.id" class="flex flex-col items-center justify-center">
-              <img :src="badge.image" :alt="badge.name" class="h-10 w-auto object-contain" loading="lazy" />
+              <!-- Container dengan background putih, sudut melengkung, dan padding -->
+              <div
+                class="bg-white rounded-md shadow-sm p-1.5 flex items-center justify-center min-h-[3.5rem] min-w-[3.5rem]">
+                <img v-if="badge.image" :src="badge.image" :alt="badge.name"
+                  class="h-12 w-auto max-w-full object-contain" loading="lazy" />
+                <span v-else class="text-xs font-semibold text-gray-700">
+                  {{ badge.name.slice(0, 2) }}
+                </span>
+              </div>
               <p class="text-[10px] text-gray-400 mt-1 text-center leading-tight">
                 {{ badge.name }}
               </p>
@@ -49,8 +57,8 @@
 </template>
 
 <script setup>
-import { trustBadges } from '@/data/trustBadges';
+import { trustBadges } from '@/data/trustBadges'; // sesuaikan path
 import { ref } from 'vue';
 
-const currentYear = ref(new Date().getFullYear())
+const currentYear = ref(new Date().getFullYear());
 </script>
