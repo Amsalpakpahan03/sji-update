@@ -1,7 +1,9 @@
 <template>
   <div>
     <!-- Hero Section - lebih minimalis -->
-    <div class="relative bg-gradient-to-br from-primary to-primary-dark text-white py-12 px-4 overflow-hidden">
+    <!-- <div class="relative bg-gradient-to-br from-primary to-primary-dark text-white py-12 px-4 overflow-hidden">
+      <br />
+      <br />
       <div class="container mx-auto text-center relative z-10">
         <h1 class="text-3xl sm:text-4xl font-heading font-bold">
           Detail Produk
@@ -10,9 +12,9 @@
           Informasi lengkap tentang produk unggulan kami
         </p>
       </div>
-    </div>
+    </div> -->
 
-    <div class="container mx-auto px-4 py-8 sm:py-12">
+    <div class="container mx-auto px-4 py-8 sm:py-12 mt-12">
       <!-- Loading -->
       <div v-if="loading" class="text-center py-12">
         <i class="fas fa-spinner fa-spin text-4xl text-primary"></i>

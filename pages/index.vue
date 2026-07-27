@@ -8,11 +8,11 @@
       <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div class="max-w-4xl mx-auto text-center text-white pt-16 sm:pt-20 lg:pt-28 pb-12 sm:pb-16">
           <!-- Badge - Perbaikan kontras -->
-          <div
+          <!-- <div
             class="inline-block px-3 sm:px-4 py-1 bg-white/10 border border-white/30 rounded-full text-[10px] sm:text-sm mb-3 sm:mb-4 backdrop-blur-sm animate-fade-in-up">
             <i class="fas fa-check-circle mr-1 sm:mr-2 text-secondary"></i>
             <span class="text-white">Indonesia Trusted Private Label Manufacturing</span>
-          </div>
+          </div> -->
 
           <!-- Title -->
           <h1

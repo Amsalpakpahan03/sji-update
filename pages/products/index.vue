@@ -4,11 +4,11 @@
     <div class="relative bg-gradient-to-br from-primary to-primary-dark text-white py-20 px-4 overflow-hidden">
       <br />
       <div class="container mx-auto text-center relative z-10">
-        <div
+        <!-- <div
           class="inline-block px-3 sm:px-4 py-1 bg-white/10 border border-white/30 rounded-full text-[10px] sm:text-sm mb-3 sm:mb-4 backdrop-blur-sm animate-fade-in-up">
           <i class="fas fa-check-circle mr-1 sm:mr-2 text-secondary"></i>
           <span class="text-white">Our Products</span>
-        </div>
+        </div> -->
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold mb-4 animate-fade-in-up"
           style="animation-delay: 0.1s">
           Keahlian & <span class="text-secondary">Produk Kami</span>
