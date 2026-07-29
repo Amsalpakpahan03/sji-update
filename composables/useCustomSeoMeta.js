@@ -14,17 +14,14 @@ export const useCustomSeoMeta = (options) => {
     canonical,
     noIndex = false,
     // Parameter tambahan dengan nilai default
-    siteName = 'Suryamas Jaya Internasional',
+    // [FIX 1] Tambahkan "PT." agar konsisten dengan deskripsi
+    siteName = 'PT. Suryamas Jaya Internasional',
     siteUrl = 'https://www.suryamasjayainternasional.com',
     logo = 'https://www.suryamasjayainternasional.com/logo.svg',
     alternateNames = ['SJI Food Manufacture', 'Suryamas Jaya', 'SJI'],
   } = options
 
-  // ============================================================
-  //  DEFAULT DESCRIPTION & KEYWORDS (UNTUK UMKM & BRAND OWNER)
-  //  - Menggunakan bahasa masalah & solusi dari master keyword
-  //  - Menyentuh 4 pilar: Maklon, Abon, Gula Aren, Legalitas
-  // ============================================================
+  // ===== DEFAULT VALUES (Sudah Sangat Baik) =====
   const defaultDescription =
     'Pusing mikirin produksi makanan skala besar? Takut modal habis untuk beli mesin? Ingin bikin brand makanan sendiri tapi gak punya pabrik? PT Suryamas Jaya Internasional (SJI) adalah solusi jasa maklon makanan terpercaya di Jawa Barat (Bandung, Banjar). Kami bantu produksi abon sapi/ayam tahan lama (tidak cepat tengik), gula aren cair premium yang tidak basi, dan gula kelapa bubuk berkualitas. Mulai dari MOQ rendah, bantu urus BPOM MD, sertifikat Halal, NKV, dan HACCP. Anda fokus jualan, kami urusi produksi & legalitas. Sudah dipercaya 50+ brand makanan Indonesia sejak 1980.'
 
@@ -34,7 +31,7 @@ export const useCustomSeoMeta = (options) => {
   const defaultOgImage = 'https://www.suryamasjayainternasional.com/og-default.webp'
   const defaultOgTitle = 'Jasa Maklon & Produsen Abon/Gula Aren untuk UMKM - SJI'
 
-  // Data perusahaan (berdasarkan informasi yang diberikan)
+  // Data perusahaan (tetap sama)
   const companyData = {
     name: siteName,
     alternateName: 'SJI',
@@ -59,16 +56,10 @@ export const useCustomSeoMeta = (options) => {
       availableLanguage: ['Indonesian', 'English'],
     },
     certifications: [
-      'BPOM',
-      'GMP Standard',
-      'HACCP Certified',
-      'Sertifikasi Halal',
-      'NKV Certified',
-      'ISO 9001',
-      'FSSC 22000',
+      'BPOM', 'GMP Standard', 'HACCP Certified',
+      'Sertifikasi Halal', 'NKV Certified', 'ISO 9001', 'FSSC 22000'
     ],
-    vision:
-      'Menjadi mitra manufaktur pangan terpercaya yang mendukung pertumbuhan brand-brand Indonesia.',
+    vision: 'Menjadi mitra manufaktur pangan terpercaya yang mendukung pertumbuhan brand-brand Indonesia.',
     mission: [
       'Solusi manufaktur fleksibel & adaptif',
       'Standar kualitas & keamanan pangan tertinggi',
@@ -76,10 +67,8 @@ export const useCustomSeoMeta = (options) => {
       'Inovasi sesuai kebutuhan pasar Indonesia',
     ],
     capabilities: [
-      '1-Hectare Facility',
-      'OEM Manufacturing',
-      'Multi-Sector Reach (Bakery, HORECA, Retail)',
-      'Certified Quality',
+      '1-Hectare Facility', 'OEM Manufacturing',
+      'Multi-Sector Reach (Bakery, HORECA, Retail)', 'Certified Quality'
     ],
   }
 
@@ -94,7 +83,6 @@ export const useCustomSeoMeta = (options) => {
       // SEO Dasar
       { name: 'description', content: finalDescription },
       { name: 'keywords', content: finalKeywords },
-
       // Open Graph
       { property: 'og:title', content: finalOgTitle },
       { property: 'og:description', content: ogDescription || finalDescription },
@@ -104,23 +92,18 @@ export const useCustomSeoMeta = (options) => {
       { property: 'og:url', content: ogUrl || canonical || siteUrl },
       { property: 'og:type', content: 'website' },
       { property: 'og:site_name', content: siteName },
-
       // Twitter Card
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: twitterTitle || finalOgTitle },
       { name: 'twitter:description', content: twitterDescription || ogDescription || finalDescription },
       { name: 'twitter:image', content: twitterImage || ogImage || defaultOgImage },
       { name: 'twitter:site', content: '@SJIFood' },
-
       // Robots
       { name: 'robots', content: noIndex ? 'noindex, nofollow' : 'index, follow' },
     ],
-
     link: [
       { rel: 'canonical', href: canonical || ogUrl || siteUrl },
     ],
-
-    // ===== DATA TERSTRUKTUR JSON‑LD =====
     script: [
       // 1. WebSite Schema
       {
@@ -139,8 +122,7 @@ export const useCustomSeoMeta = (options) => {
           },
         }),
       },
-
-      // 2. Organization Schema (diperkaya dengan data lengkap & keyword)
+      // 2. Organization Schema
       {
         type: 'application/ld+json',
         children: JSON.stringify({
@@ -167,10 +149,7 @@ export const useCustomSeoMeta = (options) => {
           email: companyData.email,
           contactPoint: companyData.contactPoint,
           sameAs: [
-            // Tambahkan link media sosial resmi di sini
             // 'https://www.linkedin.com/company/sji-food',
-            // 'https://www.instagram.com/sjifood',
-            // 'https://www.youtube.com/c/SJIFood'
           ],
           award: companyData.certifications.map((cert) => `Sertifikasi ${cert}`),
           hasCertification: companyData.certifications.map((cert) => ({
@@ -179,7 +158,6 @@ export const useCustomSeoMeta = (options) => {
           })),
           vision: companyData.vision,
           mission: companyData.mission,
-          // KNOWS ABOUT – DAFTAR LAYANAN UTAMA (KEYWORD)
           knowsAbout: [
             'Jasa maklon makanan',
             'Pabrik abon sapi dan ayam',
@@ -192,26 +170,10 @@ export const useCustomSeoMeta = (options) => {
             'OEM makanan Indonesia',
             'Pendampingan izin PIRT',
           ],
-          // manufacturerOf: [ ... ],
         }),
       },
-
-      // 3. BreadcrumbList (dinamis berdasarkan halaman)
-      {
-        type: 'application/ld+json',
-        children: JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: siteUrl,
-            },
-          ],
-        }),
-      },
+      // ===== [FIX 2] BREADCRUMB DIHAPUS =====
+      // Biarkan komponen Breadcrumbs.vue yang menangani secara dinamis
     ],
   })
 }
