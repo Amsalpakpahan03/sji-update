@@ -13,7 +13,7 @@ export const useCustomSeoMeta = (options) => {
     canonical,
     noIndex = false,
     // Parameter tambahan dengan nilai default
-    siteName = 'PT. Suryamas Jaya Internasional',
+    siteName = 'Suryamas Jaya Internasional',
     siteUrl = 'https://www.suryamasjayainternasional.com',
     logo = 'https://www.suryamasjayainternasional.com/logo.png',
     alternateNames = ['SJI Food Manufacture', 'Suryamas Jaya', 'SJI'],
@@ -27,7 +27,7 @@ export const useCustomSeoMeta = (options) => {
     'PT Suryamas Jaya Internasional, SJI Food Manufacture, OEM makanan, private label, manufaktur pangan, gula aren, frozen fruit, abon, natural sweetener, food manufacture Indonesia, Boyolali, Banjar'
 
   const defaultOgImage = 'https://www.suryamasjayainternasional.com/og-default.jpg'
-  const defaultOgTitle = 'PT. Suryamas Jaya Internasional - OEM/Private Label Food Manufacture'
+  const defaultOgTitle = 'Suryamas Jaya Internasional - OEM/Private Label Food Manufacture'
 
   // Data perusahaan (berdasarkan informasi yang diberikan)
   const companyData = {

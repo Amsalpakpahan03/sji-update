@@ -4,7 +4,7 @@ import { useHead } from '#app'
 // ============================================================
 // DATA LENGKAP PERUSAHAAN (KONSISTEN DENGAN useCustomSeoMeta)
 // ============================================================
-const siteName = 'PT. Suryamas Jaya Internasional'
+const siteName = 'Suryamas Jaya Internasional'
 const siteUrl = 'https://www.suryamasjayainternasional.com'
 const logo = 'https://www.suryamasjayainternasional.com/logo.png'
 
