@@ -146,7 +146,8 @@ useCustomSeoMeta({
   ogTitle: 'Produk SJI - OEM/Private Label Food Manufacture',
   ogDescription:
     'Lihat berbagai produk unggulan SJI untuk kebutuhan OEM/Private Label: abon, frozen fruit, gula aren, gula kelapa, savory filling.',
-  canonical: 'https://www.sjayatama.com/products',
+  ogImage: 'https://www.suryamasjayainternasional.com/gula-aren-cetak.webp',
+  canonical: 'https://www.suryamasjayainternasional.com/products',
 })
 
 // ===== REFS =====
