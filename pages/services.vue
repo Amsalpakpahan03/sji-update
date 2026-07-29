@@ -294,13 +294,8 @@ import { whyItems } from '@/data/whyItems.js'; // <-- import from data folder
 // ===== SEO META TAGS =====
 useCustomSeoMeta({
   title: 'Layanan OEM & Private Label - SJI Food Manufacture',
-  description:
-    'Layanan OEM dan Private Label dari SJI: manufaktur, pengembangan produk, pendampingan legal, dan solusi produksi untuk brand makanan Indonesia.',
-  keywords:
-    'OEM makanan, private label, manufaktur pangan, jasa produksi makanan, SJI, food manufacture',
-  ogTitle: 'Layanan OEM & Private Label - SJI Food Manufacture',
-  ogDescription:
-    'Layanan OEM dan Private Label dari SJI untuk brand makanan: manufaktur, pengembangan produk, pendampingan legal.',
+  description: 'Layanan OEM dan Private Label dari SJI: manufaktur, pengembangan produk, pendampingan legal, dan solusi produksi untuk brand makanan Indonesia.',
+  keywords: 'OEM makanan, private label, manufaktur pangan, jasa produksi makanan, SJI, food manufacture',
   canonical: 'https://www.suryamasjayainternasional.com/services',
 })
 

@@ -2,8 +2,15 @@
 import { useHead } from '#app'
 
 const props = defineProps({
-  items: { type: Array, required: true },
+  items: {
+    type: Array,
+    required: true,
+    validator: (items) => items.every(item => item.name && item.path)
+  },
 })
+
+// Gunakan siteUrl yang konsisten
+const siteUrl = 'https://www.suryamasjayainternasional.com'
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -12,7 +19,7 @@ const breadcrumbSchema = {
     '@type': 'ListItem',
     position: index + 1,
     name: item.name,
-    item: `https://www.sjayatama.com${item.item}`,
+    item: item.path.startsWith('http') ? item.path : `${siteUrl}${item.path}`,
   })),
 }
 

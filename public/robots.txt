@@ -1,8 +1,13 @@
 User-agent: *
 Allow: /
-Sitemap: https://www.sjayatama.com/sitemap.xml
+Sitemap: https://www.suryamasjayainternasional.com/sitemap.xml
+
+# Folder internal Nuxt (jangan di-crawl)
 Disallow: /_nuxt/
 Disallow: /_tailwind/
 Disallow: /__devtools__/
-Disallow: /_tailwind/
 Disallow: /_ipx/
+
+# Folder assets (opsional, tidak perlu di-index)
+Disallow: /assets/
+Disallow: /images/

@@ -331,18 +331,18 @@
 </template>
 
 <script setup>
-import CounterAnimation from '@/components/common/CounterAnimation.vue'
-import ProductCarousel from '@/components/common/ProductCarousel.vue'
-import { useIntersectionObserver } from '@/composables/useIntersectionObserver'
+import CounterAnimation from '@/components/common/CounterAnimation.vue';
+import ProductCarousel from '@/components/common/ProductCarousel.vue';
+import { useIntersectionObserver } from '@/composables/useIntersectionObserver';
 
-import heroBg from '@/assets/images/hero.webp'
-import { useCustomSeoMeta } from '@/composables/useCustomSeoMeta'
-import { baseFacilityImages } from '@/data/facilityImages'
-import { problems } from '@/data/problems'
-import { productCategories } from '@/data/productCategories'
-import { solutions } from '@/data/solutions'
-import { stats } from '@/data/stats'
-import { trustBadges } from '@/data/trustBadges'
+import heroBg from '@/assets/images/hero.webp';
+import { useCustomSeoMeta } from '@/composables/useCustomSeoMeta';
+import { baseFacilityImages } from '@/data/facilityImages';
+import { problems } from '@/data/problems';
+import { productCategories } from '@/data/productCategories';
+import { solutions } from '@/data/solutions';
+import { stats } from '@/data/stats';
+import { trustBadges } from '@/data/trustBadges';
 
 // ===== SEO META TAGS (Nuxt global, TANPA import) =====
 useCustomSeoMeta({
