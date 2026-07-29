@@ -1,3 +1,4 @@
+// /composables/useCustomSeoMeta.js
 export const useCustomSeoMeta = (options) => {
   const {
     title,
@@ -19,15 +20,19 @@ export const useCustomSeoMeta = (options) => {
     alternateNames = ['SJI Food Manufacture', 'Suryamas Jaya', 'SJI'],
   } = options
 
-  // ===== DEFAULT VALUES YANG KUAT UNTUK SEO =====
+  // ============================================================
+  //  DEFAULT DESCRIPTION & KEYWORDS (UNTUK UMKM & BRAND OWNER)
+  //  - Menggunakan bahasa masalah & solusi dari master keyword
+  //  - Menyentuh 4 pilar: Maklon, Abon, Gula Aren, Legalitas
+  // ============================================================
   const defaultDescription =
-    'PT Suryamas Jaya Internasional (SJI) merupakan perusahaan pengolahan pangan Indonesia yang berkembang dari pengalaman panjang keluarga di industri makanan sejak tahun 1980. Perjalanan tersebut dimulai dari industri pengolahan abon di Boyolali, Jawa Tengah. Hari ini, SJI hadir sebagai mitra manufaktur pangan yang fleksibel, adaptif, dan berorientasi pada pertumbuhan jangka panjang bersama para mitra bisnis.'
+    'Pusing mikirin produksi makanan skala besar? Takut modal habis untuk beli mesin? Ingin bikin brand makanan sendiri tapi gak punya pabrik? PT Suryamas Jaya Internasional (SJI) adalah solusi jasa maklon makanan terpercaya di Jawa Barat (Bandung, Banjar). Kami bantu produksi abon sapi/ayam tahan lama (tidak cepat tengik), gula aren cair premium yang tidak basi, dan gula kelapa bubuk berkualitas. Mulai dari MOQ rendah, bantu urus BPOM MD, sertifikat Halal, NKV, dan HACCP. Anda fokus jualan, kami urusi produksi & legalitas. Sudah dipercaya 50+ brand makanan Indonesia sejak 1980.'
 
   const defaultKeywords =
-    'PT Suryamas Jaya Internasional, SJI Food Manufacture, OEM makanan, private label, manufaktur pangan, gula aren, frozen fruit, abon, natural sweetener, food manufacture Indonesia, Boyolali, Banjar'
+    'jasa maklon makanan, pabrik maklon makanan, maklon makanan start up, jasa co-packing, private label makanan, OEM makanan, pabrik abon sapi, abon ayam kiloan, abon tahan lama, supplier abon untuk roti, gula aren cair, gula aren untuk kopi, gula kelapa bubuk, supplier gula aren Jakarta, produsen gula aren Banjar, bantuan BPOM MD, bantuan sertifikat halal, pendampingan izin PIRT, maklon abon BPOM, maklon gula aren, usaha makanan rumahan naik kelas, cara membuat brand makanan sendiri, tempat bikin produk makanan pakai merk sendiri, cara memproduksi makanan kemasan modal kecil, pabrik maklon pangan bersertifikat, food manufacture Indonesia, SJI Food Manufacture'
 
-  const defaultOgImage = 'https://www.suryamasjayainternasional.com/og-default.jpg'
-  const defaultOgTitle = 'Suryamas Jaya Internasional - OEM/Private Label Food Manufacture'
+  const defaultOgImage = 'https://www.suryamasjayainternasional.com/og-default.webp'
+  const defaultOgTitle = 'Jasa Maklon & Produsen Abon/Gula Aren untuk UMKM - SJI'
 
   // Data perusahaan (berdasarkan informasi yang diberikan)
   const companyData = {
@@ -135,7 +140,7 @@ export const useCustomSeoMeta = (options) => {
         }),
       },
 
-      // 2. Organization Schema (diperkaya dengan data lengkap)
+      // 2. Organization Schema (diperkaya dengan data lengkap & keyword)
       {
         type: 'application/ld+json',
         children: JSON.stringify({
@@ -143,7 +148,7 @@ export const useCustomSeoMeta = (options) => {
           '@type': ['Organization', 'FoodManufacturer'],
           name: siteName,
           alternateName: companyData.alternateName,
-          slogan: companyData.slogan,
+          slogan: 'Solusi Maklon, Abon, Gula Aren & Legalitas untuk UMKM',
           url: siteUrl,
           logo: logo,
           description: defaultDescription,
@@ -167,18 +172,26 @@ export const useCustomSeoMeta = (options) => {
             // 'https://www.instagram.com/sjifood',
             // 'https://www.youtube.com/c/SJIFood'
           ],
-          // Sertifikasi (gunakan Award dan HasCertification)
           award: companyData.certifications.map((cert) => `Sertifikasi ${cert}`),
           hasCertification: companyData.certifications.map((cert) => ({
             '@type': 'Certification',
             name: cert,
           })),
-          // Visi & Misi
           vision: companyData.vision,
           mission: companyData.mission,
-          // Kapabilitas
-          knowsAbout: companyData.capabilities,
-          // Hubungan dengan produk (akan diisi di halaman produk)
+          // KNOWS ABOUT – DAFTAR LAYANAN UTAMA (KEYWORD)
+          knowsAbout: [
+            'Jasa maklon makanan',
+            'Pabrik abon sapi dan ayam',
+            'Supplier gula aren cair dan gula kelapa bubuk',
+            'Private label makanan',
+            'Bantuan pengurusan BPOM MD, Halal, NKV',
+            'MOQ rendah',
+            'Abon tahan lama',
+            'Gula aren untuk kopi dan kue',
+            'OEM makanan Indonesia',
+            'Pendampingan izin PIRT',
+          ],
           // manufacturerOf: [ ... ],
         }),
       },
