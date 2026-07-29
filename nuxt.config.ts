@@ -1,7 +1,7 @@
 export default defineNuxtConfig({
   compatibilityDate: '2026-07-05',
   ssr: true,
-  css: ['~/assets/styles/main.css'],
+  css: ['~/assets/styles/main.css', '~/assets/styles/leaflet-custom.css'],
   postcss: {
     plugins: {
       tailwindcss: {},
