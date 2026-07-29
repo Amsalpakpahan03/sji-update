@@ -7,6 +7,6 @@ export const contactInfo = [
   },
   { icon: 'fas fa-phone', label: 'Phone', value: '(0265) 560 3532' },
   { icon: 'fa-solid fa-mobile-screen-button', label: 'Mobile', value: '081310000442' },
-  { icon: 'fas fa-envelope', label: 'Email', value: 'info@suryamasinternasional.com' },
-  { icon: 'fas fa-globe', label: 'Website', value: 'suryamasinternasional.com' },
+  { icon: 'fas fa-envelope', label: 'Email', value: 'info@suryamasjayainternasional.com' },
+  { icon: 'fas fa-globe', label: 'Website', value: 'suryamasjayainternasional.com' },
 ]
