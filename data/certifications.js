@@ -1,5 +1,8 @@
 // data/certifications.js
+import bpomAyamImg from '@/assets/images/certificates/certificate-bpom-md-abon-ayam.webp'
+import bpomSapiImg from '@/assets/images/certificates/certificate-bpom-md-abon-sapi.webp'
 import fsscImg from '@/assets/images/certificates/certificate-fssc-22000.webp'
+import haccpImg from '@/assets/images/certificates/certificate-haccp.webp'
 import halalImg from '@/assets/images/certificates/certificate-halal.webp'
 import isoImg from '@/assets/images/certificates/certificate-iso-9001.webp'
 import nkvImg from '@/assets/images/certificates/certificate-nkv.webp'
@@ -33,17 +36,23 @@ export const certifications = [
   {
     id: 5,
     name: 'HACCP',
-    image: null,
+    image: haccpImg,
     description: 'Hazard Analysis Critical Control Point',
   },
   {
     id: 6,
-    name: 'BPOM MD',
-    image: null,
-    description: 'Registrasi Produk Pangan',
+    name: 'BPOM MD Abon Ayam',
+    image: bpomAyamImg,
+    description: 'Registrasi Produk Pangan BPOM MD Abon Ayam',
   },
   {
     id: 7,
+    name: 'BPOM MD Abon Sapi',
+    image: bpomSapiImg,
+    description: 'Registrasi Produk Pangan BPOM MD Abon Sapi',
+  },
+  {
+    id: 8,
     name: 'GMP',
     image: null,
     description: 'Good Manufacturing Practice',

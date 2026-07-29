@@ -18,7 +18,7 @@
           <h1
             class="text-3xl xs:text-4xl sm:text-5xl lg:text-6xl font-bold mb-3 sm:mb-4 animate-fade-in-up leading-tight"
             style="animation-delay: 0.1s">
-            Rahasia Sukses <span class="text-secondary">100+ Brand</span> Makanan Lokal?
+            Rahasia Sukses <span class="text-secondary">50+ Brand</span> Makanan Lokal?
           </h1>
 
           <!-- Subtitle -->

@@ -7,7 +7,7 @@ export const solutions = [
   {
     title: 'Dari Ide ke Pasar Tanpa Pusing Produksi',
     description: 'Kami urus produksi dari A sampai Z, Anda tinggal jual.',
-    benefit: 'Mulai dari konsep, riset resep, produksi, hingga packing—kami tangani semua.',
+    benefit: 'Mulai dari konsep, riset resep, produksi, hingga packing kami tangani semua.',
     icon: 'fas fa-industry',
     image: solutionIde,
   },
@@ -19,9 +19,9 @@ export const solutions = [
     image: solutionRasa,
   },
   {
-    title: 'Izin BPOM & Halal Kami Bantu',
+    title: 'Izin BPOM MD & Halal Kami Bantu',
     description: 'Pendampingan legalitas hingga sertifikat siap, tanpa ribet.',
-    benefit: 'Dari pengurusan BPOM hingga sertifikat Halal—kami dampingi sampai terbit.',
+    benefit: 'Dari pengurusan BPOM MD hingga sertifikat Halal kami dampingi sampai terbit.',
     icon: 'fas fa-file-signature',
     image: solutionIzin,
   },

@@ -253,7 +253,7 @@
       @click="closeCertModal">
       <div class="relative max-w-4xl w-full" @click.stop>
         <button @click="closeCertModal"
-          class="absolute -top-12 right-0 text-white text-2xl hover:text-gray-300 transition-colors">
+          class="absolute top-2 right-2 md:-top-12 md:right-0 text-white text-2xl hover:text-gray-300 transition-colors z-10 bg-black/50 md:bg-transparent p-2 md:p-0 rounded-full md:rounded-none">
           <i class="fas fa-times"></i>
         </button>
         <div class="bg-white rounded-lg overflow-hidden shadow-2xl flex flex-col md:flex-row">
