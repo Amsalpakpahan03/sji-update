@@ -345,9 +345,8 @@ import { stats } from '@/data/stats'
 import { trustBadges } from '@/data/trustBadges'
 
 // ===== SEO META TAGS (Nuxt global, TANPA import) =====
-// ===== SEO META TAGS (Nuxt global, TANPA import) =====
 useCustomSeoMeta({
-  title: 'SJI Food Manufacture',
+  title: 'PT. Suryamas Jaya Internasional | Food Manufacture',
   description:
     'Produsen gula aren, frozen fruit, dan abon protein berkualitas ekspor dari Indonesia. Partner OEM/Private Label terpercaya untuk brand makanan Anda.',
   keywords:
