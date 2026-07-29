@@ -89,13 +89,14 @@
 
         <div class="space-y-3">
           <div v-for="(milestone, idx) in milestones" :key="idx"
-            class="flex items-start gap-4 bg-primary/5 p-3 rounded-lg shadow-sm hover:shadow-md transition-all border border-gray-100 hover:border-primary/20">
-            <div class="flex-shrink-0 w-12 h-12 bg-primary rounded-full flex items-center justify-center">
-              <span class="text-lg font-heading font-bold text-white">{{ milestone.year }}</span>
+            class="flex items-start gap-3 sm:gap-4 bg-primary/5 p-3 rounded-lg shadow-sm hover:shadow-md transition-all border border-gray-100 hover:border-primary/20">
+            <div
+              class="flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 bg-primary rounded-full flex items-center justify-center">
+              <span class="text-base sm:text-lg font-heading font-bold text-white">{{ milestone.year }}</span>
             </div>
             <div>
-              <h4 class="font-heading font-bold text-gray-800 text-sm">{{ milestone.title }}</h4>
-              <p class="text-gray-600 text-xs leading-relaxed">{{ milestone.description }}</p>
+              <h4 class="font-heading font-bold text-gray-800 text-xs sm:text-sm">{{ milestone.title }}</h4>
+              <p class="text-gray-600 text-[10px] sm:text-xs leading-relaxed">{{ milestone.description }}</p>
             </div>
           </div>
         </div>
@@ -208,28 +209,27 @@
 
       <!-- ===== Certifications ===== -->
       <div ref="certificationRef"
-        class="max-w-6xl mx-auto bg-gradient-to-br from-primary to-primary-dark rounded-xl p-8 transition-all duration-700"
-        :class="certificationVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'">
-        <h3 class="text-2xl font-heading font-bold text-white mb-2 text-center">
+        class="max-w-6xl mx-auto bg-gradient-to-br from-primary to-primary-dark rounded-xl p-4 sm:p-8">
+        <h3 class="text-xl sm:text-2xl font-heading font-bold text-white mb-2 text-center">
           Sertifikasi & Komitmen Kualitas
         </h3>
-        <p class="text-white/70 text-center mb-6 text-sm">
+        <p class="text-white/70 text-center mb-6 text-xs sm:text-sm">
           Diakui secara nasional dan internasional
         </p>
 
-        <!-- Grid kartu sertifikat (klik untuk buka modal) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Grid kartu sertifikat -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           <div v-for="cert in certificationsWithImage" :key="cert.id"
-            class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col cursor-pointer"
+            class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col cursor-pointer max-w-xs mx-auto w-full"
             @click="openCertModal(cert)">
-            <!-- Gambar sertifikat -->
-            <div class="aspect-[3/4] w-full bg-gray-100">
+            <!-- Gambar sertifikat dengan aspect ratio square -->
+            <div class="aspect-square w-full bg-gray-100">
               <img :src="cert.image" :alt="cert.name" class="w-full h-full object-cover" loading="lazy" />
             </div>
             <!-- Informasi -->
             <div class="p-3 text-center flex-1 flex flex-col justify-center">
-              <h4 class="font-heading font-bold text-primary text-sm">{{ cert.name }}</h4>
-              <p class="text-gray-600 text-xs">{{ cert.description }}</p>
+              <h4 class="font-heading font-bold text-primary text-xs sm:text-sm">{{ cert.name }}</h4>
+              <p class="text-gray-600 text-[10px] sm:text-xs">{{ cert.description }}</p>
             </div>
           </div>
         </div>
@@ -248,7 +248,7 @@
       </div>
     </div>
 
-    <!-- ===== MODAL UNTUK SERTIFIKAT ===== -->
+    <!-- ===== MODAL SERTIFIKAT ===== -->
     <div v-if="certModalOpen" class="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
       @click="closeCertModal">
       <div class="relative max-w-4xl w-full" @click.stop>
@@ -257,14 +257,14 @@
           <i class="fas fa-times"></i>
         </button>
         <div class="bg-white rounded-lg overflow-hidden shadow-2xl flex flex-col md:flex-row">
-          <!-- Gambar -->
-          <div class="md:w-2/3 bg-gray-100 flex items-center justify-center p-4">
+          <!-- Gambar - di atas pada mobile, di kiri pada desktop -->
+          <div class="md:w-2/3 bg-gray-100 flex items-center justify-center p-2 sm:p-4">
             <img :src="selectedCert?.image" :alt="selectedCert?.name"
-              class="w-full h-auto max-h-[70vh] object-contain rounded" />
+              class="w-full h-auto max-h-[50vh] md:max-h-[70vh] object-contain rounded" />
           </div>
-          <!-- Informasi -->
-          <div class="md:w-1/3 p-6 flex flex-col justify-center bg-white">
-            <h3 class="text-2xl font-heading font-bold text-primary mb-2">
+          <!-- Informasi - di bawah pada mobile, di kanan pada desktop -->
+          <div class="md:w-1/3 p-4 sm:p-6 flex flex-col justify-center bg-white">
+            <h3 class="text-xl sm:text-2xl font-heading font-bold text-primary mb-2">
               {{ selectedCert?.name }}
             </h3>
             <p class="text-gray-600 text-sm leading-relaxed">
