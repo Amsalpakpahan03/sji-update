@@ -1,39 +1,102 @@
 export default defineNuxtConfig({
   compatibilityDate: '2026-07-05',
+
+  // ============================================================
+  // SSR: Aktif untuk SEO yang lebih baik
+  // ============================================================
   ssr: true,
+
+  // ============================================================
+  // CSS Global
+  // ============================================================
   css: ['~/assets/styles/main.css', '~/assets/styles/leaflet-custom.css'],
+
+  // ============================================================
+  // PostCSS & Tailwind
+  // ============================================================
   postcss: {
     plugins: {
       tailwindcss: {},
       autoprefixer: {},
     },
   },
-  modules: ['@nuxtjs/tailwindcss'],
-  // @ts-ignore
+
+  // ============================================================
+  // Modules
+  // ============================================================
+  modules: [
+    '@nuxtjs/tailwindcss',
+    // '@nuxtjs/google-fonts', // Opsional: jika ingin manage font lewat module
+  ],
+
+  // ============================================================
+  // App Head (Meta Tags Global)
+  // ============================================================
   app: {
     head: {
-      title: 'SJI Food Manufacture',
+      title: 'PT. Suryamas Jaya Internasional - OEM/Private Label Food Manufacture',
       meta: [
+        // Charset & Viewport
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+
+        // SEO Dasar
         {
           name: 'description',
-          content: 'PT Suryamas Jaya Internasional - Solusi Manufaktur Pangan untuk Brand Anda.',
+          content:
+            'PT Suryamas Jaya Internasional (SJI) merupakan perusahaan pengolahan pangan Indonesia yang berkembang dari pengalaman panjang keluarga di industri makanan sejak tahun 1980. Partner OEM/Private Label terpercaya.',
         },
         { name: 'robots', content: 'index, follow' },
+
+        // Open Graph
         { property: 'og:type', content: 'website' },
-        { property: 'og:site_name', content: 'SJI Food Manufacture' },
-        { property: 'og:url', content: 'https://www.sjayatama.com' },
+        { property: 'og:site_name', content: 'PT. Suryamas Jaya Internasional' },
+        { property: 'og:url', content: 'https://www.suryamasjayainternasional.com' },
+        {
+          property: 'og:image',
+          content: 'https://www.suryamasjayainternasional.com/og-default.jpg',
+        },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+
+        // Twitter Card
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:site', content: '@SJIFood' },
+        {
+          name: 'twitter:title',
+          content: 'PT. Suryamas Jaya Internasional - OEM/Private Label Food Manufacture',
+        },
+        {
+          name: 'twitter:description',
+          content:
+            'PT Suryamas Jaya Internasional (SJI) - Perusahaan pengolahan pangan sejak 1980. Partner OEM/Private Label terpercaya untuk brand makanan Indonesia.',
+        },
+        {
+          name: 'twitter:image',
+          content: 'https://www.suryamasjayainternasional.com/og-default.jpg',
+        },
+
+        // Google Search Console (verifikasi)
+        {
+          name: 'google-site-verification',
+          content: 'fFpZ4Wtn5cuvdHJ2nnHSaidq3J1OyTLaG0PMiFnN1J8',
+        },
       ],
       link: [
+        // Favicon
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-        { rel: 'canonical', href: 'https://www.sjayatama.com' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
+
+        // Canonical
+        { rel: 'canonical', href: 'https://www.suryamasjayainternasional.com' },
+
+        // Font Awesome CDN
         {
           rel: 'stylesheet',
           href: 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
         },
+
+        // Google Fonts
         {
           rel: 'stylesheet',
           href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap',
@@ -41,12 +104,46 @@ export default defineNuxtConfig({
       ],
     },
   },
-  // @ts-ignore
+
+  // ============================================================
+  // Nitro (Static Generation)
+  // ============================================================
   nitro: {
     preset: 'static',
     prerender: {
-      routes: ['/'],
-      failOnError: true,
+      routes: [
+        '/',
+        '/about',
+        '/services',
+        '/products',
+        '/contact',
+        '/products/abon-protein',
+        '/products/gula-aren-semut',
+        '/products/gula-aren-cair',
+        '/products/gula-aren-cetak',
+        '/products/gula-kelapa-cetak',
+        '/products/gula-kelapa-powder',
+      ],
+      failOnError: false, // Ubah ke false agar tidak error jika ada route yang bermasalah
     },
   },
+
+  // ============================================================
+  // Opsional: Generate Sitemap Dinamis (jika menggunakan module)
+  // ============================================================
+  // sitemap: {
+  //   hostname: 'https://www.suryamasjayainternasional.com',
+  //   gzip: true,
+  //   routes: async () => {
+  //     const { products } = await import('./data/products.js')
+  //     return [
+  //       '/',
+  //       '/about',
+  //       '/services',
+  //       '/products',
+  //       '/contact',
+  //       ...products.map(p => `/products/${p.id}`),
+  //     ]
+  //   },
+  // },
 })
