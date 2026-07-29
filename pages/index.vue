@@ -1,18 +1,11 @@
 <template>
   <div>
     <!-- Hero Section dengan Animasi -->
-    <div class="relative min-h-screen flex items-center bg-cover bg-center bg-fixed" style="
-        background-image: url('https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=1600');
-      ">
-      <div class="absolute inset-0 bg-gradient-to-br from-primary/95 to-primary-dark/95"></div>
+    <div class="relative min-h-screen flex items-center bg-cover bg-center bg-fixed"
+      :style="{ backgroundImage: `url(${heroBg})` }">
+      <div class="absolute inset-0 bg-gradient-to-br from-primary/95 to-primary-dark/60"></div>
       <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div class="max-w-4xl mx-auto text-center text-white pt-16 sm:pt-20 lg:pt-28 pb-12 sm:pb-16">
-          <!-- Badge - Perbaikan kontras -->
-          <!-- <div
-            class="inline-block px-3 sm:px-4 py-1 bg-white/10 border border-white/30 rounded-full text-[10px] sm:text-sm mb-3 sm:mb-4 backdrop-blur-sm animate-fade-in-up">
-            <i class="fas fa-check-circle mr-1 sm:mr-2 text-secondary"></i>
-            <span class="text-white">Indonesia Trusted Private Label Manufacturing</span>
-          </div> -->
 
           <!-- Title -->
           <h1
@@ -342,6 +335,7 @@ import CounterAnimation from '@/components/common/CounterAnimation.vue'
 import ProductCarousel from '@/components/common/ProductCarousel.vue'
 import { useIntersectionObserver } from '@/composables/useIntersectionObserver'
 
+import heroBg from '@/assets/images/hero.webp'
 import { useCustomSeoMeta } from '@/composables/useCustomSeoMeta'
 import { baseFacilityImages } from '@/data/facilityImages'
 import { problems } from '@/data/problems'

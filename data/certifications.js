@@ -10,46 +10,46 @@ import nkvImg from '@/assets/images/certificates/certificate-nkv.webp'
 export const certifications = [
   {
     id: 1,
-    name: 'FSSC 22000',
-    image: fsscImg,
-    description: 'Sistem Keamanan Pangan',
+    name: 'HACCP',
+    image: haccpImg,
+    description: 'Hazard Analysis Critical Control Point',
   },
   {
     id: 2,
+    name: 'BPOM MD Abon Ayam',
+    image: bpomAyamImg,
+    description: 'Registrasi Produk Pangan BPOM MD Abon Ayam',
+  },
+  {
+    id: 3,
+    name: 'BPOM MD Abon Sapi',
+    image: bpomSapiImg,
+    description: 'Registrasi Produk Pangan BPOM MD Abon Sapi',
+  },
+  {
+    id: 4,
     name: 'Halal',
     image: halalImg,
     description: 'Bersertifikat Halal MUI',
   },
   {
-    id: 3,
+    id: 5,
     name: 'ISO 9001',
     image: isoImg,
     description: 'Manajemen Mutu',
   },
   {
-    id: 4,
+    id: 6,
     name: 'NKV',
     image: nkvImg,
     description: 'Nomor Kontrol Veteriner',
   },
   // Sertifikat tanpa gambar (gunakan ikon placeholder)
   {
-    id: 5,
-    name: 'HACCP',
-    image: haccpImg,
-    description: 'Hazard Analysis Critical Control Point',
-  },
-  {
-    id: 6,
-    name: 'BPOM MD Abon Ayam',
-    image: bpomAyamImg,
-    description: 'Registrasi Produk Pangan BPOM MD Abon Ayam',
-  },
-  {
     id: 7,
-    name: 'BPOM MD Abon Sapi',
-    image: bpomSapiImg,
-    description: 'Registrasi Produk Pangan BPOM MD Abon Sapi',
+    name: 'FSSC 22000',
+    image: fsscImg,
+    description: 'Sistem Keamanan Pangan',
   },
   {
     id: 8,

@@ -1,19 +1,5 @@
 <template>
   <div>
-    <!-- Hero Section - lebih minimalis -->
-    <!-- <div class="relative bg-gradient-to-br from-primary to-primary-dark text-white py-12 px-4 overflow-hidden">
-      <br />
-      <br />
-      <div class="container mx-auto text-center relative z-10">
-        <h1 class="text-3xl sm:text-4xl font-heading font-bold">
-          Detail Produk
-        </h1>
-        <p class="text-sm opacity-90 mt-1">
-          Informasi lengkap tentang produk unggulan kami
-        </p>
-      </div>
-    </div> -->
-
     <div class="container mx-auto px-4 py-8 sm:py-12 mt-12">
       <!-- Loading -->
       <div v-if="loading" class="text-center py-12">
@@ -138,7 +124,7 @@
                 </NuxtLink>
               </div>
               <!-- WhatsApp -->
-              <a :href="`https://wa.me/6281234567890?text=Saya%20tertarik%20dengan%20produk%20${encodeURIComponent(product.title)}`"
+              <a :href="`https://wa.me/6281617632007?text=Saya%20tertarik%20dengan%20produk%20${encodeURIComponent(product.title)}`"
                 target="_blank" rel="noopener"
                 class="inline-flex items-center justify-center gap-2 text-sm text-green-600 hover:text-green-700 transition">
                 <i class="fab fa-whatsapp text-lg"></i>
