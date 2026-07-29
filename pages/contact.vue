@@ -122,8 +122,7 @@ useCustomSeoMeta({
   ogTitle: 'Hubungi SJI - Konsultasi OEM/Private Label',
   ogDescription:
     'Hubungi SJI untuk konsultasi OEM/Private Label. Alamat, telepon, email, dan WhatsApp tersedia.',
-  ogImage: 'https://www.sjayatama.com/og-contact.jpg',
-  canonical: 'https://www.sjayatama.com/contact',
+  canonical: 'https://www.suryamasjayainternasional.com/contact',
 })
 
 // ===== STATE =====

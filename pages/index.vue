@@ -345,8 +345,9 @@ import { stats } from '@/data/stats'
 import { trustBadges } from '@/data/trustBadges'
 
 // ===== SEO META TAGS (Nuxt global, TANPA import) =====
+// ===== SEO META TAGS (Nuxt global, TANPA import) =====
 useCustomSeoMeta({
-  title: 'SJI Food Manufacture - Partner OEM/Private Label Terpercaya',
+  title: 'SJI Food Manufacture',
   description:
     'Produsen gula aren, frozen fruit, dan abon protein berkualitas ekspor dari Indonesia. Partner OEM/Private Label terpercaya untuk brand makanan Anda.',
   keywords:
@@ -354,8 +355,8 @@ useCustomSeoMeta({
   ogTitle: 'SJI Food Manufacture - OEM/Private Label Indonesia',
   ogDescription:
     'Produsen gula aren, frozen fruit, dan abon protein berkualitas ekspor dari Indonesia.',
-  ogImage: 'https://www.sjayatama.com/og-home.jpg',
-  canonical: 'https://www.sjayatama.com/',
+  ogImage: 'https://www.suryamasjayainternasional.com/hero.webp',
+  canonical: 'https://www.suryamasjayainternasional.com/',
 })
 
 // ===== INTERSECTION OBSERVERS =====
