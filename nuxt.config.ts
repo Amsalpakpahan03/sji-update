@@ -84,8 +84,25 @@ export default defineNuxtConfig({
       ],
       link: [
         // Favicon
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
+        // 1. PRIORITAS UTAMA: Pakai PNG ukuran 32px (jauh lebih tajam dari .ico)
+        {
+          rel: 'icon',
+          type: 'image/png',
+          href: '/favicon-32x32.png',
+          sizes: '32x32',
+        },
+        // 2. FALLBACK: Untuk browser yang sangat kuno
+        {
+          rel: 'alternate icon',
+          href: '/favicon.ico',
+          sizes: '16x16',
+        },
+        // 3. Apple Touch Icon (HP iPhone)
+        {
+          rel: 'apple-touch-icon',
+          href: '/apple-touch-icon.png',
+          sizes: '180x180',
+        },
 
         // Canonical
         { rel: 'canonical', href: 'https://www.suryamasjayainternasional.com' },

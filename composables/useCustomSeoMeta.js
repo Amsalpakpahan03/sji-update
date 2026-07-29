@@ -15,7 +15,7 @@ export const useCustomSeoMeta = (options) => {
     // Parameter tambahan dengan nilai default
     siteName = 'Suryamas Jaya Internasional',
     siteUrl = 'https://www.suryamasjayainternasional.com',
-    logo = 'https://www.suryamasjayainternasional.com/logo.png',
+    logo = 'https://www.suryamasjayainternasional.com/logo.svg',
     alternateNames = ['SJI Food Manufacture', 'Suryamas Jaya', 'SJI'],
   } = options
 

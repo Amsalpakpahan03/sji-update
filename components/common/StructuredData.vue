@@ -6,7 +6,7 @@ import { useHead } from '#app'
 // ============================================================
 const siteName = 'Suryamas Jaya Internasional'
 const siteUrl = 'https://www.suryamasjayainternasional.com'
-const logo = 'https://www.suryamasjayainternasional.com/logo.png'
+const logo = 'https://www.suryamasjayainternasional.com/logo.svg'
 
 const companyData = {
   name: siteName,
