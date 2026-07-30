@@ -136,11 +136,12 @@ import { productionCapabilities } from '@/data/productionCapabilities'
 import { products } from '@/data/products'
 import { nextTick, onMounted, ref } from 'vue'
 
-// ===== SEO =====
 useCustomSeoMeta({
-  title: 'Produk SJI - Gula Aren, Frozen Fruit, Abon & Natural Sweetener',
-  description: 'Lihat berbagai produk unggulan SJI: abon protein, frozen fruit, gula aren, gula kelapa, savory filling, dan natural sweetener untuk kebutuhan OEM/Private Label.',
-  keywords: 'produk SJI, abon protein, frozen fruit, gula aren, gula kelapa, OEM, private label, natural sweetener',
+  title: 'Produk Pabrik Abon, Gula Aren, & Frozen Fruit - SJI Indonesia',
+  description:
+    'Produk unggulan dari pabrik abon, gula aren, gula kelapa, dan frozen fruit SJI: abon protein, gula aren cetak/cair/powder, gula kelapa, dan frozen fruit untuk kebutuhan OEM, private label, dan supplier industri bakery & HORECA.',
+  keywords:
+    'produk abon, gula aren, gula kelapa, frozen fruit, OEM abon, OEM gula aren, pabrik abon, pabrik gula aren, supplier frozen fruit, bakery ingredients, private label, food manufacture',
   ogImage: 'https://www.suryamasjayainternasional.com/gula-aren-cetak.webp',
   canonical: 'https://www.suryamasjayainternasional.com/products',
 })

@@ -26,7 +26,23 @@ export const useCustomSeoMeta = (options) => {
     'Pusing mikirin produksi makanan skala besar? Takut modal habis untuk beli mesin? Ingin bikin brand makanan sendiri tapi gak punya pabrik? PT Suryamas Jaya Internasional (SJI) adalah solusi jasa maklon makanan terpercaya di Jawa Barat (Bandung, Banjar). Kami bantu produksi abon sapi/ayam tahan lama (tidak cepat tengik), gula aren cair premium yang tidak basi, dan gula kelapa bubuk berkualitas. Mulai dari MOQ rendah, bantu urus BPOM MD, sertifikat Halal, NKV, dan HACCP. Anda fokus jualan, kami urusi produksi & legalitas. Sudah dipercaya 50+ brand makanan Indonesia sejak 1980.'
 
   const defaultKeywords =
-    'jasa maklon makanan, pabrik maklon makanan, maklon makanan start up, jasa co-packing, private label makanan, OEM makanan, pabrik abon sapi, abon ayam kiloan, abon tahan lama, supplier abon untuk roti, gula aren cair, gula aren untuk kopi, gula kelapa bubuk, supplier gula aren Jakarta, produsen gula aren Banjar, bantuan BPOM MD, bantuan sertifikat halal, pendampingan izin PIRT, maklon abon BPOM, maklon gula aren, usaha makanan rumahan naik kelas, cara membuat brand makanan sendiri, tempat bikin produk makanan pakai merk sendiri, cara memproduksi makanan kemasan modal kecil, pabrik maklon pangan bersertifikat, food manufacture Indonesia, SJI Food Manufacture'
+    // === PRIORITAS KEYWORD DARI CLIENT (10 TOP) ===
+    'pabrik abon, pabrik gula aren, pabrik gula kelapa, pabrik frozen fruit, ' +
+    'OEM abon, OEM gula aren, food processing company indonesia, ' +
+    'OEM food manufacturer, private label food manufacturer, frozen fruit supplier, ' +
+    'bakery ingredients indonesia, ' +
+    // === KEYWORD UMKM (tetap dipertahankan) ===
+    'jasa maklon makanan, pabrik maklon makanan, maklon makanan start up, ' +
+    'jasa co-packing, private label makanan, OEM makanan, pabrik abon sapi, ' +
+    'abon ayam kiloan, abon tahan lama, supplier abon untuk roti, ' +
+    'gula aren cair, gula aren untuk kopi, gula kelapa bubuk, ' +
+    'supplier gula aren Jakarta, produsen gula aren Banjar, ' +
+    'bantuan BPOM MD, bantuan sertifikat halal, pendampingan izin PIRT, ' +
+    'maklon abon BPOM, maklon gula aren, ' +
+    'usaha makanan rumahan naik kelas, cara membuat brand makanan sendiri, ' +
+    'tempat bikin produk makanan pakai merk sendiri, ' +
+    'cara memproduksi makanan kemasan modal kecil, ' +
+    'pabrik maklon pangan bersertifikat, food manufacture Indonesia, SJI Food Manufacture'
 
   const defaultOgImage = 'https://www.suryamasjayainternasional.com/og-default.webp'
   const defaultOgTitle = 'Jasa Maklon & Produsen Abon/Gula Aren untuk UMKM - SJI'

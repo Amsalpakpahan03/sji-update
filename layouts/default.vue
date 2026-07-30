@@ -1,6 +1,5 @@
 <template>
   <div>
-    <StructuredData />
     <ClientOnly>
       <Breadcrumbs :items="breadcrumbItems" />
     </ClientOnly>
@@ -14,7 +13,6 @@
 <script setup>
 import { useRoute } from '#app'
 import Breadcrumbs from '@/components/common/Breadcrumbs.vue'
-import StructuredData from '@/components/common/StructuredData.vue'
 import MainLayout from '@/layouts/MainLayout.vue'
 
 const route = useRoute()
