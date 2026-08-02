@@ -17,7 +17,7 @@ export const useCustomSeoMeta = (options) => {
     // [FIX 1] Tambahkan "PT." agar konsisten dengan deskripsi
     siteName = 'PT. Suryamas Jaya Internasional',
     siteUrl = 'https://www.suryamasjayainternasional.com',
-    logo = 'https://www.suryamasjayainternasional.com/logo.svg',
+    logo = 'https://www.suryamasjayainternasional.com/logo.png',
     alternateNames = ['SJI Food Manufacture', 'Suryamas Jaya', 'SJI'],
   } = options
 
@@ -36,13 +36,16 @@ export const useCustomSeoMeta = (options) => {
     'jasa co-packing, private label makanan, OEM makanan, pabrik abon sapi, ' +
     'abon ayam kiloan, abon tahan lama, supplier abon untuk roti, ' +
     'gula aren cair, gula aren untuk kopi, gula kelapa bubuk, ' +
-    'supplier gula aren Jakarta, produsen gula aren Banjar, ' +
+    'supplier gula aren Indonesia, produsen gula aren Banjar, ' +
     'bantuan BPOM MD, bantuan sertifikat halal, pendampingan izin PIRT, ' +
     'maklon abon BPOM, maklon gula aren, ' +
     'usaha makanan rumahan naik kelas, cara membuat brand makanan sendiri, ' +
     'tempat bikin produk makanan pakai merk sendiri, ' +
     'cara memproduksi makanan kemasan modal kecil, ' +
-    'pabrik maklon pangan bersertifikat, food manufacture Indonesia, SJI Food Manufacture'
+    'pabrik maklon pangan bersertifikat, food manufacture Indonesia, SJI Food Manufacture' +
+    'jasa maklon makanan, pabrik maklon makanan, maklon makanan start up, ' +
+    'jasa co-packing, private label makanan, OEM makanan, pabrik abon sapi, ' +
+    'PT. Suryamas Jaya Internasional, SJI Food Manufacture, SJI, Suryamas Jaya, '
 
   const defaultOgImage = 'https://www.suryamasjayainternasional.com/og-default.webp'
   const defaultOgTitle = 'Jasa Maklon & Produsen Abon/Gula Aren untuk UMKM - SJI'
