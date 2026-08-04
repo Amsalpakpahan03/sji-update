@@ -1,13 +1,20 @@
 User-agent: *
 Allow: /
+
 Sitemap: https://www.suryamasjayainternasional.com/sitemap.xml
 
-# Folder internal Nuxt (jangan di-crawl)
+# Izinkan Googlebot-Image mengakses SEMUA gambar
+User-agent: Googlebot-Image
+Allow: /
+
+# Blokir akses ke folder internal dan sistem saja
+User-agent: *
 Disallow: /_nuxt/
 Disallow: /_tailwind/
 Disallow: /__devtools__/
 Disallow: /_ipx/
 
-# Folder assets (opsional, tidak perlu di-index)
-Disallow: /assets/
-Disallow: /images/
+# Folder assets dan images TIDAK PERLU diblokir
+# Hapus atau komentar dua baris di bawah ini:
+# Disallow: /assets/
+# Disallow: /images/
