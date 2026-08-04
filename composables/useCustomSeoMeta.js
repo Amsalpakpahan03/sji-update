@@ -66,12 +66,12 @@ export const useCustomSeoMeta = (options) => {
       addressCountry: 'Indonesia',
     },
     telephone: '(0265) 560 3532',
-    email: 'info@suryamasinternasional.com',
+    email: 'suryamasjayainternasional@gmail.com',
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'sales',
       telephone: '+62813-1000-0442',
-      email: 'info@suryamasinternasional.com',
+      email: 'suryamasjayainternasional@gmail.com',
       availableLanguage: ['Indonesian', 'English'],
     },
     certifications: [

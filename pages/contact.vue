@@ -149,7 +149,7 @@ const whatsappLink = `https://wa.me/${phoneNumber}?text=${waMessage}`
 // ===== KIRIM PESAN → GMAIL =====
 const submitForm = () => {
   const { name, email, company, phone, message } = form.value
-  const to = 'info@suryamasinternasional.com'
+  const to = 'suryamasjayainternasional@gmail.com'
   const subject = `Pesan dari ${name} - SJI Contact`
   const body = `
 Nama: ${name}
