@@ -14,8 +14,8 @@ export const useCustomSeoMeta = (options) => {
     canonical,
     noIndex = false,
     siteName = 'PT. Suryamas Jaya Internasional',
-    siteUrl = 'https://www.suryamasjayainternasional.com',
-    logo = 'https://www.suryamasjayainternasional.com/logo.png',
+    siteUrl = 'https://suryamasjayainternasional.com',
+    logo = 'https://suryamasjayainternasional.com/logo.png',
     alternateNames = ['SJI Food Manufacture', 'Suryamas Jaya', 'SJI'],
   } = options
 
@@ -39,7 +39,7 @@ export const useCustomSeoMeta = (options) => {
     'pabrik maklon pangan bersertifikat, food manufacture Indonesia, SJI Food Manufacture, ' +
     'PT. Suryamas Jaya Internasional, SJI, Suryamas Jaya'
 
-  const defaultOgImage = 'https://www.suryamasjayainternasional.com/og-default.webp'
+  const defaultOgImage = 'https://suryamasjayainternasional.com/og-default.webp'
   const defaultOgTitle = 'Jasa Maklon & Produsen Abon/Gula Aren untuk UMKM - SJI'
 
   const companyData = {

@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.suryamasjayainternasional.com/sitemap.xml
+Sitemap: https://suryamasjayainternasional.com/sitemap.xml
 
 # Izinkan Googlebot-Image mengakses SEMUA gambar
 User-agent: Googlebot-Image

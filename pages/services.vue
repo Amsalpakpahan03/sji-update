@@ -297,7 +297,7 @@ useCustomSeoMeta({
     'Layanan OEM dan private label dari pabrik abon, gula aren, dan frozen fruit terpercaya. Kami melayani maklon makanan, pengembangan produk, pendampingan legal BPOM & Halal, dan solusi produksi untuk brand makanan Indonesia.',
   keywords:
     'OEM makanan, private label, maklon abon, maklon gula aren, jasa maklon makanan, pabrik maklon, OEM food manufacturer, contract manufacturing, food processing company',
-  canonical: 'https://www.suryamasjayainternasional.com/services',
+  canonical: 'https://suryamasjayainternasional.com/services',
 })
 
 // Refs

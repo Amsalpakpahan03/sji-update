@@ -51,10 +51,10 @@ export default defineNuxtConfig({
         // Open Graph
         { property: 'og:type', content: 'website' },
         { property: 'og:site_name', content: 'PT. Suryamas Jaya Internasional' },
-        { property: 'og:url', content: 'https://www.suryamasjayainternasional.com' },
+        { property: 'og:url', content: 'https://suryamasjayainternasional.com' },
         {
           property: 'og:image',
-          content: 'https://www.suryamasjayainternasional.com/og-default.jpg',
+          content: 'https://suryamasjayainternasional.com/og-default.jpg',
         },
         { property: 'og:image:width', content: '1200' },
         { property: 'og:image:height', content: '630' },
@@ -73,7 +73,7 @@ export default defineNuxtConfig({
         },
         {
           name: 'twitter:image',
-          content: 'https://www.suryamasjayainternasional.com/og-default.jpg',
+          content: 'https://suryamasjayainternasional.com/og-default.jpg',
         },
 
         // Google Search Console (verifikasi)
@@ -105,7 +105,7 @@ export default defineNuxtConfig({
         },
 
         // Canonical
-        { rel: 'canonical', href: 'https://www.suryamasjayainternasional.com' },
+        { rel: 'canonical', href: 'https://suryamasjayainternasional.com' },
 
         // Font Awesome CDN
         {
@@ -149,7 +149,7 @@ export default defineNuxtConfig({
   // Opsional: Generate Sitemap Dinamis (jika menggunakan module)
   // ============================================================
   // sitemap: {
-  //   hostname: 'https://www.suryamasjayainternasional.com',
+  //   hostname: 'https://suryamasjayainternasional.com',
   //   gzip: true,
   //   routes: async () => {
   //     const { products } = await import('./data/products.js')

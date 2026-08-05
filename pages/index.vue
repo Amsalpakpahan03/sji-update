@@ -353,8 +353,8 @@ useCustomSeoMeta({
   ogTitle: 'Pabrik Abon & Gula Aren - OEM Food Manufacturer Indonesia | SJI',
   ogDescription:
     'Pabrik abon, gula aren, gula kelapa, dan frozen fruit terpercaya di Indonesia. Layanan OEM, private label, dan supplier bahan baku untuk industri bakery & HORECA.',
-  ogImage: 'https://www.suryamasjayainternasional.com/hero.webp',
-  canonical: 'https://www.suryamasjayainternasional.com/',
+  ogImage: 'https://suryamasjayainternasional.com/hero.webp',
+  canonical: 'https://suryamasjayainternasional.com/',
 })
 
 // ===== INTERSECTION OBSERVERS =====

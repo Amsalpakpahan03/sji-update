@@ -15,7 +15,7 @@ const props = defineProps({
 })
 
 // Gunakan siteUrl yang konsisten
-const siteUrl = 'https://www.suryamasjayainternasional.com'
+const siteUrl = 'https://suryamasjayainternasional.com'
 
 // Fungsi untuk mendapatkan URL yang valid
 const getItemUrl = (item) => {

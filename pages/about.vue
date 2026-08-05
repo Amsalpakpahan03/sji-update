@@ -297,8 +297,8 @@ useCustomSeoMeta({
   title: 'Tentang Kami - SJI Food Manufacture | Sejak 1980',
   description: 'PT Suryamas Jaya Internasional (SJI) - Perusahaan pengolahan pangan dengan sejarah sejak 1980, menyediakan solusi OEM/Private Label berkualitas untuk brand Indonesia.',
   keywords: 'tentang SJI, sejarah SJI, perusahaan pangan, OEM Indonesia, private label, food manufacture',
-  ogImage: 'https://www.suryamasjayainternasional.com/perjalanan-kami.webp',
-  canonical: 'https://www.suryamasjayainternasional.com/about',
+  ogImage: 'https://suryamasjayainternasional.com/perjalanan-kami.webp',
+  canonical: 'https://suryamasjayainternasional.com/about',
 })
 
 // ===== STATE UNTUK MODAL JOURNEY =====
