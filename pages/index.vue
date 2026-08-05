@@ -357,6 +357,14 @@ useCustomSeoMeta({
   canonical: 'https://suryamasjayainternasional.com/',
 })
 
+// ===== SCROLL DOWN =====
+const scrollDown = () => {
+  // Gunakan ref yang sudah ada untuk section Problems
+  if (problemsSectionRef.value) {
+    problemsSectionRef.value.scrollIntoView({ behavior: 'smooth' });
+  }
+};
+
 // ===== INTERSECTION OBSERVERS =====
 const { isIntersecting: problemsVisible, targetRef: problemsSectionRef } = useIntersectionObserver({
   threshold: 0.2,
