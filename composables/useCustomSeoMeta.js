@@ -121,7 +121,7 @@ export const useCustomSeoMeta = (options) => {
     script: [
       {
         type: 'application/ld+json',
-        children: JSON.stringify({
+        innerHTML: JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'WebSite',
           name: siteName,
@@ -137,7 +137,7 @@ export const useCustomSeoMeta = (options) => {
       },
       {
         type: 'application/ld+json',
-        children: JSON.stringify({
+        innerHTML: JSON.stringify({
           '@context': 'https://schema.org',
           '@type': ['Organization', 'LocalBusiness', 'ManufacturingOrganization'],
           name: siteName,
