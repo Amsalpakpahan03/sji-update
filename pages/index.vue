@@ -59,9 +59,9 @@
       </div>
 
       <!-- Scroll Indicator -->
-      <div
-        class="absolute bottom-16 sm:bottom-16 md:bottom-16 lg:bottom-16 left-0 right-0 flex justify-center pointer-events-none">
-        <div class="animate-bounce-slow cursor-pointer pointer-events-auto" @click="scrollDown">
+      <div class="absolute bottom-16 left-0 right-0 flex justify-center pointer-events-none z-20">
+        <div class="animate-bounce-slow cursor-pointer pointer-events-auto p-3 sm:p-4 transition-all duration-300"
+          @click="scrollDown">
           <i class="fas fa-chevron-down text-white text-xl sm:text-2xl"></i>
         </div>
       </div>
