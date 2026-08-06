@@ -53,7 +53,7 @@ export const products = [
   },
   {
     id: 'gula-aren-semut',
-    icon: 'fas fa-cube',
+    icon: 'fas fa-mortar-pestle',
     title: 'Gula Aren Semut',
     image: gulaArenPowder,
     badge: 'Natural',
@@ -100,7 +100,7 @@ export const products = [
   },
   {
     id: 'gula-kelapa-powder',
-    icon: 'fas fa-powder',
+    icon: 'fas fa-mortar-pestle',
     title: 'Gula Kelapa Powder',
     image: gulaKelapaPowder,
     badge: 'Instan',

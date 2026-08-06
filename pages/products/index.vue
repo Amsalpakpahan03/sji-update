@@ -62,7 +62,7 @@
             <!-- Konten -->
             <div class="p-3 sm:p-4 flex flex-col flex-1">
               <div class="flex items-start gap-2 mb-1">
-                <i :class="[product.icon, 'text-secondary text-base sm:text-lg mt-0.5']"></i>
+                <i :class="[product.icon, 'text-primary text-base sm:text-lg mt-0.5']"></i>
                 <h3 class="text-sm sm:text-base font-heading font-bold text-gray-800 leading-tight line-clamp-2">
                   {{ product.title }}
                 </h3>

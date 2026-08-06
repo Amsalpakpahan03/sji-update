@@ -74,7 +74,7 @@
                   <h1 class="text-2xl sm:text-3xl font-heading font-bold text-gray-800">
                     {{ product.title }}
                   </h1>
-                  <i :class="[product.icon, 'text-secondary text-2xl sm:text-3xl']"></i>
+                  <i :class="[product.icon, 'text-primary text-2xl sm:text-3xl']"></i>
                 </div>
                 <!-- Rating placeholder -->
                 <div class="flex items-center gap-2 mt-2">
