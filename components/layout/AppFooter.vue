@@ -49,8 +49,10 @@
       </div>
 
       <!-- Copyright -->
-      <div class="border-t border-gray-800 pt-6 text-center text-gray-400 text-sm">
-        <p>&copy; {{ currentYear }} PT Suryamas Jaya Internasional. All rights reserved.</p>
+      <div class="border-t border-gray-800 pt-6 pb-4 sm:pb-6 text-center text-gray-400 text-sm">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
+          <p>&copy; {{ currentYear }} PT Suryamas Jaya Internasional. All rights reserved.</p>
+        </div>
       </div>
     </div>
   </footer>
