@@ -347,9 +347,9 @@ import { stats } from '@/data/stats';
 import { trustBadges } from '@/data/trustBadges';
 
 useCustomSeoMeta({
-  title: 'Pabrik Abon, Gula Aren, & OEM Food Manufacturer Indonesia - SJI',
+  title: 'Pabrik Abon & Gula Aren OEM Food Manufacturer - SJI',
   description:
-    'Pabrik abon sapi/ayam, gula aren, gula kelapa, dan frozen fruit terpercaya di Indonesia. PT Suryamas Jaya Internasional (SJI) adalah food processing company yang menyediakan layanan OEM, private label, dan supplier bahan baku untuk industri bakery, HORECA, dan food service. Dengan sertifikasi HACCP, Halal, dan BPOM, kami siap menjadi mitra manufaktur pangan Anda.',
+    'Pabrik abon, gula aren, & frozen fruit terpercaya di Indonesia. SJI melayani OEM, private label, & supplier bersertifikasi HACCP, Halal, BPOM. Mitra manufaktur pangan Anda.',
   keywords:
     'pabrik abon, pabrik gula aren, pabrik gula kelapa, pabrik frozen fruit, OEM abon, OEM gula aren, food processing company indonesia, OEM food manufacturer, private label food manufacturer, frozen fruit supplier, bakery ingredients indonesia, pabrik abon sapi, pabrik abon ayam, supplier gula aren, maklon abon, food manufacture Indonesia',
   ogTitle: 'Pabrik Abon & Gula Aren - OEM Food Manufacturer Indonesia | SJI',

@@ -207,7 +207,7 @@ useCustomSeoMeta({
   keywords: computed(() => product.value ? `${product.value.title}, SJI, OEM, private label, food manufacture` : ''),
   ogTitle: computed(() => product.value ? `${product.value.title} - SJI` : 'Detail Produk SJI'),
   ogDescription: computed(() => product.value ? `Produk ${product.value.title} dari SJI, solusi manufaktur pangan berkualitas.` : ''),
-  canonical: computed(() => `https://surmasjayatinternasional.com/products/${productId}`),
+  canonical: computed(() => `https://suryamasjayainternasional.com/products/${productId}`),
 })
 
 // ===== MOUNTED =====

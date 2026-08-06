@@ -34,6 +34,9 @@ export default defineNuxtConfig({
   // ============================================================
   app: {
     head: {
+      htmlAttrs: {
+        lang: 'id',
+      },
       title: 'PT. Suryamas Jaya Internasional - OEM/Private Label Food Manufacture',
       meta: [
         // Charset & Viewport
