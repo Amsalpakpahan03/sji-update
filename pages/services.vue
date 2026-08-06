@@ -274,7 +274,7 @@
           <h3 class="text-2xl font-heading font-bold mb-4">Siap Memulai?</h3>
           <p class="mb-6 opacity-90">Konsultasikan kebutuhan produk Anda dengan tim ahli kami</p>
           <button @click="goToContact"
-            class="bg-secondary text-primary-dark px-8 py-3 rounded-lg font-semibold hover:bg-secondary-dark transition-all transform hover:scale-105 shadow-md hover:shadow-lg">
+            class="bg-secondary text-primary-dark px-6 sm:px-8 py-2.5 sm:py-3 rounded-lg font-semibold hover:bg-secondary-dark transition-all transform hover:scale-105 shadow-md hover:shadow-lg text-sm sm:text-base">
             Diskusikan Ide Produk Anda →
           </button>
         </div>
