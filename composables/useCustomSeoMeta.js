@@ -139,7 +139,7 @@ export const useCustomSeoMeta = (options) => {
         type: 'application/ld+json',
         innerHTML: JSON.stringify({
           '@context': 'https://schema.org',
-          '@type': ['Organization', 'LocalBusiness', 'ManufacturingOrganization'],
+          '@type': ['Organization', 'LocalBusiness'],
           name: siteName,
           alternateName: companyData.alternateName,
           slogan: 'Solusi Maklon, Abon, Gula Aren & Legalitas untuk UMKM',
@@ -172,8 +172,6 @@ export const useCustomSeoMeta = (options) => {
             '@type': 'Certification',
             name: cert,
           })),
-          vision: companyData.vision,
-          mission: companyData.mission,
           knowsAbout: [
             'Jasa maklon makanan', 'Pabrik abon sapi dan ayam', 'Supplier gula aren cair dan gula kelapa bubuk',
             'Private label makanan', 'Bantuan pengurusan BPOM MD, Halal, NKV', 'MOQ rendah', 'Abon tahan lama',
