@@ -102,7 +102,7 @@ export const useCustomSeoMeta = (options) => {
       { name: 'twitter:title', content: twitterTitle || finalOgTitle },
       { name: 'twitter:description', content: twitterDescription || ogDescription || finalDescription },
       { name: 'twitter:image', content: twitterImage || ogImage || defaultOgImage },
-      { name: 'twitter:site', content: '@SJIFood' },
+      { name: 'twitter:site', content: '' },
       { name: 'robots', content: noIndex ? 'noindex, nofollow' : 'index, follow' },
       // PERBAIKAN: Menambahkan tema warna bar browser di smartphone Android
       { name: 'theme-color', content: '#ffffff' }
@@ -139,7 +139,7 @@ export const useCustomSeoMeta = (options) => {
         type: 'application/ld+json',
         children: JSON.stringify({
           '@context': 'https://schema.org',
-          '@type': ['Organization', 'FoodManufacturer'],
+          '@type': ['Organization', 'LocalBusiness', 'ManufacturingOrganization'],
           name: siteName,
           alternateName: companyData.alternateName,
           slogan: 'Solusi Maklon, Abon, Gula Aren & Legalitas untuk UMKM',
@@ -156,7 +156,14 @@ export const useCustomSeoMeta = (options) => {
               addressCountry: 'Indonesia',
             },
           },
-          address: companyData.address,
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: 'Jl. Raya Ir. Purnomo Sidi, RT/RW 005/004, Lingkar Bojongsari Bojong Kantong',
+            addressLocality: 'Kota Banjar',
+            addressRegion: 'Jawa Barat',
+            postalCode: '46335',
+            addressCountry: 'Indonesia',
+          },
           telephone: companyData.telephone,
           email: companyData.email,
           contactPoint: companyData.contactPoint,
