@@ -116,10 +116,8 @@ import { nextTick, onMounted, ref } from 'vue'
 // ===== SEO META =====
 useCustomSeoMeta({
   title: 'Hubungi Kami untuk Konsultasi',
-  description:
-    'Hubungi SJI untuk konsultasi OEM/Private Label. Alamat, telepon, email, dan WhatsApp tersedia untuk diskusi produk makanan Anda.',
-  keywords:
-    'kontak SJI, alamat SJI, telepon SJI, WhatsApp SJI, konsultasi OEM, private label',
+  description: 'Konsultasikan ide produk makanan Anda dengan tim SJI. Tersedia alamat, telepon (0265) 560 3532, WhatsApp, dan email untuk diskusi OEM/Private Label. Kami siap membantu.',
+  keywords: 'kontak SJI, alamat SJI, telepon SJI, WhatsApp SJI, konsultasi OEM, private label',
   canonical: 'https://suryamasjayainternasional.com/contact',
 })
 

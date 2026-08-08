@@ -292,11 +292,9 @@ import { steps } from '@/data/steps.js';
 import { whyItems } from '@/data/whyItems.js'; // <-- import from data folder
 
 useCustomSeoMeta({
-  title: 'Layanan OEM, Private Label, & Maklon Makanan - SJI',
-  description:
-    'Pabrik abon, gula aren, & frozen fruit terpercaya di Indonesia. SJI melayani OEM, private label, supplier HACCP, Halal, BPOM. Mitra manufaktur pangan Anda.',
-  keywords:
-    'OEM makanan, private label, maklon abon, maklon gula aren, jasa maklon makanan, pabrik maklon, OEM food manufacturer, contract manufacturing, food processing company',
+  title: 'Layanan OEM & Private Label',
+  description: 'Jasa maklon makanan, OEM, dan private label untuk abon, gula aren, gula kelapa, & frozen fruit. SJI siap membantu produksi dengan MOQ rendah, bantuan BPOM, Halal, & HACCP. Konsultasi gratis.',
+  keywords: 'OEM makanan, private label, maklon abon, maklon gula aren, jasa maklon makanan, pabrik maklon, OEM food manufacturer, contract manufacturing, food processing company',
   canonical: 'https://suryamasjayainternasional.com/services',
 })
 

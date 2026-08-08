@@ -137,11 +137,9 @@ import { products } from '@/data/products'
 import { nextTick, onMounted, ref } from 'vue'
 
 useCustomSeoMeta({
-  title: 'Produk Abon, Gula Aren, & Frozen Fruit',
-  description:
-    'Produk abon, gula aren, gula kelapa, & frozen fruit SJI. Tersedia OEM, private label, supplier untuk bakery, HORECA, & industri makanan.',
-  keywords:
-    'produk abon, gula aren, gula kelapa, frozen fruit, OEM abon, OEM gula aren, pabrik abon, pabrik gula aren, supplier frozen fruit, bakery ingredients, private label, food manufacture',
+  title: 'Produk Abon & Gula Aren',
+  description: 'Produk abon sapi/ayam, gula aren cair, gula aren cetak, gula aren semut, gula kelapa, dan frozen fruit dari SJI. Tersedia OEM, private label, supplier untuk bakery, HORECA, & industri makanan.',
+  keywords: 'produk abon, gula aren, gula kelapa, frozen fruit, OEM abon, OEM gula aren, pabrik abon, pabrik gula aren, supplier frozen fruit, bakery ingredients, private label, food manufacture',
   ogImage: 'https://suryamasjayainternasional.com/gula-aren-cetak.webp',
   canonical: 'https://suryamasjayainternasional.com/products',
 })

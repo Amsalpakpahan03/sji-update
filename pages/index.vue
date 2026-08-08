@@ -347,14 +347,11 @@ import { stats } from '@/data/stats';
 import { trustBadges } from '@/data/trustBadges';
 
 useCustomSeoMeta({
-  title: 'Pabrik Abon & Gula Aren OEM',
-  description:
-    'Pabrik abon, gula aren, & frozen fruit terpercaya di Indonesia. SJI melayani OEM, private label, supplier HACCP, Halal, BPOM. Mitra manufaktur pangan Anda.',
-  keywords:
-    'pabrik abon, pabrik gula aren, pabrik gula kelapa, pabrik frozen fruit, OEM abon, OEM gula aren, food processing company indonesia, OEM food manufacturer, private label food manufacturer, frozen fruit supplier, bakery ingredients indonesia, pabrik abon sapi, pabrik abon ayam, supplier gula aren, maklon abon, food manufacture Indonesia',
+  title: 'Pabrik Abon & Gula Aren',
+  description: 'Pabrik abon sapi/ayam, gula aren cair, gula kelapa, dan frozen fruit terpercaya di Indonesia. SJI melayani OEM, private label, dan supplier bersertifikat HACCP, Halal, BPOM. Mitra manufaktur pangan Anda sejak 1980.',
+  keywords: 'pabrik abon, pabrik gula aren, pabrik gula kelapa, pabrik frozen fruit, OEM abon, OEM gula aren, food processing company indonesia, OEM food manufacturer, private label food manufacturer, frozen fruit supplier, bakery ingredients indonesia, pabrik abon sapi, pabrik abon ayam, supplier gula aren, maklon abon, food manufacture Indonesia',
   ogTitle: 'Pabrik Abon & Gula Aren - OEM Food Manufacturer Indonesia | SJI',
-  ogDescription:
-    'Pabrik abon, gula aren, gula kelapa, dan frozen fruit terpercaya di Indonesia. Layanan OEM, private label, dan supplier bahan baku untuk industri bakery & HORECA.',
+  ogDescription: 'Pabrik abon, gula aren, gula kelapa, dan frozen fruit terpercaya di Indonesia. Layanan OEM, private label, dan supplier bahan baku untuk industri bakery & HORECA.',
   ogImage: 'https://suryamasjayainternasional.com/hero.webp',
   canonical: 'https://suryamasjayainternasional.com/',
 })

@@ -203,7 +203,7 @@ const relatedProducts = computed(() => {
 // ===== SEO =====
 useCustomSeoMeta({
   title: computed(() => product.value ? product.value.title : 'Detail Produk'),
-  description: computed(() => product.value ? `Produk ${product.value.title} dari SJI: ${product.value.items.slice(0, 3).join(', ')}` : ''),
+  description: computed(() => product.value ? `Produk ${product.value.title} dari SJI: ${product.value.items.slice(0, 3).join(', ')}. Tersedia OEM & private label.` : ''),
   keywords: computed(() => product.value ? `${product.value.title}, SJI, OEM, private label, food manufacture` : ''),
   ogTitle: computed(() => product.value ? product.value.title : 'Detail Produk SJI'),
   ogDescription: computed(() => product.value ? `Produk ${product.value.title} dari SJI, solusi manufaktur pangan berkualitas.` : ''),
