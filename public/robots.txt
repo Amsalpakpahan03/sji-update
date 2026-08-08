@@ -1,11 +1,6 @@
 User-agent: *
 Allow: /
-Disallow: /_nuxt/
-Disallow: /_tailwind/
-Disallow: /__devtools__/
-Disallow: /_ipx/
 
-User-agent: Googlebot-Image
-Allow: /
+Disallow: /__devtools__/
 
 Sitemap: https://suryamasjayainternasional.com/sitemap.xml
