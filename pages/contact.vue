@@ -115,9 +115,11 @@ import { nextTick, onMounted, ref } from 'vue'
 
 // ===== SEO META =====
 useCustomSeoMeta({
-  title: 'Hubungi SJI - OEM/Private Label Food Manufacture',
-  description: 'Hubungi SJI untuk konsultasi OEM/Private Label. Alamat, telepon, email, dan WhatsApp tersedia untuk diskusi produk makanan Anda.',
-  keywords: 'kontak SJI, alamat SJI, telepon SJI, WhatsApp SJI, konsultasi OEM, private label',
+  title: 'Hubungi Kami untuk Konsultasi',
+  description:
+    'Hubungi SJI untuk konsultasi OEM/Private Label. Alamat, telepon, email, dan WhatsApp tersedia untuk diskusi produk makanan Anda.',
+  keywords:
+    'kontak SJI, alamat SJI, telepon SJI, WhatsApp SJI, konsultasi OEM, private label',
   canonical: 'https://suryamasjayainternasional.com/contact',
 })
 

@@ -202,10 +202,10 @@ const relatedProducts = computed(() => {
 
 // ===== SEO =====
 useCustomSeoMeta({
-  title: computed(() => product.value ? `${product.value.title} - SJI Food Manufacture` : 'Detail Produk - SJI'),
+  title: computed(() => product.value ? product.value.title : 'Detail Produk'),
   description: computed(() => product.value ? `Produk ${product.value.title} dari SJI: ${product.value.items.slice(0, 3).join(', ')}` : ''),
   keywords: computed(() => product.value ? `${product.value.title}, SJI, OEM, private label, food manufacture` : ''),
-  ogTitle: computed(() => product.value ? `${product.value.title} - SJI` : 'Detail Produk SJI'),
+  ogTitle: computed(() => product.value ? product.value.title : 'Detail Produk SJI'),
   ogDescription: computed(() => product.value ? `Produk ${product.value.title} dari SJI, solusi manufaktur pangan berkualitas.` : ''),
   canonical: computed(() => `https://suryamasjayainternasional.com/products/${productId}`),
 })

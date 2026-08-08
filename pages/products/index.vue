@@ -137,7 +137,7 @@ import { products } from '@/data/products'
 import { nextTick, onMounted, ref } from 'vue'
 
 useCustomSeoMeta({
-  title: 'Produk Pabrik Abon, Gula Aren, & Frozen Fruit - SJI Indonesia',
+  title: 'Produk Abon, Gula Aren, & Frozen Fruit',
   description:
     'Produk abon, gula aren, gula kelapa, & frozen fruit SJI. Tersedia OEM, private label, supplier untuk bakery, HORECA, & industri makanan.',
   keywords:

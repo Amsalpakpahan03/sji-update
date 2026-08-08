@@ -1,17 +1,20 @@
-// composables / useCustomSeoMeta.js
+// composables/useCustomSeoMeta.js
+import { unref } from 'vue'
+
 export const useCustomSeoMeta = (options) => {
+  // Ambil semua properti, lalu unref setiap nilainya agar bisa menerima Ref/ComputedRef
   const {
-    title,
-    description,
-    keywords,
-    ogTitle,
-    ogDescription,
-    ogImage,
-    ogUrl,
-    twitterTitle,
-    twitterDescription,
-    twitterImage,
-    canonical,
+    title: titleRaw,
+    description: descriptionRaw,
+    keywords: keywordsRaw,
+    ogTitle: ogTitleRaw,
+    ogDescription: ogDescriptionRaw,
+    ogImage: ogImageRaw,
+    ogUrl: ogUrlRaw,
+    twitterTitle: twitterTitleRaw,
+    twitterDescription: twitterDescriptionRaw,
+    twitterImage: twitterImageRaw,
+    canonical: canonicalRaw,
     noIndex = false,
     siteName = 'PT. Suryamas Jaya Internasional',
     siteUrl = 'https://suryamasjayainternasional.com',
@@ -19,7 +22,22 @@ export const useCustomSeoMeta = (options) => {
     alternateNames = ['SJI Food Manufacture', 'Suryamas Jaya', 'SJI'],
   } = options
 
-  const defaultDescription = 'Pusing mikirin produksi makanan skala besar? Takut modal habis untuk beli mesin? Ingin bikin brand makanan sendiri tapi gak punya pabrik? PT Suryamas Jaya Internasional (SJI) adalah solusi jasa maklon makanan terpercaya di Jawa Barat (Bandung, Banjar). Kami bantu produksi abon sapi/ayam tahan lama (tidak cepat tengik), gula aren cair premium yang tidak basi, dan gula kelapa bubuk berkualitas. Mulai dari MOQ rendah, bantu urus BPOM MD, sertifikat Halal, NKV, dan HACCP. Anda fokus jualan, kami urusi produksi & legalitas. Sudah dipercaya 50+ brand makanan Indonesia sejak 1980.'
+  // Unwrap semua nilai reaktif menjadi string/primitif biasa
+  const title = unref(titleRaw) || ''
+  const description = unref(descriptionRaw) || ''
+  const keywords = unref(keywordsRaw) || ''
+  const ogTitle = unref(ogTitleRaw) || ''
+  const ogDescription = unref(ogDescriptionRaw) || ''
+  const ogImage = unref(ogImageRaw) || ''
+  const ogUrl = unref(ogUrlRaw) || ''
+  const twitterTitle = unref(twitterTitleRaw) || ''
+  const twitterDescription = unref(twitterDescriptionRaw) || ''
+  const twitterImage = unref(twitterImageRaw) || ''
+  const canonical = unref(canonicalRaw) || ''
+
+  // ---------------------- DEFAULT TEXT ----------------------
+  const defaultDescription =
+    'Pusing mikirin produksi makanan skala besar? Takut modal habis untuk beli mesin? Ingin bikin brand makanan sendiri tapi gak punya pabrik? PT Suryamas Jaya Internasional (SJI) adalah solusi jasa maklon makanan terpercaya di Jawa Barat (Bandung, Banjar). Kami bantu produksi abon sapi/ayam tahan lama (tidak cepat tengik), gula aren cair premium yang tidak basi, dan gula kelapa bubuk berkualitas. Mulai dari MOQ rendah, bantu urus BPOM MD, sertifikat Halal, NKV, dan HACCP. Anda fokus jualan, kami urusi produksi & legalitas. Sudah dipercaya 50+ brand makanan Indonesia sejak 1980.'
 
   const defaultKeywords =
     'pabrik abon, pabrik gula aren, pabrik gula kelapa, pabrik frozen fruit, ' +
@@ -40,8 +58,28 @@ export const useCustomSeoMeta = (options) => {
     'PT. Suryamas Jaya Internasional, SJI, Suryamas Jaya'
 
   const defaultOgImage = 'https://suryamasjayainternasional.com/og-default.webp'
-  const defaultOgTitle = 'Jasa Maklon & Produsen Abon/Gula Aren untuk UMKM - SJI'
 
+  // ---------------------- OTOMATIS TAMBAHKAN NAMA PERUSAHAAN ----------------------
+  let finalTitle = title || 'PT. Suryamas Jaya Internasional'
+
+  const companyName = siteName // "PT. Suryamas Jaya Internasional"
+  // Hanya tambahkan jika belum mengandung nama perusahaan atau "SJI"
+  if (!finalTitle.includes(companyName) && !finalTitle.includes('SJI')) {
+    const maxLength = 60
+    const suffix = ` - ${companyName}`
+    const availableLength = maxLength - suffix.length
+
+    if (finalTitle.length > availableLength) {
+      finalTitle = finalTitle.substring(0, availableLength - 1) + '…'
+    }
+    finalTitle = `${finalTitle}${suffix}`
+  }
+
+  const finalDescription = description || defaultDescription
+  const finalKeywords = keywords || defaultKeywords
+  const finalOgTitle = ogTitle || finalTitle
+
+  // ---------------------- DATA PERUSAHAAN UNTUK STRUKTURED DATA ----------------------
   const companyData = {
     name: siteName,
     alternateName: 'SJI',
@@ -66,25 +104,17 @@ export const useCustomSeoMeta = (options) => {
       availableLanguage: ['Indonesian', 'English'],
     },
     certifications: [
-      'BPOM', 'GMP Standard', 'HACCP Certified', 'Sertifikasi Halal', 'NKV Certified', 'ISO 9001', 'FSSC 22000'
-    ],
-    vision: 'Menjadi mitra manufaktur pangan terpercaya yang mendukung pertumbuhan brand-brand Indonesia.',
-    mission: [
-      'Solusi manufaktur fleksibel & adaptif',
-      'Standar kualitas & keamanan pangan tertinggi',
-      'Kemitraan jangka panjang saling menguntungkan',
-      'Inovasi sesuai kebutuhan pasar Indonesia',
-    ],
-    capabilities: [
-      '1-Hectare Facility', 'OEM Manufacturing', 'Multi-Sector Reach (Bakery, HORECA, Retail)', 'Certified Quality'
+      'BPOM',
+      'GMP Standard',
+      'HACCP Certified',
+      'Sertifikasi Halal',
+      'NKV Certified',
+      'ISO 9001',
+      'FSSC 22000',
     ],
   }
 
-  const finalTitle = title || defaultOgTitle
-  const finalDescription = description || defaultDescription
-  const finalKeywords = keywords || defaultKeywords
-  const finalOgTitle = ogTitle || finalTitle
-
+  // ---------------------- USEHEAD ----------------------
   useHead({
     title: finalTitle,
     meta: [
@@ -104,19 +134,16 @@ export const useCustomSeoMeta = (options) => {
       { name: 'twitter:image', content: twitterImage || ogImage || defaultOgImage },
       { name: 'twitter:site', content: '' },
       { name: 'robots', content: noIndex ? 'noindex, nofollow' : 'index, follow' },
-      // PERBAIKAN: Menambahkan tema warna bar browser di smartphone Android
-      { name: 'theme-color', content: '#ffffff' }
+      { name: 'theme-color', content: '#ffffff' },
     ],
     link: [
       { rel: 'canonical', href: canonical || ogUrl || siteUrl },
-      // PERBAIKAN UTAMA: Memetakan seluruh varian favicon dari folder public Anda
       { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
       { rel: 'shortcut icon', type: 'image/x-icon', href: '/favicon.ico' },
       { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
       { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
       { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
-      // PERBAIKAN: Menghubungkan file manifes PWA Anda agar ikon Android mendeteksi gambar 192px/512px
-      { rel: 'manifest', href: '/site.webmanifest' }
+      { rel: 'manifest', href: '/site.webmanifest' },
     ],
     script: [
       {
@@ -156,14 +183,7 @@ export const useCustomSeoMeta = (options) => {
               addressCountry: 'Indonesia',
             },
           },
-          address: {
-            '@type': 'PostalAddress',
-            streetAddress: 'Jl. Raya Ir. Purnomo Sidi, RT/RW 005/004, Lingkar Bojongsari Bojong Kantong',
-            addressLocality: 'Kota Banjar',
-            addressRegion: 'Jawa Barat',
-            postalCode: '46335',
-            addressCountry: 'Indonesia',
-          },
+          address: companyData.address,
           telephone: companyData.telephone,
           email: companyData.email,
           contactPoint: companyData.contactPoint,
@@ -173,9 +193,16 @@ export const useCustomSeoMeta = (options) => {
             name: cert,
           })),
           knowsAbout: [
-            'Jasa maklon makanan', 'Pabrik abon sapi dan ayam', 'Supplier gula aren cair dan gula kelapa bubuk',
-            'Private label makanan', 'Bantuan pengurusan BPOM MD, Halal, NKV', 'MOQ rendah', 'Abon tahan lama',
-            'Gula aren untuk kopi dan kue', 'OEM makanan Indonesia', 'Pendampingan izin PIRT',
+            'Jasa maklon makanan',
+            'Pabrik abon sapi dan ayam',
+            'Supplier gula aren cair dan gula kelapa bubuk',
+            'Private label makanan',
+            'Bantuan pengurusan BPOM MD, Halal, NKV',
+            'MOQ rendah',
+            'Abon tahan lama',
+            'Gula aren untuk kopi dan kue',
+            'OEM makanan Indonesia',
+            'Pendampingan izin PIRT',
           ],
         }),
       },
