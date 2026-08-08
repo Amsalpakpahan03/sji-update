@@ -1,20 +1,11 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://suryamasjayainternasional.com/sitemap.xml
-
-# Izinkan Googlebot-Image mengakses SEMUA gambar
-User-agent: Googlebot-Image
-Allow: /
-
-# Blokir akses ke folder internal dan sistem saja
-User-agent: *
 Disallow: /_nuxt/
 Disallow: /_tailwind/
 Disallow: /__devtools__/
 Disallow: /_ipx/
 
-# Folder assets dan images TIDAK PERLU diblokir
-# Hapus atau komentar dua baris di bawah ini:
-# Disallow: /assets/
-# Disallow: /images/
+User-agent: Googlebot-Image
+Allow: /
+
+Sitemap: https://suryamasjayainternasional.com/sitemap.xml
