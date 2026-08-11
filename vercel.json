@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.suryamasjayainternasional.com"
+        }
+      ],
+      "destination": "https://suryamasjayainternasional.com/$1",
+      "statusCode": 301
+    }
+  ]
+}

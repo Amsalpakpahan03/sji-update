@@ -1,6 +1,8 @@
 import facility1 from '@/assets/images/facility/1.webp'
 import facility10 from '@/assets/images/facility/10.webp'
 import facility11 from '@/assets/images/facility/11.webp'
+import facility12 from '@/assets/images/facility/12.webp'
+import facility13 from '@/assets/images/facility/13.webp'
 import facility2 from '@/assets/images/facility/2.webp'
 import facility3 from '@/assets/images/facility/3.webp'
 import facility4 from '@/assets/images/facility/4.webp'
@@ -21,5 +23,7 @@ export const baseFacilityImages = [
   { src: facility8, alt: 'Fasilitas Produksi 8' },
   { src: facility9, alt: 'Fasilitas Produksi 9' },
   { src: facility10, alt: 'Fasilitas Produksi 10' },
-  { src: facility11, alt: 'Fasilitas Produksi 11' }
+  { src: facility11, alt: 'Fasilitas Produksi 11' },
+  { src: facility12, alt: 'Fasilitas Produksi 12' },
+  { src: facility13, alt: 'Fasilitas Produksi 13' }
 ]
