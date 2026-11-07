@@ -8,7 +8,7 @@
 </template>
 
 <script setup>
-const phoneNumber = '6281617632007'
+const phoneNumber = '6285710000442'
 const message = encodeURIComponent(
   'Halo SJI, saya tertarik dengan layanan OEM/Private Label. Mohon informasinya. Terima kasih.',
 )

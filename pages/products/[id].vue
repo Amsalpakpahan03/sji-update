@@ -124,7 +124,7 @@
                 </NuxtLink>
               </div>
               <!-- WhatsApp -->
-              <a :href="`https://wa.me/6281617632007?text=Saya%20tertarik%20dengan%20produk%20${encodeURIComponent(product.title)}`"
+              <a :href="`https://wa.me/6285710000442?text=Saya%20tertarik%20dengan%20produk%20${encodeURIComponent(product.title)}`"
                 target="_blank" rel="noopener"
                 class="inline-flex items-center justify-center gap-2 text-sm text-green-600 hover:text-green-700 transition">
                 <i class="fab fa-whatsapp text-lg"></i>
