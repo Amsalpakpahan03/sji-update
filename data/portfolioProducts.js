@@ -1,10 +1,8 @@
-// ===== PRODUK LAMA =====
 import abonAyam from '@/assets/images/products/soji-abon-ayam.jpeg'
 import abonSapi from '@/assets/images/products/soji-abon-sapi.jpeg'
 import cintaBarista from '@/assets/images/products/cinta-barista-palm-sugar.jpeg'
 import okUk from '@/assets/images/products/ok-uk-palm-sugar.jpeg'
 
-// ===== PRODUK BARU: KAIMONO (ABON) =====
 import kaimonoAbonIkanTunaFlat from '@/assets/images/products/kaimono-abon-ikan-tuna-flat.jpeg'
 import kaimonoAbonIkanTuna from '@/assets/images/products/kaimono-abon-ikan-tuna.jpeg'
 import kaimonoAbonSapiFlat from '@/assets/images/products/kaimono-abon-sapi-flat.jpeg'
@@ -14,22 +12,18 @@ import kaimonoAbonAyamFlat from '@/assets/images/products/kaimono-abon-ayam-flat
 import kaimonoAbonAyam from '@/assets/images/products/kaimono-abon-ayam.jpeg'
 import kaimonoChickenFloss150g from '@/assets/images/products/kaimono-chicken-floss-150g.jpeg'
 
-// ===== PRODUK BARU: ABON ANAK =====
 import laveeAbonAyam from '@/assets/images/products/lavee-abon-ayam.jpeg'
 import milieMealAbon from '@/assets/images/products/milie-meal-abon.jpeg'
 
-// ===== PRODUK BARU: GULA AREN =====
 import kaimonoPalmSugar from '@/assets/images/products/kaimono-palm-sugar-flat.jpeg'
 import doretoPalmSugarFlat from '@/assets/images/products/doreto-palm-sugar-flat.jpeg'
 import doretoPalmSugar from '@/assets/images/products/doreto-palm-sugar.jpeg'
 import takamiPalmSugar from '@/assets/images/products/takami-palm-sugar.jpeg'
 import dinePalmSugar from '@/assets/images/products/dine-palm-siugar.jpeg'
 
-// ===== PRODUK BARU: SELAI / FRUIT MASH =====
 import produkGabungan from '@/assets/images/products/produk-gabungan.jpeg'
 import produkGabungan29 from '@/assets/images/products/29.jpeg'
 
-// ===== PRODUK BARU: FROZEN FOOD =====
 import enakanIniBaksoAyam from '@/assets/images/products/enakan-ini-bakso-ayam.jpeg'
 import enakanIniBaksoIkan from '@/assets/images/products/enakan-ini-bakso-ikan.jpeg'
 import enakanIniBaksoSapi from '@/assets/images/products/enakan-ini-bakso-sapi.jpeg'
@@ -42,7 +36,6 @@ export const portfolioCategories = [
   { key: 'frozen-food', label: 'Frozen Food' },
 ]
 
-// ===== KONSTANTA BERSAMA =====
 const kaimonoAbonHighlights = [
   'Tinggi protein',
   'Bahan baku pilihan berkualitas',
@@ -69,7 +62,6 @@ const baksoUsage =
 const baksoCerts = 'Halal, HACCP, NKV'
 
 export const portfolioProducts = [
-  // ================= PRODUK LAMA =================
   {
     id: 'soji-abon-ayam',
     category: 'abon',
@@ -158,8 +150,6 @@ export const portfolioProducts = [
       'Tambahkan 10–30 g ke minuman, lalu aduk rata. Untuk minuman dingin, masukkan es batu terlebih dahulu.',
     certifications: 'Halal, HACCP, BPOM',
   },
-
-  // ================= KAIMONO: ABON =================
   {
     id: 'kaimono-abon-ikan-tuna-flat',
     category: 'abon',
@@ -236,7 +226,7 @@ export const portfolioProducts = [
     description:
       'Konsep kemasan abon sapi 100 g bernuansa krem dengan maskot sapi, ditujukan untuk anak ceria. Rasa sapi gurih dengan klaim tinggi protein dan rendah garam.',
     highlights: ['Tinggi protein', 'Tanpa MSG', 'Rendah garam', 'Untuk anak ceria'],
-    ingredients: 'Belum tercantum pada desain.',
+    ingredients: null,
     usage: null,
     certifications: 'Halal MUI, BPOM MD',
   },
@@ -284,12 +274,10 @@ export const portfolioProducts = [
     description:
       'Konsep kemasan chicken floss (abon ayam) 150 g dengan maskot anak ayam berpakaian koki. Untuk anak dan keluarga.',
     highlights: ['Tanpa MSG', 'Tinggi protein', 'Bahan alami', 'Untuk anak & keluarga'],
-    ingredients: 'Belum tercantum pada desain.',
+    ingredients: null,
     usage: null,
-    certifications: 'Belum tercantum pada desain',
+    certifications: null,
   },
-
-  // ================= ABON ANAK =================
   {
     id: 'lavee-abon-ayam',
     category: 'abon',
@@ -329,12 +317,10 @@ export const portfolioProducts = [
       'Tinggi zat besi',
       'Tanpa pengawet & pewarna buatan',
     ],
-    ingredients: 'Belum tercantum pada desain.',
+    ingredients: null,
     usage: 'Cara nikmat: nasi, bubur, roti, kentang, mie, atau telur + abon.',
-    certifications: 'Belum tercantum pada desain',
+    certifications: null,
   },
-
-  // ================= GULA AREN =================
   {
     id: 'kaimono-palm-sugar',
     category: 'gula',
@@ -440,8 +426,6 @@ export const portfolioProducts = [
     usage: palmLiquidUsage,
     certifications: 'Halal, HACCP',
   },
-
-  // ================= SELAI / FRUIT MASH =================
   {
     id: 'sji-fruit-mash-koleksi',
     category: 'selai',
@@ -461,7 +445,7 @@ export const portfolioProducts = [
     ],
     ingredients: '100% buah asli (fruit mash), tanpa bahan tambahan.',
     usage: null,
-    certifications: 'Belum tercantum pada desain',
+    certifications: null,
   },
   {
     id: 'takami-fruit-mash-8-varian',
@@ -482,10 +466,8 @@ export const portfolioProducts = [
     ],
     ingredients: '100% buah asli (fruit mash), tanpa bahan tambahan.',
     usage: null,
-    certifications: 'Belum tercantum pada desain',
+    certifications: null,
   },
-
-  // ================= FROZEN FOOD =================
   {
     id: 'enakan-ini-bakso-ayam',
     category: 'frozen-food',

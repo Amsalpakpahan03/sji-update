@@ -52,40 +52,27 @@
 
         <!-- Grid produk -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
-          <button
-            v-for="(product, idx) in filteredProducts"
-            :key="product.id"
-            type="button"
+          <button v-for="(product, idx) in filteredProducts" :key="product.id" type="button"
             class="group text-left bg-white rounded-lg border border-gray-200 hover:border-primary/40 shadow-sm hover:shadow-md transition-all duration-500 hover:-translate-y-1 overflow-hidden flex flex-col cursor-pointer"
             :class="[
               isFlatImage(product)
                 ? 'sm:col-span-2 lg:col-span-3 col-start-1'
                 : 'col-span-1'
-            ]"
-            @click="openModal(product)"
-          >
+            ]" @click="openModal(product)">
             <!-- Gambar -->
-            <div
-              class="relative bg-gray-100 overflow-hidden transition-all duration-500"
-              :class="isFlatImage(product) ? 'aspect-[16/5] sm:aspect-[21/6]' : 'aspect-[4/3]'"
-            >
-              <img
-                :src="product?.image"
-                :alt="`Kemasan ${product?.title ?? 'produk'}`"
-                class="w-full h-full transition-transform duration-500"
-                :class="isFlatImage(product) || isContainImage(product)
+            <div class="relative bg-gray-100 overflow-hidden transition-all duration-500"
+              :class="isFlatImage(product) ? 'aspect-[16/5] sm:aspect-[21/6]' : 'aspect-[4/3]'">
+              <img :src="product?.image" :alt="`Kemasan ${product?.title ?? 'produk'}`"
+                class="w-full h-full transition-transform duration-500" :class="isFlatImage(product) || isContainImage(product)
                   ? 'object-contain p-0 bg-white'
-                  : 'object-cover scale-110 group-hover:scale-[1.15]'"
-                loading="lazy"
-              />
+                  : 'object-cover scale-110 group-hover:scale-[1.15]'" loading="lazy" />
 
               <div
-                class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-              ></div>
+                class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              </div>
 
               <span
-                class="absolute top-2 left-2 bg-secondary text-gray-900 text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full shadow-md z-10"
-              >
+                class="absolute top-2 left-2 bg-secondary text-gray-900 text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full shadow-md z-10">
                 {{ product.badge }}
               </span>
             </div>
@@ -110,7 +97,8 @@
               </p>
 
               <div class="mt-3 pt-2 border-t border-gray-100 flex items-center justify-between">
-                <span class="text-primary text-xs font-semibold flex items-center gap-1 group-hover:gap-2 transition-all">
+                <span
+                  class="text-primary text-xs font-semibold flex items-center gap-1 group-hover:gap-2 transition-all">
                   <span>Detail</span>
                   <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
                 </span>
@@ -213,14 +201,9 @@
             </div>
 
             <div class="flex flex-col gap-3 mt-5 pt-4 border-t border-gray-200">
-              <NuxtLink to="/contact"
-                class="inline-flex items-center justify-center bg-primary text-white px-6 py-3 rounded-lg font-semibold hover:bg-primary-dark transition-all text-sm">
-                <i class="fas fa-paper-plane mr-2"></i>
-                Konsultasi Produk
-              </NuxtLink>
               <a :href="whatsappLink(selected)" target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-2 text-sm text-green-600 hover:text-green-700 transition">
-                <i class="fab fa-whatsapp text-lg"></i>
+                class="inline-flex items-center justify-center bg-primary text-white px-6 py-3 rounded-lg font-semibold hover:bg-primary-dark transition-all text-sm">
+                <i class="fab fa-whatsapp mr-2 text-lg"></i>
                 Tanyakan via WhatsApp
               </a>
             </div>
@@ -271,8 +254,8 @@ const filteredProducts = computed(() => {
   const filtered = activeCategory.value === 'all'
     ? products
     : products.filter(
-        (product) => product?.category === activeCategory.value
-      )
+      (product) => product?.category === activeCategory.value
+    )
 
   const normalProducts = filtered.filter(
     (product) => !isFlatImage(product)
