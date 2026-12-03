@@ -1,32 +1,32 @@
-import abonAyam from '@/assets/images/products/soji-abon-ayam.jpeg'
-import abonSapi from '@/assets/images/products/soji-abon-sapi.jpeg'
-import cintaBarista from '@/assets/images/products/cinta-barista-palm-sugar.jpeg'
-import okUk from '@/assets/images/products/ok-uk-palm-sugar.jpeg'
+import abonAyam from '@/assets/images/products/soji-abon-ayam.webp'
+import abonSapi from '@/assets/images/products/soji-abon-sapi.webp'
+import cintaBarista from '@/assets/images/products/cinta-barista-palm-sugar.webp'
+import okUk from '@/assets/images/products/ok-uk-palm-sugar.webp'
 
-import kaimonoAbonIkanTunaFlat from '@/assets/images/products/kaimono-abon-ikan-tuna-flat.jpeg'
-import kaimonoAbonIkanTuna from '@/assets/images/products/kaimono-abon-ikan-tuna.jpeg'
-import kaimonoAbonSapiFlat from '@/assets/images/products/kaimono-abon-sapi-flat.jpeg'
-import kaimonoAbonSapi from '@/assets/images/products/kaimono-abon-sapi.jpeg'
-import kaimonoAbonSapi100g from '@/assets/images/products/kaimono-abon-sapi_i.jpeg'
-import kaimonoAbonAyamFlat from '@/assets/images/products/kaimono-abon-ayam-flat.jpeg'
-import kaimonoAbonAyam from '@/assets/images/products/kaimono-abon-ayam.jpeg'
-import kaimonoChickenFloss150g from '@/assets/images/products/kaimono-chicken-floss-150g.jpeg'
+import kaimonoAbonIkanTunaFlat from '@/assets/images/products/kaimono-abon-ikan-tuna-flat.webp'
+import kaimonoAbonIkanTuna from '@/assets/images/products/kaimono-abon-ikan-tuna.webp'
+import kaimonoAbonSapiFlat from '@/assets/images/products/kaimono-abon-sapi-flat.webp'
+import kaimonoAbonSapi from '@/assets/images/products/kaimono-abon-sapi.webp'
+import kaimonoAbonSapi100g from '@/assets/images/products/kaimono-abon-sapi_i.webp'
+import kaimonoAbonAyamFlat from '@/assets/images/products/kaimono-abon-ayam-flat.webp'
+import kaimonoAbonAyam from '@/assets/images/products/kaimono-abon-ayam.webp'
+import kaimonoChickenFloss150g from '@/assets/images/products/kaimono-chicken-floss-150g.webp'
 
-import laveeAbonAyam from '@/assets/images/products/lavee-abon-ayam.jpeg'
-import milieMealAbon from '@/assets/images/products/milie-meal-abon.jpeg'
+import laveeAbonAyam from '@/assets/images/products/lavee-abon-ayam.webp'
+import milieMealAbon from '@/assets/images/products/milie-meal-abon.webp'
 
-import kaimonoPalmSugar from '@/assets/images/products/kaimono-palm-sugar-flat.jpeg'
-import doretoPalmSugarFlat from '@/assets/images/products/doreto-palm-sugar-flat.jpeg'
-import doretoPalmSugar from '@/assets/images/products/doreto-palm-sugar.jpeg'
-import takamiPalmSugar from '@/assets/images/products/takami-palm-sugar.jpeg'
-import dinePalmSugar from '@/assets/images/products/dine-palm-siugar.jpeg'
+import kaimonoPalmSugar from '@/assets/images/products/kaimono-palm-sugar-flat.webp'
+import doretoPalmSugarFlat from '@/assets/images/products/doreto-palm-sugar-flat.webp'
+import doretoPalmSugar from '@/assets/images/products/doreto-palm-sugar.webp'
+import takamiPalmSugar from '@/assets/images/products/takami-palm-sugar.webp'
+import dinePalmSugar from '@/assets/images/products/dine-palm-siugar.webp'
 
-import produkGabungan from '@/assets/images/products/produk-gabungan.jpeg'
-import produkGabungan29 from '@/assets/images/products/29.jpeg'
+import produkGabungan from '@/assets/images/products/produk-gabungan.webp'
+import produkGabunganTakami from '@/assets/images/products/produk-gabungan-takami.webp'
 
-import enakanIniBaksoAyam from '@/assets/images/products/enakan-ini-bakso-ayam.jpeg'
-import enakanIniBaksoIkan from '@/assets/images/products/enakan-ini-bakso-ikan.jpeg'
-import enakanIniBaksoSapi from '@/assets/images/products/enakan-ini-bakso-sapi.jpeg'
+import enakanIniBaksoAyam from '@/assets/images/products/enakan-ini-bakso-ayam.webp'
+import enakanIniBaksoIkan from '@/assets/images/products/enakan-ini-bakso-ikan.webp'
+import enakanIniBaksoSapi from '@/assets/images/products/enakan-ini-bakso-sapi.webp'
 
 export const portfolioCategories = [
   { key: 'all', label: 'Semua' },
@@ -454,7 +454,7 @@ export const portfolioProducts = [
     brand: 'Takami',
     title: 'Takami Fruit Mash 8 Varian',
     badge: 'Konsep Desain',
-    image: produkGabungan29,
+    image: produkGabunganTakami,
     weight: 'Belum ditentukan',
     description:
       'Fruit mash Takami dalam delapan varian: nanas, stroberi, raspberry, blueberry, melon, mangga, srikaya, dan mix fruit. Pure fruit, true taste.',
