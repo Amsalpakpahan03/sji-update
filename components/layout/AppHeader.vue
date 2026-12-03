@@ -27,15 +27,19 @@
           <a href="/services" class="text-gray-700 hover:text-primary transition-colors font-medium"
             >Layanan</a
           >
-          <a href="/products" class="text-gray-700 hover:text-primary transition-colors font-medium"
-            >Produk</a
-          >
-          <button
-            @click="handleContact"
-            class="bg-primary text-white px-5 py-2 rounded-lg hover:bg-primary-dark transition-all"
-          >
-            Konsultasi →
-          </button>
+<a href="/products" class="text-gray-700 hover:text-primary transition-colors font-medium"
+  >Produk</a
+>
+<!-- TAMBAH INI -->
+<a href="/products/portofolio" class="text-gray-700 hover:text-primary transition-colors font-medium"
+  >Portofolio</a
+>
+<button
+  @click="handleContact"
+  class="bg-primary text-white px-5 py-2 rounded-lg hover:bg-primary-dark transition-all"
+>
+  Konsultasi →
+</button>
         </div>
 
         <!-- Mobile Menu Button -->
