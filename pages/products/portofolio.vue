@@ -6,7 +6,7 @@
       <div class="container mx-auto text-center relative z-10">
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold mb-4 animate-fade-in-up"
           style="animation-delay: 0.1s">
-          Portofolio <span class="text-secondary">Produk Kami</span>
+          Hasil <span class="text-secondary">Produk Kami</span>
         </h1>
         <p class="text-lg sm:text-xl mb-8 opacity-90 animate-fade-in-up" style="animation-delay: 0.2s">
           Brand sendiri dan contoh private label hasil produksi SJI
@@ -42,8 +42,7 @@
         <div class="flex flex-wrap justify-center gap-2 mb-8" role="tablist" aria-label="Kategori produk">
           <button v-for="cat in portfolioCategories" :key="cat.key" type="button" role="tab"
             :aria-selected="activeCategory === cat.key"
-            class="px-4 py-2 rounded-full text-sm font-medium border transition-all duration-300"
-            :class="activeCategory === cat.key
+            class="px-4 py-2 rounded-full text-sm font-medium border transition-all duration-300" :class="activeCategory === cat.key
               ? 'bg-primary text-white border-primary shadow-md'
               : 'bg-white text-gray-700 border-gray-200 hover:border-primary/40 hover:text-primary'"
             @click="activeCategory = cat.key">
@@ -52,21 +51,41 @@
         </div>
 
         <!-- Grid produk -->
-        <div ref="gridRef" class="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-6">
-          <button v-for="(product, idx) in filteredProducts" :key="product.id" type="button"
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
+          <button
+            v-for="(product, idx) in filteredProducts"
+            :key="product.id"
+            type="button"
             class="group text-left bg-white rounded-lg border border-gray-200 hover:border-primary/40 shadow-sm hover:shadow-md transition-all duration-500 hover:-translate-y-1 overflow-hidden flex flex-col cursor-pointer"
-            :class="gridVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
-            :style="{ transitionDelay: idx * 0.08 + 's' }" @click="openModal(product)">
+            :class="[
+              isFlatImage(product)
+                ? 'sm:col-span-2 lg:col-span-3 col-start-1'
+                : 'col-span-1'
+            ]"
+            @click="openModal(product)"
+          >
             <!-- Gambar -->
-            <div class="relative aspect-[4/3] bg-gray-100 overflow-hidden">
-              <img :src="product.image" :alt="`Kemasan ${product.title}`"
-                class="w-full h-full object-cover scale-110 group-hover:scale-[1.15] transition-transform duration-500"
-                loading="lazy" />
+            <div
+              class="relative bg-gray-100 overflow-hidden transition-all duration-500"
+              :class="isFlatImage(product) ? 'aspect-[16/5] sm:aspect-[21/6]' : 'aspect-[4/3]'"
+            >
+              <img
+                :src="product?.image"
+                :alt="`Kemasan ${product?.title ?? 'produk'}`"
+                class="w-full h-full transition-transform duration-500"
+                :class="isFlatImage(product) || isContainImage(product)
+                  ? 'object-contain p-0 bg-white'
+                  : 'object-cover scale-110 group-hover:scale-[1.15]'"
+                loading="lazy"
+              />
+
               <div
-                class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              </div>
+                class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              ></div>
+
               <span
-                class="absolute top-2 left-2 bg-secondary text-gray-900 text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full shadow-md">
+                class="absolute top-2 left-2 bg-secondary text-gray-900 text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full shadow-md z-10"
+              >
                 {{ product.badge }}
               </span>
             </div>
@@ -75,22 +94,30 @@
             <div class="p-3 sm:p-4 flex flex-col flex-1">
               <div class="flex items-start gap-2 mb-1">
                 <i :class="[product.icon, 'text-primary text-base sm:text-lg mt-0.5']"></i>
+
                 <div>
                   <h3 class="text-sm sm:text-base font-heading font-bold text-gray-800 leading-tight">
                     {{ product.title }}
                   </h3>
-                  <p class="text-[11px] text-gray-400 mt-0.5">Brand: {{ product.brand }}</p>
+                  <p class="text-[11px] text-gray-400 mt-0.5">
+                    Brand: {{ product.brand }}
+                  </p>
                 </div>
               </div>
+
               <p class="text-xs text-gray-500 line-clamp-2 mt-1 flex-1">
                 {{ product.description }}
               </p>
+
               <div class="mt-3 pt-2 border-t border-gray-100 flex items-center justify-between">
                 <span class="text-primary text-xs font-semibold flex items-center gap-1 group-hover:gap-2 transition-all">
                   <span>Detail</span>
                   <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
                 </span>
-                <span class="text-[10px] text-gray-400">{{ product.weight }}</span>
+
+                <span class="text-[10px] text-gray-400">
+                  {{ product.weight }}
+                </span>
               </div>
             </div>
           </button>
@@ -137,8 +164,8 @@
     </div>
 
     <!-- ===== MODAL DETAIL PRODUK ===== -->
-    <div v-if="selected" class="fixed inset-0 bg-black/90 z-[60] flex items-center justify-center p-4"
-      role="dialog" aria-modal="true" :aria-label="selected.title" @click="closeModal">
+    <div v-if="selected" class="fixed inset-0 bg-black/90 z-[60] flex items-center justify-center p-4" role="dialog"
+      aria-modal="true" :aria-label="selected.title" @click="closeModal">
       <div class="relative max-w-5xl w-full max-h-[90vh] overflow-y-auto rounded-lg" @click.stop>
         <button type="button" aria-label="Tutup" @click="closeModal"
           class="absolute top-2 right-2 z-10 w-9 h-9 flex items-center justify-center text-white bg-black/50 hover:bg-black/70 rounded-full transition-colors">
@@ -146,16 +173,15 @@
         </button>
 
         <div class="bg-white rounded-lg overflow-hidden shadow-2xl flex flex-col md:flex-row">
-          <!-- Gambar -->
-          <div class="md:w-3/5 bg-gray-100 flex items-center justify-center">
+          <!-- Gambar (Di Modal, menggunakan object-contain agar selalu full) -->
+          <div class="md:w-3/5 bg-gray-100 flex items-center justify-center p-4">
             <img :src="selected.image" :alt="`Kemasan ${selected.title}, tampak depan dan belakang`"
-              class="w-full h-auto object-contain" />
+              class="w-full h-auto max-h-[70vh] object-contain" />
           </div>
 
           <!-- Info -->
           <div class="md:w-2/5 p-4 sm:p-6 flex flex-col">
-            <span
-              class="self-start bg-primary/10 text-primary text-xs font-semibold px-3 py-1 rounded-full">
+            <span class="self-start bg-primary/10 text-primary text-xs font-semibold px-3 py-1 rounded-full">
               {{ selected.badge }}
             </span>
             <h3 class="text-xl sm:text-2xl font-heading font-bold text-primary mt-3">
@@ -222,17 +248,62 @@ useCustomSeoMeta({
   canonical: 'https://suryamasjayainternasional.com/products/portofolio',
 })
 
-// ===== FILTER =====
-const activeCategory = ref('all')
-const filteredProducts = computed(() =>
-  activeCategory.value === 'all'
-    ? portfolioProducts
-    : portfolioProducts.filter((p) => p.category === activeCategory.value),
-)
+// ===== KLASIFIKASI GAMBAR PRODUK =====
+const isFlatImage = (product) => {
+  const image = String(product?.image ?? '')
+  const id = String(product?.id ?? '')
+  return id.endsWith('-flat') || image.includes('-flat')
+}
 
-// ===== ANIMASI SCROLL (pakai composable yang sudah ada) =====
+const isContainImage = (product) => {
+  const id = String(product?.id ?? '')
+  return id === 'lavee-abon-ayam' || id === 'milie-meal-abon'
+}
+
+// ===== FILTER & URUTAN =====
+const activeCategory = ref('all')
+
+const filteredProducts = computed(() => {
+  const products = Array.isArray(portfolioProducts)
+    ? portfolioProducts
+    : []
+
+  const filtered = activeCategory.value === 'all'
+    ? products
+    : products.filter(
+        (product) => product?.category === activeCategory.value
+      )
+
+  const normalProducts = filtered.filter(
+    (product) => !isFlatImage(product)
+  )
+
+  const flatProducts = filtered.filter(isFlatImage)
+
+  // Sisipkan produk flat setiap 3 produk biasa
+  const result = []
+  let flatIndex = 0
+
+  normalProducts.forEach((product, index) => {
+    result.push(product)
+
+    if ((index + 1) % 3 === 0 && flatIndex < flatProducts.length) {
+      result.push(flatProducts[flatIndex])
+      flatIndex++
+    }
+  })
+
+  // Masukkan sisa produk flat jika masih ada
+  while (flatIndex < flatProducts.length) {
+    result.push(flatProducts[flatIndex])
+    flatIndex++
+  }
+
+  return result
+})
+
+// ===== ANIMASI SCROLL =====
 const { isVisible: titleVisible, elementRef: titleRef } = useScrollAnimation({ threshold: 0.5 })
-const { isVisible: gridVisible, elementRef: gridRef } = useScrollAnimation({ threshold: 0.1 })
 const { isVisible: labelVisible, elementRef: labelRef } = useScrollAnimation({ threshold: 0.3 })
 const { isVisible: ctaVisible, elementRef: ctaRef } = useScrollAnimation({ threshold: 0.3 })
 

@@ -136,7 +136,7 @@ export default defineNuxtConfig({
         '/about',
         '/services',
         '/products',
-        '/products/portofolio',
+        '/products/Production',
         '/contact',
         '/products/abon-protein',
         '/products/gula-aren-semut',
