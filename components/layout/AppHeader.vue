@@ -19,7 +19,7 @@
           <a href="/services" class="text-gray-700 hover:text-primary transition-colors font-medium">Layanan</a>
           <a href="/products" class="text-gray-700 hover:text-primary transition-colors font-medium">Produk</a>
 
-          <a href="/products/portofolio" class="text-gray-700 hover:text-primary transition-colors font-medium">Hasil
+          <a href="/products/production" class="text-gray-700 hover:text-primary transition-colors font-medium">Hasil
             Produksi</a>
           <button @click="handleContact"
             class="bg-primary text-white px-5 py-2 rounded-lg hover:bg-primary-dark transition-all">
@@ -45,7 +45,7 @@
           <a href="/products" @click="closeMenu"
             class="text-gray-700 hover:text-primary transition-colors py-2 border-b border-gray-100">Produk</a>
 
-          <a href="/products/portofolio" @click="closeMenu"
+          <a href="/products/production" @click="closeMenu"
             class="text-gray-700 hover:text-primary transition-colors py-2 border-b border-gray-100">Hasil Produksi</a>
           <button @click="handleContact"
             class="bg-primary text-white px-5 py-2 rounded-lg hover:bg-primary-dark transition-all mt-4">

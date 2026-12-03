@@ -223,15 +223,14 @@ import { portfolioCategories, portfolioProducts } from '@/data/portfolioProducts
 import { trustBadges } from '@/data/trustBadges'
 
 useCustomSeoMeta({
-  title: 'Portofolio Produk',
+  title: 'Hasil Produksi',
   description:
-    'Portofolio produk SJI: abon ayam dan abon sapi Soji, serta gula aren bubuk untuk barista dengan merek Cinta Barista dan OK UK. Tersedia layanan OEM dan private label.',
+    'Hasil produksi SJI: abon ayam dan abon sapi Soji, serta gula aren bubuk untuk barista dengan merek Cinta Barista dan OK UK. Tersedia layanan OEM dan private label.',
   keywords:
-    'portofolio produk SJI, abon Soji, gula aren bubuk, private label gula aren, OEM abon, maklon makanan',
-  canonical: 'https://suryamasjayainternasional.com/products/portofolio',
+    'hasil produksi SJI, abon Soji, gula aren bubuk, private label gula aren, OEM abon, maklon makanan',
+  canonical: 'https://suryamasjayainternasional.com/products/production',
 })
 
-// ===== KLASIFIKASI GAMBAR PRODUK =====
 const isFlatImage = (product) => {
   const image = String(product?.image ?? '')
   const id = String(product?.id ?? '')
@@ -243,7 +242,6 @@ const isContainImage = (product) => {
   return id === 'lavee-abon-ayam' || id === 'milie-meal-abon'
 }
 
-// ===== FILTER & URUTAN =====
 const activeCategory = ref('all')
 
 const filteredProducts = computed(() => {
@@ -262,8 +260,6 @@ const filteredProducts = computed(() => {
   )
 
   const flatProducts = filtered.filter(isFlatImage)
-
-  // Sisipkan produk flat setiap 3 produk biasa
   const result = []
   let flatIndex = 0
 
@@ -275,8 +271,6 @@ const filteredProducts = computed(() => {
       flatIndex++
     }
   })
-
-  // Masukkan sisa produk flat jika masih ada
   while (flatIndex < flatProducts.length) {
     result.push(flatProducts[flatIndex])
     flatIndex++
@@ -285,26 +279,19 @@ const filteredProducts = computed(() => {
   return result
 })
 
-// ===== ANIMASI SCROLL =====
 const { isVisible: titleVisible, elementRef: titleRef } = useScrollAnimation({ threshold: 0.5 })
 const { isVisible: labelVisible, elementRef: labelRef } = useScrollAnimation({ threshold: 0.3 })
 const { isVisible: ctaVisible, elementRef: ctaRef } = useScrollAnimation({ threshold: 0.3 })
-
 const labelPoints = ['Formula siap pakai atau custom', 'MOQ fleksibel', 'Pendampingan BPOM MD & Halal']
-
-// ===== MODAL DETAIL =====
 const selected = ref(null)
-
 const openModal = (product) => {
   selected.value = product
   document.body.style.overflow = 'hidden'
 }
-
 const closeModal = () => {
   selected.value = null
   document.body.style.overflow = ''
 }
-
 const handleKeydown = (e) => {
   if (e.key === 'Escape' && selected.value) closeModal()
 }
@@ -315,9 +302,8 @@ onUnmounted(() => {
   document.body.style.overflow = ''
 })
 
-// ===== NAVIGASI & WHATSAPP =====
-const goToContact = () => navigateTo('/contact')
 
+const goToContact = () => navigateTo('/contact')
 const whatsappLink = (product) =>
   `https://wa.me/6285710000442?text=${encodeURIComponent(
     `Halo SJI, saya tertarik dengan produk ${product.title}. Mohon informasinya.`,
